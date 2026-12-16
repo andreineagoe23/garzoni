@@ -3,7 +3,9 @@
 Days and weeks are UTC; weeks run Monday to Sunday. "Activity" is any user-attributed
 FunnelEvent, section completion or lesson completion, plus ``profile.last_seen_at`` (the
 throttled last authenticated request), so a user who only opened the app still counts.
-Staff, superusers and Play pre-launch robots are left out everywhere.
+Staff, superusers and Play pre-launch robots are left out everywhere. Since 2026-12-16
+``touch_last_seen`` also writes one ``active_day`` FunnelEvent per user per UTC day, so
+return rates from then on no longer depend on ``last_seen_at`` alone.
 """
 
 from __future__ import annotations
@@ -27,9 +29,14 @@ BULK_GAP = timedelta(milliseconds=500)
 PAYING_STATUSES = ("active", "trialing")
 PUSH_EVENTS = ("push_prompt_shown", "push_prompt_accepted", "push_prompt_declined")
 
+# A lesson counts as read when the median gap between its section completions is at least
+# this long: the shortest quarter of text sections is ~70 words, about 15 s at a fast 280 wpm.
+READ_SECONDS_PER_SECTION = 15
+
 GATE_MIN_NEW_USERS = 40
 GATE_RETURN_D3 = 25.0
 GATE_PUSH_OPT_IN = 40.0
+GATE_LESSON_1_READ = 50.0
 
 
 def real_users():
@@ -99,6 +106,36 @@ def _lesson_completions(user_ids, since: datetime) -> list[tuple[datetime, bool]
         bulk = user_id == prev_user and ts - prev_ts < BULK_GAP
         out.append((ts, bulk))
         prev_user, prev_ts = user_id, ts
+    return out
+
+
+def _first_lesson_section_gaps(user_ids) -> dict[int, float]:
+    """Median seconds between section completions in each user's first completed lesson.
+
+    Only users with at least three section completions in that lesson (two gaps) appear.
+    """
+    first_lesson: dict[int, int] = {}
+    for user_id, lesson_id in (
+        LessonCompletion.objects.filter(user_progress__user_id__in=user_ids)
+        .order_by("completed_at")
+        .values_list("user_progress__user_id", "lesson_id")
+    ):
+        first_lesson.setdefault(user_id, lesson_id)
+
+    stamps: dict[int, list[datetime]] = defaultdict(list)
+    for user_id, lesson_id, ts in SectionCompletion.objects.filter(
+        user_progress__user_id__in=first_lesson.keys(),
+        section__lesson_id__in=set(first_lesson.values()),
+    ).values_list("user_progress__user_id", "section__lesson_id", "completed_at"):
+        if first_lesson[user_id] == lesson_id:
+            stamps[user_id].append(ts)
+
+    out = {}
+    for user_id, times in stamps.items():
+        if len(times) < 3:
+            continue
+        times.sort()
+        out[user_id] = median((b - a).total_seconds() for a, b in zip(times, times[1:]))
     return out
 
 
@@ -197,6 +234,10 @@ def build_growth_report(*, weeks: int = 6, as_of: date | None = None) -> dict:
         ((meta or {}).get("source") or "unknown", kind) for kind, _, meta in push_events
     )
 
+    gaps = _first_lesson_section_gaps(cohort_ids)
+    read = sum(1 for g in gaps.values() if g >= READ_SECONDS_PER_SECTION)
+    lesson_1_read = _pct(read, len(gaps))
+
     return_d1_3 = cohort_rate(1, 3, mature_after=4)
     push_opt_in = _pct(len(with_token), len(finishers))
     now = _day_start(as_of + timedelta(days=1))
@@ -233,6 +274,8 @@ def build_growth_report(*, weeks: int = 6, as_of: date | None = None) -> dict:
             "lesson_finishers": len(finishers),
             "finishers_with_push_token": len(with_token),
             "push_opt_in_pct": push_opt_in,
+            "lesson_1_read": {"users": len(gaps), "read": read, "pct": lesson_1_read},
+            "lesson_1_median_section_seconds": (round(median(gaps.values()), 1) if gaps else None),
             "push_prompts_by_source": {
                 f"{source}:{kind.removeprefix('push_prompt_')}": n
                 for (source, kind), n in sorted(push_by_source.items())
@@ -242,6 +285,8 @@ def build_growth_report(*, weeks: int = 6, as_of: date | None = None) -> dict:
             "enough_new_users": len(cohort_ids) >= GATE_MIN_NEW_USERS,
             "return_d1_3_ok": (return_d1_3["pct"] or 0) >= GATE_RETURN_D3,
             "push_opt_in_ok": (push_opt_in or 0) >= GATE_PUSH_OPT_IN,
-            "lesson_1_read_ok": None,
+            "lesson_1_read_ok": (
+                None if lesson_1_read is None else lesson_1_read >= GATE_LESSON_1_READ
+            ),
         },
     }

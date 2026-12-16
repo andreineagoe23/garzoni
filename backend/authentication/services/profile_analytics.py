@@ -8,6 +8,7 @@ product dashboards, and Customer.io stay aligned.
 from __future__ import annotations
 
 import logging
+from datetime import timezone as dt_timezone
 from typing import TYPE_CHECKING
 
 from django.utils import timezone
@@ -80,10 +81,36 @@ def touch_last_seen(user: User, platform: str = "") -> bool:
     issuance, not on continued sessions kept alive by refresh rotation.
     """
     platform = (platform or "").strip().lower()
-    values: dict = {"last_seen_at": timezone.now()}
-    if platform in {"web", "ios", "android"}:
+    if platform not in {"web", "ios", "android"}:
+        platform = ""
+    now = timezone.now()
+    profiles = UserProfile.objects.filter(user=user)
+    previous = profiles.values_list("last_seen_at", flat=True).first()
+    values: dict = {"last_seen_at": now}
+    if platform:
         values["last_seen_platform"] = platform
-    return bool(UserProfile.objects.filter(user=user).update(**values))
+    updated = bool(profiles.update(**values))
+    if updated and (previous is None or _utc_day(previous) < _utc_day(now)):
+        _record_active_day(user, platform)
+    return updated
+
+
+def _utc_day(ts):
+    return ts.astimezone(dt_timezone.utc).date()
+
+
+def _record_active_day(user: User, platform: str) -> None:
+    """One ``active_day`` FunnelEvent per user per UTC day, for return-rate reporting.
+
+    last_seen_at only keeps the latest visit, so without this a day-2 return followed by a
+    day-10 one is indistinguishable from a day-10 return (growth_report).
+    """
+    from finance.models import FunnelEvent
+
+    try:
+        FunnelEvent.objects.create(user=user, event_type="active_day", platform=platform)
+    except Exception:
+        logger.warning("active_day event failed for user %s", user.pk, exc_info=True)
 
 
 def record_token_login(user: User, request=None) -> None:

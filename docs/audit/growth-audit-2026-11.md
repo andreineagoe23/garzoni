@@ -253,13 +253,21 @@ Goal: someone who installs today opens the app tomorrow.
 
 | #   | Action                                                                                                                                                                                    | Owner                        |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| 1.1 | `manage.py growth_report`: one command that prints the weekly table in §2 (signups, session length, return rates, push opt-in, bulk-completion count). Run every Monday.                  | [C]                          |
-| 1.2 | Log lesson dwell time per section and a `session_start` event, so "tapped through" and "read" can be told apart                                                                           | [C]                          |
+| 1.1 | `manage.py growth_report`: one command that prints the weekly table in §2 (signups, session length, return rates, push opt-in, bulk-completion count). Run every Monday.                  | [C] **done 2026-12-16** (`5d1ef8d2`) |
+| 1.2 | Log lesson dwell time per section and a `session_start` event, so "tapped through" and "read" can be told apart                                                                           | [C] **done 2026-12-16, server-side**: dwell from section-completion gaps (lesson 1 "read" = median ≥ 15 s/section), plus one `active_day` FunnelEvent per user per UTC day instead of a client `session_start`. No OTA needed. |
 | 1.3 | Rework lesson 1 of the default course: a question on screen 2, not screen 9; fewer text-only screens; end on a concrete "tomorrow: lesson 2, 3 minutes" card that arms the local reminder | [C] build · [A] content call |
 | 1.4 | Welcome email: plain text, from a person, one line and one link. Send a seed copy to Gmail and iCloud to see which tab it lands in.                                                       | [C] draft · [A] check        |
 | 1.5 | Send `language` to Customer.io; fix or retire Weekly Digest and Streak Milestone                                                                                                          | [C]                          |
 | 1.6 | Three TikToks a week (Andrei's call, 2026-11-16) with `/get?c=tiktok` in the bio so installs are attributed. This is the learning traffic: no paid spend, so no Apple Search Ads for now. | [A]                          |
 | 1.7 | Ask the dozen users who completed five or more real lessons for a rating, personally, by email                                                                                            | [A]                          |
+
+**First `growth_report` run, 2026-12-16** (`railway ssh --service garzoni -- "python manage.py growth_report --weeks 8"`):
+15 signups in 8 weeks (iOS 8, Android 6, web 1); median first session 1.3 min (p75 5.3); came
+back on day 1–3: 0 of 13; ever came back: 1 of 15; push opt-in 0 of 3 lesson finishers; 0
+payers; 0 bulk completions since 0.1 shipped. Push prompts read 0 because the in-flow prompt
+only went out by OTA today. Return detection rests on `last_seen_at` (82 of 134 users have it;
+`last_login` saw only 6 returns), so a day-2 visit followed by a later one can be missed
+unless that visit also logged a funnel event or completion.
 
 **Gate before Phase 4** (read on at least 40 new users):
 came back within 3 days ≥ 25% · push opt-in ≥ 40% of lesson finishers · lesson 1 read rather

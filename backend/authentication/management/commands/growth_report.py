@@ -6,7 +6,9 @@ from django.core.management.base import BaseCommand
 from authentication.services.growth_report import (
     GATE_MIN_NEW_USERS,
     GATE_PUSH_OPT_IN,
+    GATE_LESSON_1_READ,
     GATE_RETURN_D3,
+    READ_SECONDS_PER_SECTION,
     build_growth_report,
 )
 
@@ -20,7 +22,7 @@ def _fmt_rate(rate):
 
 
 def _fmt_gate(value):
-    return {True: "PASS", False: "not yet", None: "not measured (needs 1.2)"}[value]
+    return {True: "PASS", False: "not yet", None: "no data yet"}[value]
 
 
 class Command(BaseCommand):
@@ -82,6 +84,12 @@ class Command(BaseCommand):
             f"  push opt-in          {c['finishers_with_push_token']}/{c['lesson_finishers']} "
             f"lesson finishers ({_fmt_pct(c['push_opt_in_pct'])})"
         )
+        r1 = c["lesson_1_read"]
+        w(
+            f"  lesson 1 read        {r1['read']}/{r1['users']} ({_fmt_pct(r1['pct'])}), median "
+            f"{c['lesson_1_median_section_seconds']} s per section "
+            f"(read = >= {READ_SECONDS_PER_SECTION} s)"
+        )
         prompts = ", ".join(f"{k} {v}" for k, v in c["push_prompts_by_source"].items()) or "none"
         w(f"  push prompts         {prompts}\n")
 
@@ -89,4 +97,4 @@ class Command(BaseCommand):
         w(f"  new users >= {GATE_MIN_NEW_USERS}        {_fmt_gate(g['enough_new_users'])}")
         w(f"  back day 1-3 >= {GATE_RETURN_D3:g}%    {_fmt_gate(g['return_d1_3_ok'])}")
         w(f"  push opt-in >= {GATE_PUSH_OPT_IN:g}%     {_fmt_gate(g['push_opt_in_ok'])}")
-        w(f"  lesson 1 read >= 50%   {_fmt_gate(g['lesson_1_read_ok'])}")
+        w(f"  lesson 1 read >= {GATE_LESSON_1_READ:g}%  {_fmt_gate(g['lesson_1_read_ok'])}")

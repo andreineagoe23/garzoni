@@ -7,7 +7,15 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from authentication.services.growth_report import build_growth_report
-from education.models import Course, Lesson, LessonCompletion, Path, UserProgress
+from education.models import (
+    Course,
+    Lesson,
+    LessonCompletion,
+    LessonSection,
+    Path,
+    SectionCompletion,
+    UserProgress,
+)
 from finance.models import FunnelEvent
 
 AS_OF = date(2026, 12, 16)
@@ -57,6 +65,15 @@ class GrowthReportTests(TestCase):
         self.complete(self.alice, self.lessons[0], at(8, 10, 15))
         self.complete(self.alice, self.lessons[1], at(8, 10, 15, ms=100))
 
+        # alice reads lesson 1 (30 s per section), bob taps through it (2 s)
+        sections = [
+            LessonSection.objects.create(lesson=self.lessons[0], order=i, title=f"S{i}")
+            for i in (1, 2, 3)
+        ]
+        for i, section in enumerate(sections):
+            self.section(self.alice, section, at(8, 10) + timedelta(seconds=30 * i))
+            self.section(self.bob, section, at(9, 12) + timedelta(seconds=2 * i))
+
         self.event(self.bob, "journey_view", at(9, 12))
         self.complete(self.bob, self.lessons[0], at(9, 12))
 
@@ -72,6 +89,11 @@ class GrowthReportTests(TestCase):
         progress, _ = UserProgress.objects.get_or_create(user=user, course=self.course)
         c = LessonCompletion.objects.create(user_progress=progress, lesson=lesson)
         LessonCompletion.objects.filter(pk=c.pk).update(completed_at=ts)
+
+    def section(self, user, section, ts):
+        progress, _ = UserProgress.objects.get_or_create(user=user, course=self.course)
+        c = SectionCompletion.objects.create(user_progress=progress, section=section)
+        SectionCompletion.objects.filter(pk=c.pk).update(completed_at=ts)
 
     def test_weekly_rows(self):
         report = build_growth_report(weeks=2, as_of=AS_OF)
@@ -104,6 +126,9 @@ class GrowthReportTests(TestCase):
         self.assertEqual(cohort["active_day_28_plus"]["users"], 0)
         self.assertEqual((cohort["lesson_finishers"], cohort["push_opt_in_pct"]), (2, 50.0))
         self.assertEqual(cohort["push_prompts_by_source"]["lesson_flow:accepted"], 1)
+        self.assertEqual(cohort["lesson_1_read"], {"users": 2, "read": 1, "pct": 50.0})
+        self.assertEqual(cohort["lesson_1_median_section_seconds"], 16.0)
+        self.assertTrue(report["gate"]["lesson_1_read_ok"])
         self.assertTrue(report["gate"]["return_d1_3_ok"])
         self.assertFalse(report["gate"]["enough_new_users"])
 
