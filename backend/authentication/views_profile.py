@@ -14,7 +14,10 @@ from authentication.serializers import (
     FinancialProfileSerializer,
     UserEmailPreferenceSerializer,
 )
-from authentication.services.client_timezone import apply_request_timezone
+from authentication.services.client_timezone import (
+    apply_request_language,
+    apply_request_timezone,
+)
 from authentication.services.profile import (
     build_activity_heatmap,
     build_profile_payload,
@@ -34,6 +37,8 @@ class UserProfileView(generics.GenericAPIView):
         """Retrieve and return the user's profile data."""
         user_profile = UserProfile.objects.select_related("user").get(user=request.user)
         apply_request_timezone(request, user_profile)
+        if apply_request_language(request, user_profile):
+            safe_enqueue_sync_user_to_customer_io(request.user.id)
         payload = build_profile_payload(request.user, user_profile)
         return Response(payload)
 

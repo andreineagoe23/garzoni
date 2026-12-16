@@ -102,6 +102,9 @@ class UserProfile(models.Model):
     # push token. Evening nudges are worthless if they land at 04:00 local, so the
     # streak sweep runs hourly and only picks users whose *local* hour matches.
     timezone_name = models.CharField(max_length=64, blank=True, default="")
+    # App UI language ("en" | "ro") from the X-App-Language header, stored on the profile
+    # fetch and sent to Customer.io so Romanian users can be segmented (audit 2026-11, 1.5).
+    language = models.CharField(max_length=10, blank=True, default="")
     # Sign in with Apple: stable subject from Apple identity token (`sub` claim)
     apple_sub = models.CharField(
         max_length=255,

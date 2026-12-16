@@ -52,6 +52,7 @@ def build_identify_traits(user: User) -> dict[str, Any]:
         # keeps getting routed down the push branch instead of the email one.
         traits["has_mobile_app"] = bool((profile.expo_push_token or "").strip()) and push_opt_in
         traits["email_reminder_preference"] = profile.email_reminder_preference or "none"
+        traits["language"] = profile.language or ""
         if profile.last_login_date:
             traits["last_login_date"] = profile.last_login_date.isoformat()
         if profile.last_completed_date:

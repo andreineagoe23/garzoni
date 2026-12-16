@@ -1,4 +1,6 @@
-"""Device time zone captured from ``X-Garzoni-Timezone`` on the profile fetch (audit 0.3)."""
+"""Device time zone (audit 0.3) and app language (audit 1.5) captured on the profile fetch."""
+
+from unittest import mock
 
 from django.contrib.auth.models import User
 from django.urls import reverse
@@ -6,6 +8,7 @@ from rest_framework.test import APITestCase
 
 from authentication.models import UserProfile
 from authentication.services.client_timezone import normalize_timezone
+from notifications.profile_sync import build_identify_traits
 
 
 class ClientTimezoneTests(APITestCase):
@@ -41,3 +44,36 @@ class ClientTimezoneTests(APITestCase):
         self.assertEqual(normalize_timezone(" Europe/London "), "Europe/London")
         self.assertEqual(normalize_timezone("Not/AZone"), "")
         self.assertEqual(normalize_timezone(None), "")
+
+
+@mock.patch("authentication.views_profile.safe_enqueue_sync_user_to_customer_io")
+class ClientLanguageTests(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="lang-user", email="lang@example.com", password="pass12345"
+        )
+        self.profile, _ = UserProfile.objects.get_or_create(user=self.user)
+        self.client.force_authenticate(user=self.user)
+
+    def _fetch(self, lang):
+        return self.client.get(reverse("userprofile"), HTTP_X_APP_LANGUAGE=lang)
+
+    def test_language_stored_and_synced_once(self, sync):
+        self.assertEqual(self._fetch("ro").status_code, 200)
+        self.assertEqual(self._fetch("ro").status_code, 200)
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.language, "ro")
+        sync.assert_called_once_with(self.user.id)
+        self.assertEqual(build_identify_traits(self.user)["language"], "ro")
+
+    def test_unsupported_language_ignored(self, sync):
+        self.profile.language = "en"
+        self.profile.save(update_fields=["language"])
+
+        for value in ("fr", "", "xx-YY"):
+            self.assertEqual(self._fetch(value).status_code, 200)
+
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.language, "en")
+        sync.assert_not_called()
