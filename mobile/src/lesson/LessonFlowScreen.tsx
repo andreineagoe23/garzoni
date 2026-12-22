@@ -29,6 +29,7 @@ import {
   getToolPracticeCtaForSkill,
   type MascotSituation,
   type MascotType,
+  type UserProfile,
   localizeSectionTitle,
 } from "@garzoni/core";
 import ConfettiCannon from "react-native-confetti-cannon";
@@ -51,6 +52,7 @@ import ExerciseSection from "../components/lesson/ExerciseSection";
 import { useLessonFlow, type FlowItem } from "./useLessonFlow";
 import RewardClaimModal from "../components/engagement/RewardClaimModal";
 import PushPromptScreen from "../components/onboarding/PushPromptScreen";
+import { scheduleStreakReminder } from "../streak/streakReminder";
 import {
   hasAskedForPush,
   markAskedForPush,
@@ -642,13 +644,25 @@ export default function LessonFlowScreen({
       await waitLessonCheckpoint(checkpointLessonId);
       if (!takeLessonJustCompleted()) return;
       const asked = await maybeShowPushPrompt();
+      // The dashboard re-arms the 8pm reminder on every profile refetch, but a
+      // first lesson grants permission only now, after that refetch, and
+      // onboarding deep-links here with no dashboard mounted. Arm it here too.
+      // A lesson was just completed, so today counts even before the refetch
+      // carrying the new streak lands.
+      const cached = queryClient.getQueryData<UserProfile>(queryKeys.profile());
+      void scheduleStreakReminder(Math.max(cached?.streak ?? 0, 1));
       if (!asked) {
         void import("../bootstrap/reviewPrompt").then(
           ({ maybeRequestReview }) => maybeRequestReview("lesson_complete"),
         );
       }
     },
-    [maybeShowPushPrompt, takeLessonJustCompleted, waitLessonCheckpoint],
+    [
+      maybeShowPushPrompt,
+      queryClient,
+      takeLessonJustCompleted,
+      waitLessonCheckpoint,
+    ],
   );
 
   const clearTransientLessonMascot = useCallback(() => {
