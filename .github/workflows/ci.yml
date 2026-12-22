@@ -90,9 +90,13 @@ jobs:
           python manage.py verify_lesson_video_embeds --fix
           python manage.py validate_lesson_quality_gates
 
+      # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, moderate): Pillow ImageMath integer
+      # divide/modulo can crash on INT32_MIN / -1. No fixed release yet (13.0.0 is
+      # the latest, 2026-12-22), and the backend never calls ImageMath. Remove the
+      # ignore once Pillow ships a fix and the pin moves to it.
       - name: Security (pip-audit)
         run: |
-          pip-audit -r backend/requirements.txt
+          pip-audit -r backend/requirements.txt --ignore-vuln CVE-2026-137940
 
   frontend-js:
     name: Frontend (JS)
