@@ -7,7 +7,11 @@ Single source of truth for store text from 2026-09-27. Supersedes `docs/archive/
 
 - **Truthful numbers only.** Prod has ~175 lessons across 35 courses; copy says **150+** so it
   stays true as content moves. No exercise counts, no "∞", no "offline-first".
-- Free tier = 3 learning activities a day. Plus £6.99/mo or £59.99/yr, Pro £7.99/mo or £69.99/yr
+- Free tier = the Basic Finance path only (25 of 175 lessons), 5 hearts refilling every 30 min,
+  5 AI tutor questions a day. Plus adds Personal Finance, Financial Mindset and Everyday Money
+  Skills; Pro adds Real Estate, Crypto and Forex (`Path.access_tier`). There is no daily lesson
+  limit: the "3 learning activities a day" in earlier copy was never built (corrected 2026-12-22).
+  Plus £6.99/mo or £59.99/yr, Pro £7.99/mo or £69.99/yr
   (`docs/prod/subscription-matrix.md`).
 - UK spelling in English. Romanian with diacritics (keyword field without — users type without).
 - Every release carries "What's new" in en + ro.
@@ -84,7 +88,7 @@ BUILD THE HABIT
 Learning personal finance works like learning a language: a little every day beats a lot once a month. Daily reminders and streak alerts keep your 5-minute money lesson on track, and missions and XP make it feel like a game, not a chore. Refer a friend and you both get rewarded.
 
 FAQ
-Is Garzoni free? Yes. Start free with 3 learning activities a day. Garzoni Plus unlocks unlimited learning, and Garzoni Pro adds the voice tutor and receipt scanning.
+Is Garzoni free? Yes. The Basic Finance path (25 lessons) is free, with 5 AI tutor questions a day. Garzoni Plus adds Personal Finance, Financial Mindset and Everyday Money Skills, a personalised learning path and 50 AI tutor questions a day. Garzoni Pro unlocks every path, including Real Estate, Crypto and Forex, plus the voice tutor and receipt scanning.
 Do I need any finance knowledge? None at all. Lessons start from zero and grow with you.
 How long is a lesson? About 5 minutes, built for commutes, coffee breaks and queues.
 Is this financial advice? No. Garzoni is a financial education app. We teach the skills; the decisions stay yours.
@@ -101,7 +105,7 @@ Privacy Policy: https://garzoni.app/privacy-policy
 Terms of Use (EULA): https://garzoni.app/terms-of-service
 ```
 
-## App Store — Romanian (new; not live yet)
+## App Store — Romanian (live since 1.2.2, 2026-11-17)
 
 | Field | Value | Limit |
 |---|---|---|
@@ -147,7 +151,7 @@ CONSTRUIEȘTE OBICEIUL
 Educația financiară funcționează ca învățarea unei limbi străine: puțin în fiecare zi bate mult o dată pe lună. Memento-urile zilnice și alertele de serie îți păstrează lecția de 5 minute pe drumul cel bun. Recomandă un prieten și amândoi primiți recompense.
 
 ÎNTREBĂRI FRECVENTE
-Este Garzoni gratuit? Da. Începi gratuit, cu 3 activități de învățare pe zi. Garzoni Plus deblochează învățarea nelimitată, iar Garzoni Pro adaugă tutorul vocal și scanarea bonurilor.
+Este Garzoni gratuit? Da. Traseul Finanțe de bază (25 de lecții) este gratuit, cu 5 întrebări pe zi pentru tutorul AI. Garzoni Plus adaugă Finanțe personale, Mentalitate financiară și Abilități financiare de zi cu zi, un traseu de învățare personalizat și 50 de întrebări pe zi pentru tutorul AI. Garzoni Pro deblochează toate traseele, inclusiv Imobiliare, Crypto și Forex, plus tutorul vocal și scanarea bonurilor.
 Am nevoie de cunoștințe financiare? Deloc. Lecțiile pornesc de la zero și cresc odată cu tine.
 Cât durează o lecție? Aproximativ 5 minute, perfecte pentru navetă sau pauza de cafea.
 Este consultanță financiară? Nu. Garzoni este o aplicație de educație financiară. Noi te învățăm abilitățile; deciziile îți aparțin.
@@ -211,7 +215,7 @@ BUILD THE HABIT
 Learning personal finance works like learning a language: a little every day beats a lot once a month. Daily reminders and streak alerts keep your 5-minute money lesson on track, and missions and XP make it feel like a game, not a chore. Refer a friend and you both get rewarded.
 
 FAQ
-Is Garzoni free? Yes. Start free with 3 learning activities a day. Garzoni Plus unlocks unlimited learning, and Garzoni Pro adds the voice tutor and receipt scanning.
+Is Garzoni free? Yes. The Basic Finance path (25 lessons) is free, with 5 AI tutor questions a day. Garzoni Plus adds Personal Finance, Financial Mindset and Everyday Money Skills, a personalised learning path and 50 AI tutor questions a day. Garzoni Pro unlocks every path, including Real Estate, Crypto and Forex, plus the voice tutor and receipt scanning.
 Do I need any finance knowledge? None at all. Lessons start from zero and grow with you.
 How long is a lesson? About 5 minutes, built for commutes, coffee breaks and queues.
 Is this financial advice? No. Garzoni is a financial education app. We teach the skills; the decisions stay yours.
@@ -265,7 +269,7 @@ CONSTRUIEȘTE OBICEIUL
 Educația financiară funcționează ca învățarea unei limbi străine: puțin în fiecare zi bate mult o dată pe lună. Memento-urile zilnice și alertele de serie îți păstrează lecția de 5 minute pe drumul cel bun. Recomandă un prieten și amândoi primiți recompense.
 
 ÎNTREBĂRI FRECVENTE
-Este Garzoni gratuit? Da. Începi gratuit, cu 3 activități de învățare pe zi. Garzoni Plus deblochează învățarea nelimitată, iar Garzoni Pro adaugă tutorul vocal și scanarea bonurilor.
+Este Garzoni gratuit? Da. Traseul Finanțe de bază (25 de lecții) este gratuit, cu 5 întrebări pe zi pentru tutorul AI. Garzoni Plus adaugă Finanțe personale, Mentalitate financiară și Abilități financiare de zi cu zi, un traseu de învățare personalizat și 50 de întrebări pe zi pentru tutorul AI. Garzoni Pro deblochează toate traseele, inclusiv Imobiliare, Crypto și Forex, plus tutorul vocal și scanarea bonurilor.
 Am nevoie de cunoștințe financiare? Deloc. Lecțiile pornesc de la zero și cresc odată cu tine.
 Cât durează o lecție? Aproximativ 5 minute, perfecte pentru navetă sau pauza de cafea.
 Este consultanță financiară? Nu. Garzoni este o aplicație de educație financiară. Noi te învățăm abilitățile; deciziile îți aparțin.
@@ -274,6 +278,48 @@ Este consultanță financiară? Nu. Garzoni este o aplicație de educație finan
 ```
 
 ---
+
+## App Store and Google Play — English (US) (drafted 2026-12-22, not live)
+
+Growth plan 2.2: most users are outside the UK, and the US storefront falls back to the en-GB
+listing (pounds, UK spelling). Title, subtitle and promo text match en-GB.
+
+| Field | Value | Limit |
+|---|---|---|
+| Keywords (iOS) | `personal,financial,literacy,course,quiz,beginner,stocks,crypto,saving,credit,debt,retirement,401k` | 97/100 bytes |
+
+Description = the en-GB text with US spelling (personalized, categorize, leveling, canceled),
+`$1,000` for `£1,000`, "paycheck to paycheck", "lines" for "queues", and the iOS price block
+replaced by "Garzoni Plus and Garzoni Pro are available as monthly or yearly subscriptions. Prices
+are shown in your local currency before you subscribe." (US price points are set per storefront;
+quote them only after checking App Store Connect.) The iOS copy lives in `mobile/store.config.json`
+under `en-US` and ships with the next `eas metadata:push`. Play en-US is not created yet: adding it
+goes live at once, so it waits for Andrei's yes. Before relying on the extra keyword field, check
+Apple's current table of which locales each storefront indexes.
+
+## What's new — 1.2.3
+
+en:
+
+```
+What's new in 1.2.3
+• Turn on reminders right at the end of your first lesson
+• Your evening reminder is set the moment you finish a lesson
+• Reminders follow your own time zone
+• Bug fixes and polish
+```
+
+ro:
+
+```
+Noutăți în 1.2.3
+• Poți activa memento-urile chiar la finalul primei lecții
+• Memento-ul de seară se setează imediat ce termini o lecție
+• Memento-urile respectă fusul tău orar
+• Remedieri și îmbunătățiri
+```
+
+If the lesson 1 rework (growth plan 1.3) ships in this release, add a line for it.
 
 ## What's new — 1.2.1
 

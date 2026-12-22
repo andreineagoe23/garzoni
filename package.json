@@ -39,6 +39,7 @@
     "typecheck:mobile": "pnpm --filter @garzoni/mobile exec tsc --noEmit",
     "typecheck": "pnpm run typecheck:core && pnpm run typecheck:web && pnpm run typecheck:mobile",
     "lint:mobile": "pnpm --filter @garzoni/mobile lint",
+    "growth:ranks": "node scripts/growth/ranks.mjs",
     "format:backend": "black backend/",
     "lint:backend": "black --check backend && flake8 backend",
     "qa:backend": "pnpm run lint:backend",

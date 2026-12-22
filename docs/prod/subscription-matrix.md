@@ -18,7 +18,7 @@ Currency: GBP. Channels: RevenueCat everywhere — **Web Billing (Stripe-backed)
 
 | Capability                                           | Starter                 | Plus           | Pro                         |
 | ---------------------------------------------------- | ----------------------- | -------------- | --------------------------- |
-| Daily learning limit                                 | 3 core actions/day      | Unlimited      | Unlimited                   |
+| Daily learning limit (**not built**, see note)       | 3 core actions/day      | Unlimited      | Unlimited                   |
 | Hints                                                | 2 lesson/quiz hints/day | Unlimited      | Unlimited                   |
 | Streak repair                                        | Locked                  | 1/day          | 1/day                       |
 | Downloads                                            | 1 cert/share/day        | Unlimited      | Unlimited                   |
