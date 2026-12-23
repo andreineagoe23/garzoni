@@ -279,7 +279,7 @@ Este consultanță financiară? Nu. Garzoni este o aplicație de educație finan
 
 ---
 
-## App Store and Google Play — English (US) (drafted 2026-12-22, not live)
+## App Store and Google Play — English (US) (Play live 2026-12-23; iOS ships with 1.2.3)
 
 Growth plan 2.2: most users are outside the UK, and the US storefront falls back to the en-GB
 listing (pounds, UK spelling). Title, subtitle and promo text match en-GB.
@@ -293,8 +293,8 @@ Description = the en-GB text with US spelling (personalized, categorize, levelin
 replaced by "Garzoni Plus and Garzoni Pro are available as monthly or yearly subscriptions. Prices
 are shown in your local currency before you subscribe." (US price points are set per storefront;
 quote them only after checking App Store Connect.) The iOS copy lives in `mobile/store.config.json`
-under `en-US` and ships with the next `eas metadata:push`. Play en-US is not created yet: adding it
-goes live at once, so it waits for Andrei's yes. Before relying on the extra keyword field, check
+under `en-US` and ships with the next `eas metadata:push`. Play en-US was created 2026-12-23 from the
+live en-GB text with the same changes (no price block on Play). Before relying on the extra keyword field, check
 Apple's current table of which locales each storefront indexes.
 
 ## What's new — 1.2.3
@@ -319,7 +319,8 @@ Noutăți în 1.2.3
 • Remedieri și îmbunătățiri
 ```
 
-If the lesson 1 rework (growth plan 1.3) ships in this release, add a line for it.
+Shipped: Play production vc23 and iOS build 9 submitted, 2026-12-23. The Play MCP files release
+notes under en-US only; en-GB and ro go in through Play Console.
 
 ## What's new — 1.2.1
 
