@@ -1,6 +1,5 @@
 {% extends "emails/_base.html" %} {% block title %}Action needed: payment
-failed{% endblock %} {% block header %}Payment failed{% endblock %} {% block
-preheader %}We could not complete a recent payment — please update your billing
+failed{% endblock %} {% block header %}Payment failed{% endblock %} {% block preheader %}We could not complete a recent payment — please update your billing
 method.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">
   Hi {{ user.first_name|default:user.username }},

@@ -125,7 +125,7 @@ class PasswordResetRequestView(APIView):
 
     def post(self, request):
         """Process password reset requests by validating the email and sending a reset link."""
-        email = request.data.get("email")
+        email = str(request.data.get("email") or "").strip()
         if not email:
             return Response({"error": "Email is required."}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -134,7 +134,7 @@ class PasswordResetRequestView(APIView):
         )
 
         try:
-            user = User.objects.get(email=email)
+            user = User.objects.get(email__iexact=email)
         except User.DoesNotExist:
             # Run dummy token generation to equalise timing with the found-user path
             # and prevent user-enumeration via response latency.
@@ -144,7 +144,7 @@ class PasswordResetRequestView(APIView):
             return generic_response
         except User.MultipleObjectsReturned:
             user = (
-                User.objects.filter(email=email, is_active=True)
+                User.objects.filter(email__iexact=email, is_active=True)
                 .order_by("-last_login", "-date_joined")
                 .first()
             )

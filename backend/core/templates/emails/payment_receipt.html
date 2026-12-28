@@ -1,6 +1,4 @@
-{% extends "emails/_base.html" %} {% block title %}Payment received – Garzoni{%
-endblock %} {% block header %}Payment received{% endblock %} {% block preheader
-%}We received your payment. Thank you.{% endblock %} {% block content %}
+{% extends "emails/_base.html" %} {% block title %}Payment received – Garzoni{% endblock %} {% block header %}Payment received{% endblock %} {% block preheader %}We received your payment. Thank you.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">
   Hi {{ user.first_name|default:user.username }},
 </p>

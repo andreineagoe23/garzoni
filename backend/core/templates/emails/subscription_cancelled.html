@@ -1,6 +1,4 @@
-{% extends "emails/_base.html" %} {% block title %}Subscription cancelled{%
-endblock %} {% block header %}Subscription cancelled{% endblock %} {% block
-preheader %}Your subscription has been cancelled. You’ll keep access until the
+{% extends "emails/_base.html" %} {% block title %}Subscription cancelled{% endblock %} {% block header %}Subscription cancelled{% endblock %} {% block preheader %}Your subscription has been cancelled. You’ll keep access until the
 end of your billing period.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">Hi {{ display_name }},</p>
 
@@ -20,8 +18,7 @@ end of your billing period.{% endblock %} {% block content %}
   <div style="font-weight: 800; color: #e6c87a; margin-bottom: 4px">Access</div>
   <div style="color: rgba(229, 231, 235, 0.85)">
     {% if access_until_str %} You’ll keep access until
-    <strong>{{ access_until_str }}</strong>. You won’t be charged again. {% else
-    %} You’ll keep access until the end of your current billing period. You
+    <strong>{{ access_until_str }}</strong>. You won’t be charged again. {% else %} You’ll keep access until the end of your current billing period. You
     won’t be charged again. {% endif %}
   </div>
 </div>

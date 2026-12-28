@@ -1,12 +1,8 @@
-{% extends "emails/_base.html" %} {% block title %}Your trial ends soon{%
-endblock %} {% block header %}Your trial ends in 2 days{% endblock %} {% block
-preheader %}A heads-up before your subscription starts billing.{% endblock %} {%
-block content %}
+{% extends "emails/_base.html" %} {% block title %}Your trial ends soon{% endblock %} {% block header %}Your trial ends in 2 days{% endblock %} {% block preheader %}A heads-up before your subscription starts billing.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">Hi {{ display_name }},</p>
 
 <p style="margin: 0 0 14px 0">
-  Your Garzoni free trial ends in <strong>2 days</strong>. {% if trial_end_str
-  %} Your billing date is <strong>{{ trial_end_str }}</strong>. {% endif %}
+  Your Garzoni free trial ends in <strong>2 days</strong>. {% if trial_end_str %} Your billing date is <strong>{{ trial_end_str }}</strong>. {% endif %}
 </p>
 
 <p

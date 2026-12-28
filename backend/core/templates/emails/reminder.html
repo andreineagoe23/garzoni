@@ -1,6 +1,4 @@
-{% extends "emails/_base.html" %} {% block title %}Your Garzoni reminder{%
-endblock %} {% block header %}Your {{ frequency|default:"weekly" }} reminder{%
-endblock %} {% block preheader %}A quick nudge to keep your learning streak
+{% extends "emails/_base.html" %} {% block title %}Your Garzoni reminder{% endblock %} {% block header %}Your {{ frequency|default:"weekly" }} reminder{% endblock %} {% block preheader %}A quick nudge to keep your learning streak
 alive.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">
   Hi {{ user.first_name|default:user.username }},
@@ -51,8 +49,7 @@ alive.{% endblock %} {% block content %}
   <a href="{{ preferences_link }}" style="color: #e6c87a; text-decoration: none"
     >Manage preferences</a
   >
-  {% endif %} {% if preferences_link and unsubscribe_link %} · {% endif %} {% if
-  unsubscribe_link %}
+  {% endif %} {% if preferences_link and unsubscribe_link %} · {% endif %} {% if unsubscribe_link %}
   <a href="{{ unsubscribe_link }}" style="color: #e6c87a; text-decoration: none"
     >Unsubscribe</a
   >

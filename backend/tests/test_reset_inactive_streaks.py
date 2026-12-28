@@ -114,3 +114,36 @@ class ResetInactiveStreaksTests(TestCase):
         reset_inactive_streaks.apply()
         profile.refresh_from_db()
         self.assertEqual(profile.streak, 2)
+
+    def test_owned_freeze_covers_the_missed_day(self):
+        from gamification.models import StreakItem
+
+        today = timezone.localdate()
+        profile = self.user.profile
+        UserProfile.objects.filter(pk=profile.pk).update(
+            streak=5, last_completed_date=today - timedelta(days=2)
+        )
+        StreakItem.objects.create(user=self.user, item_type="streak_freeze", quantity=1)
+
+        reset_inactive_streaks.apply()
+
+        profile.refresh_from_db()
+        self.assertEqual(profile.streak, 5)
+        self.assertEqual(profile.last_completed_date, today - timedelta(days=1))
+        self.assertEqual(StreakItem.objects.get(user=self.user).quantity, 0)
+
+    def test_streak_meta_says_when_today_already_counts(self):
+        from rest_framework.test import APIClient
+
+        from authentication.services.profile import invalidate_profile_cache
+
+        profile = self.user.profile
+        client = APIClient()
+        client.force_authenticate(self.user)
+        for last, expected in ((profile.local_today(), True), (None, False)):
+            with self.subTest(last=last):
+                UserProfile.objects.filter(pk=profile.pk).update(streak=1, last_completed_date=last)
+                self.user.refresh_from_db()
+                invalidate_profile_cache(self.user)
+                body = client.get("/api/userprofile/").json()
+                self.assertIs(body["streak_meta"]["completed_today"], expected)

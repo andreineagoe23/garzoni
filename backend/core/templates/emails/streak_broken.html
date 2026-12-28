@@ -1,7 +1,4 @@
-{% extends "emails/_base.html" %} {% block title %}Your streak ended{% endblock
-%} {% block header %}Your {{ streak_count }}-day streak ended{% endblock %} {%
-block preheader %}Come back today and start a new streak.{% endblock %} {% block
-content %}
+{% extends "emails/_base.html" %} {% block title %}Your streak ended{% endblock %} {% block header %}Your {{ streak_count }}-day streak ended{% endblock %} {% block preheader %}Come back today and start a new streak.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">Hi {{ display_name }},</p>
 <p style="margin: 0 0 14px 0">
   Your {{ streak_count }}-day streak has ended. It happens, and you can build it

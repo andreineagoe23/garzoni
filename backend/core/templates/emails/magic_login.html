@@ -1,13 +1,9 @@
-{% extends "emails/_base.html" %} {% block title %}Your Garzoni login link{%
-endblock %} {% block header %}Sign in to Garzoni{% endblock %} {% block
-preheader %}Use this one-time link to sign in. It expires soon.{% endblock %} {%
-block content %}
+{% extends "emails/_base.html" %} {% block title %}Your Garzoni login link{% endblock %} {% block header %}Sign in to Garzoni{% endblock %} {% block preheader %}Use this one-time link to sign in. It expires soon.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">
   Hi {{ user.first_name|default:user.username }},
 </p>
 <p style="margin: 0 0 14px 0">
-  Click the button below to sign in. This link expires in about {{
-  expires_minutes }} minutes.
+  Click the button below to sign in. This link expires in about {{ expires_minutes }} minutes.
 </p>
 <table
   role="presentation"

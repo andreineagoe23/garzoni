@@ -194,14 +194,18 @@ def build_activity_heatmap(user, days: int = 60) -> list:
     return result
 
 
+def _profile_cache_key(user, first_day) -> str:
+    """The one key both the read and the invalidation use. Bump when the payload shape changes."""
+    return f"user_profile_summary:v6:{user.id}:{first_day.isoformat()}"
+
+
 def build_profile_payload(user, profile: UserProfile):
     today = timezone.localdate()
     first_day = today.replace(day=1)
     last_day = (first_day + timezone.timedelta(days=32)).replace(day=1) - timezone.timedelta(days=1)
 
     cache_ttl = int(getattr(settings, "USER_PROFILE_CACHE_TTL_SECONDS", 300))
-    # Bump when profile shape changes so stale Redis entries cannot omit calendar breakdown.
-    cache_key = f"user_profile_summary:v5:{user.id}:{first_day.isoformat()}"
+    cache_key = _profile_cache_key(user, first_day)
     cached = cache.get(cache_key)
     if cached:
         return cached
@@ -319,6 +323,9 @@ def build_profile_payload(user, profile: UserProfile):
         "next_milestone": next_milestone,
         "days_to_next_milestone": days_to_next,
         "streak_at_risk": streak_at_risk,
+        "completed_today": bool(
+            streak_val and profile.last_completed_date == profile.local_today()
+        ),
     }
     payload["streak_meta"] = streak_meta
     payload["daily_goal"] = daily_goal
@@ -402,8 +409,7 @@ def invalidate_profile_cache(user, target_date=None):
     if target_date is None:
         target_date = timezone.localdate()
     first_day = target_date.replace(day=1)
-    for suffix in ("", ":v3", ":v4"):
-        cache.delete(f"user_profile_summary{suffix}:{user.id}:{first_day.isoformat()}")
+    cache.delete(_profile_cache_key(user, first_day))
 
 
 CANONICAL_SKILLS = ["Budgeting", "Saving", "Investing", "Markets"]

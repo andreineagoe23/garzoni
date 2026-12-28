@@ -1,7 +1,4 @@
-{% extends "emails/_base.html" %} {% block title %}Verify your Garzoni email{%
-endblock %} {% block header %}Verify your email{% endblock %} {% block preheader
-%}Confirm your email address to continue with Garzoni.{% endblock %} {% block
-content %}
+{% extends "emails/_base.html" %} {% block title %}Verify your Garzoni email{% endblock %} {% block header %}Verify your email{% endblock %} {% block preheader %}Confirm your email address to continue with Garzoni.{% endblock %} {% block content %}
 <p style="margin: 0 0 14px 0">
   Hi {{ user.first_name|default:user.username }},
 </p>

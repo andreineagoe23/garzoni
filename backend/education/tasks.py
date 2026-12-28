@@ -216,6 +216,10 @@ def reset_inactive_streaks(self):
         days_inactive = (profile.local_today() - last).days if last else None
         if days_inactive is not None and days_inactive <= 1:
             continue
+        # A freeze the user owns covers the missed day; without this the reset
+        # always ran first and no freeze was ever used.
+        if days_inactive == 2 and profile.streak and profile.apply_manual_streak_freezes():
+            continue
         previous_streak = int(profile.streak or 0)
         UserProgress.objects.filter(user=user).update(learning_session_count=0)
         UserProfile.objects.filter(pk=profile.pk).update(
