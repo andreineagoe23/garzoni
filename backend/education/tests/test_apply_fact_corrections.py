@@ -79,6 +79,7 @@ class ApplyFactCorrectionsTests(TestCase):
         self.assertEqual(self.text.text_content, "Up to £120,000.")
         self.assertEqual(self.payslip.exercise_data["question"], 'Tax "190". Net?')
         self.assertEqual(self.payslip.exercise_data["expected_value"], 1634)
+        self.assertNotIn("placeholder", self.payslip.exercise_data)
 
         self.assertIn("already fixed 2", self.run_command(entries))
 

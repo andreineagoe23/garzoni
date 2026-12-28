@@ -66,13 +66,6 @@ def replace_all(value, pairs):
     return value
 
 
-def set_expected(data, change):
-    old, new = change
-    if data.get("expected_value") not in (old, new):
-        raise Mismatch(f"expected_value {data.get('expected_value')!r}")
-    return {**data, "expected_value": new}
-
-
 def hint_gives_answer(data) -> bool:
     if not isinstance(data, dict) or data.get("expected_value") is None:
         return False
@@ -85,6 +78,14 @@ def hint_gives_answer(data) -> bool:
 
 def without_hint(data):
     return {k: v for k, v in data.items() if k != "placeholder"}
+
+
+def set_expected(data, change):
+    """Swap the answer and drop the hint, which was written for the old one."""
+    old, new = change
+    if data.get("expected_value") not in (old, new):
+        raise Mismatch(f"expected_value {data.get('expected_value')!r}")
+    return {**without_hint(data), "expected_value": new}
 
 
 def fix_pound(value):
