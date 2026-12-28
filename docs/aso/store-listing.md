@@ -329,8 +329,8 @@ Noutăți în 1.2.4
 • Remedieri și îmbunătățiri
 ```
 
-Sent 2026-12-28: Play production vc24 (notes under en-US only) and iOS build 10 uploaded, awaiting
-"Submit for review" in App Store Connect.
+Sent 2026-12-28: Play production vc24 (notes under en-US only) and iOS build 10 submitted for
+review.
 
 ## What's new — 1.2.3
 
