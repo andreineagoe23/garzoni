@@ -63,6 +63,9 @@ export const ANALYTICS_EVENTS = [
   "demo_lesson_started",
   "demo_lesson_completed",
   "journey_view",
+  "money_quiz_started",
+  "money_quiz_completed",
+  "money_quiz_shared",
 ] as const;
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];

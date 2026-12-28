@@ -20,6 +20,7 @@ _Last reviewed: 2026-10-08._
 | `/ro/guides/<slug>`                                                               | 7 Romanian guides                                                                                  | ro        | yes           | yes     |
 | `/calculators/compound-interest`, `/savings-goal`, `/50-30-20-budget`             | Free calculators in £                                                                              | en        | yes           | yes     |
 | `/ro/calculators/...`                                                             | The same three calculators in lei                                                                  | ro        | yes           | yes     |
+| `/quiz/money-knowledge`, `/ro/quiz/money-knowledge`                               | Ten-question money quiz: score, share button, links to matching lessons                            | en, ro    | yes           | yes     |
 | `/about`, `/authors/andrei-neagoe`, `/editorial-standards`                        | Company, author and editorial pages                                                                | en        | yes           | yes     |
 | `/privacy-policy`, `/cookie-policy`, `/terms-of-service`, `/financial-disclaimer` | Legal                                                                                              | en        | yes           | yes     |
 | `/subscriptions` (`/pricing` redirects here)                                      | Plans and checkout                                                                                 | en/ro     | crawlers only | yes     |
@@ -57,7 +58,7 @@ return a real 404.
 - **Structured data:** Organization (founder, alternate names, social profiles), WebSite,
   WebApplication and MobileApplication on every page; Article, Course, FAQ and Breadcrumb on content
   pages.
-- **Share images:** each lesson, guide, calculator and author page has its own 1200×630 card
+- **Share images:** each lesson, guide, calculator, quiz and author page has its own 1200×630 card
   (`frontend/scripts/og-card.mjs`), generated at build and cached by title.
 - **IndexNow:** each production build notifies Bing and others of changed lesson and guide URLs.
 - **AI crawlers:** `robots.txt` allows GPTBot, ClaudeBot, PerplexityBot and others, and Cloudflare is
@@ -80,6 +81,7 @@ return a real 404.
 | Landing page                  | `frontend/src/components/landing/` (`home/` holds the sections)                                 |
 | Public lessons and guides     | `frontend/src/components/learn/`, `guides/`; API in `backend/education/views_public.py`         |
 | Calculators                   | `frontend/src/components/calculators/`; maths in `packages/core/src/utils/calculators.ts`       |
+| Money quiz                    | `frontend/src/components/quiz/`; copy in `packages/core/src/locales/{en,ro}/quiz.json`          |
 | Edge routing                  | `frontend/middleware.ts` (snapshots, `/get`), `frontend/vercel.json` (redirects, 404s, headers) |
 | Pre-rendering and share cards | `frontend/scripts/prerender.mjs`, `frontend/scripts/og-card.mjs`                                |
 | Head tags and schema          | `frontend/src/components/seo/SeoHead.tsx`, `frontend/index.html`                                |

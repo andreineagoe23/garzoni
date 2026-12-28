@@ -43,6 +43,8 @@ PUBLIC_CALCULATOR_PATHS = (
     "/calculators/savings-goal",
     "/calculators/50-30-20-budget",
 )
+# The public quiz, registered in the same two places.
+PUBLIC_QUIZ_PATHS = ("/quiz/money-knowledge",)
 
 
 # Seed text left in Lesson.detailed_content by add_missing_courses (and its literal
@@ -458,10 +460,10 @@ def sitemap_xml(request):
     alternates[f"{site_url}/ro"] = home_links
     home_urls = [(f"{site_url}/ro", "1.0", "daily", None)]
 
-    # Public calculators exist in every language (static copy, no translation gate).
-    calculator_urls = [
+    # Public calculators and the quiz exist in every language (static copy, no translation gate).
+    tool_urls = [
         url
-        for path in PUBLIC_CALCULATOR_PATHS
+        for path in (*PUBLIC_CALCULATOR_PATHS, *PUBLIC_QUIZ_PATHS)
         for url in _versions(
             path, [DEFAULT_LANGUAGE, *TRANSLATED_LANGUAGES], "0.8", "monthly", None
         )
@@ -493,7 +495,7 @@ def sitemap_xml(request):
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">'
     )
     for loc, priority, changefreq, lastmod in (
-        static_urls + home_urls + index_urls + calculator_urls + lesson_urls + article_urls
+        static_urls + home_urls + index_urls + tool_urls + lesson_urls + article_urls
     ):
         parts.append("<url>")
         parts.append(f"<loc>{loc}</loc>")

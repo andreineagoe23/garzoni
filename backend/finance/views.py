@@ -3449,6 +3449,10 @@ class FunnelEventIngestView(APIView):
         "demo_lesson_started",
         "demo_lesson_completed",
         "journey_view",
+        # Public money knowledge quiz (/quiz/money-knowledge)
+        "money_quiz_started",
+        "money_quiz_completed",
+        "money_quiz_shared",
     }
 
     def post(self, request):

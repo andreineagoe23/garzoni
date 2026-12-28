@@ -33,6 +33,7 @@ const KIND_BY_SECTION = {
   learn: "lesson",
   guides: "guide",
   calculators: "calculator",
+  quiz: "quiz",
   authors: "author",
 };
 

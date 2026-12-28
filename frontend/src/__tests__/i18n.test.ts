@@ -26,12 +26,14 @@ const getAllLocaleKeys = (locale: "en" | "ro") => {
   const courses = loadJson(`locales/${locale}/courses.json`);
   const editorial = loadJson(`locales/${locale}/editorial.json`);
   const calculators = loadJson(`locales/${locale}/calculators.json`);
+  const moneyQuiz = loadJson(`locales/${locale}/quiz.json`);
   const merged = {
     ...common,
     shared,
     courses,
     editorial,
     calculators,
+    moneyQuiz,
   };
   return new Set(flattenKeys(merged));
 };

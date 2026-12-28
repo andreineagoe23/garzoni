@@ -27,7 +27,7 @@ const BMC_BUTTON_IMG =
 // sections. Each section defines its own list of links below.
 
 function Footer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const { isAuthenticated } = useAuth();
   const year = new Date().getFullYear();
@@ -63,6 +63,10 @@ function Footer() {
       links: [
         { label: "Free Lessons", to: "/learn" },
         { label: "Guides & Comparisons", to: "/guides" },
+        {
+          label: t("moneyQuiz.linkLabel"),
+          to: `${i18n.language?.startsWith("ro") ? "/ro" : ""}/quiz/money-knowledge`,
+        },
         { label: "About Garzoni", to: "/about" },
         { label: t("editorial.links.standards"), to: "/editorial-standards" },
         { label: t("editorial.links.author"), to: "/authors/andrei-neagoe" },

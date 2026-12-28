@@ -889,6 +889,8 @@
     "fallbackCourseTitle": "Lessons",
     "sampleQuestionBadge": "Try it",
     "readLesson": "Read lesson →",
+    "quizPrompt": "Not sure where to start?",
+    "quizLink": "Test your money knowledge with ten questions",
     "deeperTitle": "Ready to go deeper?",
     "deeperBody": "Sign up free to unlock the full learning path, quizzes, daily streaks, and Garzoni's AI-powered financial coach.",
     "deeperCta": "Create a free account",
@@ -911,6 +913,7 @@
       "lesson": "Free lesson",
       "guide": "Guide",
       "calculator": "Free calculator",
+      "quiz": "Free quiz",
       "author": "Author"
     }
   },

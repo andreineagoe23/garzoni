@@ -1,0 +1,180 @@
+{
+  "linkLabel": "Money knowledge quiz",
+  "seoTitle": "Money Knowledge Quiz: 10 Free Questions, No Signup | Garzoni",
+  "seoDescription": "Test your money knowledge with 10 free questions on interest, inflation, debt, budgeting and investing. See your score and learn what you missed. No signup.",
+  "breadcrumbs": {
+    "home": "Home",
+    "quiz": "Quiz"
+  },
+  "title": "Test your money knowledge",
+  "intro": "Ten questions on the ideas behind everyday money decisions. You get the answer and a short explanation after each one, and a score at the end.",
+  "start": {
+    "heading": "Before you start",
+    "body": "There is no signup and no time limit, and the questions apply in any country.",
+    "button": "Start the quiz"
+  },
+  "progress": "Question {{current}} of {{total}}",
+  "optionsLabel": "Answer options",
+  "feedback": {
+    "correct": "Correct.",
+    "incorrect": "Not quite. The answer is: {{answer}}.",
+    "correctTag": "Correct answer",
+    "yourTag": "Your answer"
+  },
+  "next": "Next question",
+  "finish": "See your score",
+  "results": {
+    "heading": "You scored {{score}} out of {{total}}",
+    "band": {
+      "low": "Several of these ideas are new to you. The lessons below explain them one at a time.",
+      "mid": "You know some of the basics. The lessons below cover the gaps.",
+      "high": "You know most of the basics. There is only a little left to look at.",
+      "full": "You got every question right."
+    },
+    "missedHeading": "Learn what you missed",
+    "missedIntro": "Each topic links to a free lesson you can read without an account.",
+    "missedLink": "Read the free lesson",
+    "noneMissed": "You did not miss anything. You can still browse the free lessons.",
+    "browse": "Browse free lessons",
+    "retry": "Try again"
+  },
+  "share": {
+    "button": "Share your score",
+    "text": "I scored {{score}} out of {{total}} on the Garzoni money knowledge quiz. How many can you get?",
+    "copied": "Copied. Paste it anywhere to share your score.",
+    "failed": "Copying did not work. You can copy this link:"
+  },
+  "disclaimer": "For education only, not financial advice.",
+  "covers": {
+    "heading": "What the quiz covers",
+    "body": "The questions check whether you understand an idea, not whether you remember a tax rate or a limit. Topics:"
+  },
+  "faqHeading": "Common questions",
+  "faq": {
+    "q1": "Is the quiz free?",
+    "a1": "Yes. All ten questions, the explanations and the linked lessons are free, and you do not need an account.",
+    "q2": "Does the quiz save my answers?",
+    "a2": "Not in a way you can come back to: your progress is gone when you close or reload the page. We record the final score and which topics were missed, so we can improve the lessons.",
+    "q3": "What is a good score?",
+    "a3": "There is no pass mark. A missed question shows you which topic to read about next, and you can take the quiz again as often as you like."
+  },
+  "cta": {
+    "heading": "Keep learning in short lessons",
+    "body": "Garzoni teaches budgeting, saving, debt and investing in five-minute lessons with practice questions. You can start for free.",
+    "button": "Start for free",
+    "appStore": "Get it on the App Store",
+    "googlePlay": "Get it on Google Play"
+  },
+  "questions": {
+    "netGross": {
+      "topic": "Gross and net pay",
+      "prompt": "Your job offer states a gross salary. What will reach your bank account?",
+      "options": {
+        "a": "The full gross amount, in equal payments",
+        "b": "The net amount, after any deductions",
+        "c": "The gross amount, plus any tax due",
+        "d": "The net amount, before any deductions"
+      },
+      "explanation": "Gross is your pay before deductions such as tax. Net, or take-home pay, is what is left after them, so it is the number to build a budget on."
+    },
+    "compound": {
+      "topic": "Compound interest",
+      "prompt": "You save 1,000 at 10% interest a year and leave the interest in. How much do you have after two years?",
+      "options": {
+        "a": "1,020",
+        "b": "1,200",
+        "c": "1,210",
+        "d": "1,220"
+      },
+      "explanation": "The first year adds 100, which makes 1,100. The second year adds 10% of 1,100, which is 110, because you also earn interest on the interest."
+    },
+    "inflation": {
+      "topic": "Inflation",
+      "prompt": "Prices rise by 5% in a year and your savings grow by 2%. What happens to what your savings can buy?",
+      "options": {
+        "a": "It falls, because prices grew faster",
+        "b": "It rises, because the balance is bigger",
+        "c": "It stays the same, because it was saved",
+        "d": "It doubles, because both numbers went up"
+      },
+      "explanation": "The balance is bigger, but it buys about 3% less than it did a year ago. Savings keep their buying power only if they grow at least as fast as prices."
+    },
+    "emergencyFund": {
+      "topic": "Emergency funds",
+      "prompt": "What is an emergency fund mainly for?",
+      "options": {
+        "a": "Earning the highest return possible",
+        "b": "Covering essential costs you did not expect",
+        "c": "Paying for holidays and planned purchases",
+        "d": "Replacing every kind of insurance you have"
+      },
+      "explanation": "It is money you can reach quickly if you lose your income or something breaks, so you do not have to borrow. Easy access matters more than a high return."
+    },
+    "diversification": {
+      "topic": "Diversification",
+      "prompt": "What does spreading money across many different investments do?",
+      "options": {
+        "a": "It guarantees that you cannot lose money",
+        "b": "It makes sure you beat the whole market",
+        "c": "It removes the need to pay any charges",
+        "d": "It limits the damage if one of them fails"
+      },
+      "explanation": "If one company or sector does badly, the others can soften the loss. It lowers risk but does not remove it, because markets can also fall together."
+    },
+    "aprAer": {
+      "topic": "APR and AER (APY)",
+      "prompt": "Savings accounts often show an AER, also called APY. What does it include that a simple yearly rate leaves out?",
+      "options": {
+        "a": "The effect of compounding within the year",
+        "b": "The effect of rising prices on your money",
+        "c": "The tax you may owe on the interest",
+        "d": "The profit the bank makes on the account"
+      },
+      "explanation": "AER counts interest earned on interest during the year, so you can compare accounts that pay monthly and yearly. For borrowing, the figure to compare is the APR."
+    },
+    "fixedVariable": {
+      "topic": "Fixed and variable costs",
+      "prompt": "Which of these is usually a fixed monthly cost?",
+      "options": {
+        "a": "Groceries",
+        "b": "Restaurant meals",
+        "c": "Rent",
+        "d": "Taxi rides"
+      },
+      "explanation": "Rent is usually the same each month, whatever you do. Groceries, meals out and taxis change with your choices, so they are easier to cut quickly."
+    },
+    "debtOrder": {
+      "topic": "Which debt to repay first",
+      "prompt": "You pay the minimum on all your debts and have some money left over. Which debt should get it if you want to pay the least interest?",
+      "options": {
+        "a": "The one with the highest interest rate",
+        "b": "The one with the largest balance left",
+        "c": "The one with the smallest balance left",
+        "d": "The one you have had for the longest time"
+      },
+      "explanation": "The same payment saves the most where the rate is highest. Clearing the smallest balance first can feel motivating, but it usually costs more in interest."
+    },
+    "riskReturn": {
+      "topic": "Risk and return",
+      "prompt": "Someone offers an investment with high returns and no risk. What does this most likely mean?",
+      "options": {
+        "a": "The investment is meant for beginners",
+        "b": "The returns have already been paid out",
+        "c": "The offer suits money you need very soon",
+        "d": "The risk is hidden or the offer is a scam"
+      },
+      "explanation": "The chance of a higher return normally comes with a higher chance of loss. A promise of one without the other is a common warning sign of fraud."
+    },
+    "opportunityCost": {
+      "topic": "Opportunity cost",
+      "prompt": "What is the opportunity cost of a choice?",
+      "options": {
+        "a": "The total price shown on the receipt",
+        "b": "The value of the best option you gave up",
+        "c": "The fee you pay for changing your mind",
+        "d": "The discount you get for buying early"
+      },
+      "explanation": "Money you spend on one thing cannot go to another. If you buy a new phone instead of saving for a trip, the trip is the opportunity cost."
+    }
+  }
+}

@@ -889,6 +889,8 @@
     "fallbackCourseTitle": "Lecții",
     "sampleQuestionBadge": "Încearcă",
     "readLesson": "Citește lecția →",
+    "quizPrompt": "Nu știi de unde să începi?",
+    "quizLink": "Testează-ți cunoștințele cu zece întrebări",
     "deeperTitle": "Vrei să mergi mai departe?",
     "deeperBody": "Înscrie-te gratuit ca să deblochezi traseul complet de învățare, testele, seriile zilnice și antrenorul financiar Garzoni cu AI.",
     "deeperCta": "Creează un cont gratuit",
@@ -911,6 +913,7 @@
       "lesson": "Lecție gratuită",
       "guide": "Ghid",
       "calculator": "Calculator gratuit",
+      "quiz": "Test gratuit",
       "author": "Autor"
     }
   },

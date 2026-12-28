@@ -37,6 +37,9 @@ export const SavingsGoalPage = React.lazy(
 export const BudgetRulePage = React.lazy(
   () => import("components/calculators/BudgetRulePage")
 );
+export const MoneyQuizPage = React.lazy(
+  () => import("components/quiz/MoneyQuizPage")
+);
 export const CoursePage = React.lazy(
   () => import("components/courses/CoursePage")
 );

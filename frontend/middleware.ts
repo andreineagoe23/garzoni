@@ -10,9 +10,9 @@ const AI_BOT_RE =
 // crawlers; the app takes over in the browser (src/bootstrap/prerenderHandoff.ts).
 // "/" and "/ro" stay crawler-only: the landing replays its entrance animations
 // when the app re-renders it, and "/" follows the visitor's UI language.
-// App routes (/login, /tools, /lessons, ...) never match.
+// App routes (/login, /tools, /lessons, /quiz/<course id>, ...) never match.
 const VISITOR_SNAPSHOT_RE =
-  /^\/(?:(?:ro\/)?(?:learn|guides)(?:\/[^/]+)?|(?:ro\/)?calculators\/[^/]+|authors\/[^/]+|about|editorial-standards|privacy-policy|cookie-policy|terms-of-service|financial-disclaimer)$/;
+  /^\/(?:(?:ro\/)?(?:learn|guides)(?:\/[^/]+)?|(?:ro\/)?calculators\/[^/]+|(?:ro\/)?quiz\/money-knowledge|authors\/[^/]+|about|editorial-standards|privacy-policy|cookie-policy|terms-of-service|financial-disclaimer)$/;
 
 // public/404.html sends a visitor whose lesson or guide has no snapshot (published
 // after this deploy) back with this flag, and they get the SPA, which renders it.

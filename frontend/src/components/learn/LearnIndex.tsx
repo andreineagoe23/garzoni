@@ -125,6 +125,10 @@ export default function LearnIndex() {
       <p style={{ fontSize: 18, lineHeight: 1.7, maxWidth: 720 }}>
         {t("learnIndex.intro")}
       </p>
+      <p>
+        {t("learnIndex.quizPrompt")}{" "}
+        <Link to={to("/quiz/money-knowledge")}>{t("learnIndex.quizLink")}</Link>
+      </p>
 
       {loading ? (
         <p>{t("learnIndex.loading")}</p>

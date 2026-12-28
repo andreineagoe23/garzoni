@@ -4,6 +4,7 @@ Allow: /learn/
 Allow: /guides/
 Allow: /about
 Allow: /marketing
+Allow: /quiz/money-knowledge
 Disallow: /onboarding
 Disallow: /all-topics
 Disallow: /personalized-path

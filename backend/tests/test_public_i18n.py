@@ -320,13 +320,14 @@ class SitemapHreflangTests(TestCase):
 
         self.assertEqual(len(locs), len(set(locs)))
 
-    def test_calculators_are_listed_in_both_languages_with_hreflang(self):
+    def test_calculators_and_quiz_are_listed_in_both_languages_with_hreflang(self):
         _, blocks = self._url_blocks()
 
         for path in (
             "/calculators/compound-interest",
             "/calculators/savings-goal",
             "/calculators/50-30-20-budget",
+            "/quiz/money-knowledge",
         ):
             for loc in (f"{SITE}{path}", f"{SITE}/ro{path}"):
                 self.assertIn(loc, blocks, f"{loc} missing from the sitemap")

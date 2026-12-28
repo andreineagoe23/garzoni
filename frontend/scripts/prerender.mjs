@@ -207,6 +207,8 @@ const STATIC_ROUTES = [
   "/ro/calculators/savings-goal",
   "/calculators/50-30-20-budget",
   "/ro/calculators/50-30-20-budget",
+  "/quiz/money-knowledge",
+  "/ro/quiz/money-knowledge",
   "/learn",
   "/guides",
   "/marketing",
@@ -717,7 +719,7 @@ async function writeLlmsFull(lessonSlugs, articleSlugs) {
 }
 
 /**
- * Share cards: dist/og/<route>.jpg for every lesson, guide, calculator and author
+ * Share cards: dist/og/<route>.jpg for every lesson, guide, calculator, quiz and author
  * snapshot whose page pointed og:image at its card (og-card.mjs).
  *
  * Cards are cached by content — template version + kicker + title — not by the

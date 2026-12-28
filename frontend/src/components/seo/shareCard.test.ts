@@ -13,6 +13,7 @@ describe("share card URLs", () => {
       "/learn/good-debt-vs-bad-debt",
       "/ro/guides/how-to-pay-off-debt",
       "/calculators/compound-interest",
+      "/quiz/money-knowledge",
       "/authors/andrei-neagoe",
     ]) {
       expect(shareImageUrl(route)).toBe(shareCardUrl(route));
@@ -22,11 +23,12 @@ describe("share card URLs", () => {
     );
   });
 
-  it("are drawn only for lessons, guides, calculators and authors", () => {
+  it("are drawn only for lessons, guides, calculators, the quiz and authors", () => {
     expect(shareCardKind("/learn/x")).toBe("lesson");
     expect(shareCardKind("/ro/learn/x")).toBe("lesson");
     expect(shareCardKind("/ro/guides/x")).toBe("guide");
     expect(shareCardKind("/calculators/compound-interest")).toBe("calculator");
+    expect(shareCardKind("/ro/quiz/money-knowledge")).toBe("quiz");
     expect(shareCardKind("/authors/andrei-neagoe")).toBe("author");
     expect(shareCardKind("/learn")).toBeNull();
     expect(shareCardKind("/ro/guides")).toBeNull();

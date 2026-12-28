@@ -47,6 +47,7 @@ import {
   CompoundInterestPage,
   SavingsGoalPage,
   BudgetRulePage,
+  MoneyQuizPage,
   NotFoundPage,
 } from "routes/lazyPages";
 
@@ -80,6 +81,7 @@ const AppRoutes = () => {
       />
       <Route path="/calculators/savings-goal" element={<SavingsGoalPage />} />
       <Route path="/calculators/50-30-20-budget" element={<BudgetRulePage />} />
+      <Route path="/quiz/money-knowledge" element={<MoneyQuizPage />} />
       {/* Romanian twins — the page reads its language from the /ro prefix. */}
       <Route path="/ro/learn" element={<LearnIndex />} />
       <Route path="/ro/learn/:slug" element={<PublicLesson />} />
@@ -97,6 +99,7 @@ const AppRoutes = () => {
         path="/ro/calculators/50-30-20-budget"
         element={<BudgetRulePage />}
       />
+      <Route path="/ro/quiz/money-knowledge" element={<MoneyQuizPage />} />
       <Route
         path="/privacy-policy"
         element={

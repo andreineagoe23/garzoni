@@ -1,0 +1,180 @@
+{
+  "linkLabel": "Test de cunoștințe financiare",
+  "seoTitle": "Test de educație financiară: 10 întrebări, fără cont | Garzoni",
+  "seoDescription": "Testează-ți cunoștințele despre bani cu 10 întrebări gratuite despre dobândă, inflație, datorii, buget și investiții. Vezi scorul și ce mai ai de învățat.",
+  "breadcrumbs": {
+    "home": "Acasă",
+    "quiz": "Test"
+  },
+  "title": "Testează-ți cunoștințele despre bani",
+  "intro": "Zece întrebări despre ideile din spatele deciziilor de zi cu zi legate de bani. După fiecare vezi răspunsul și o explicație scurtă, iar la final primești un scor.",
+  "start": {
+    "heading": "Înainte să începi",
+    "body": "Nu ai nevoie de cont și nu există limită de timp, iar întrebările sunt valabile în orice țară.",
+    "button": "Începe testul"
+  },
+  "progress": "Întrebarea {{current}} din {{total}}",
+  "optionsLabel": "Variante de răspuns",
+  "feedback": {
+    "correct": "Corect.",
+    "incorrect": "Nu chiar. Răspunsul corect este: {{answer}}.",
+    "correctTag": "Răspunsul corect",
+    "yourTag": "Răspunsul tău"
+  },
+  "next": "Întrebarea următoare",
+  "finish": "Vezi scorul",
+  "results": {
+    "heading": "Scorul tău: {{score}} din {{total}}",
+    "band": {
+      "low": "Mai multe dintre aceste idei sunt noi pentru tine. Lecțiile de mai jos le explică pe rând.",
+      "mid": "Știi o parte din noțiunile de bază. Lecțiile de mai jos acoperă ce lipsește.",
+      "high": "Știi cele mai multe noțiuni de bază. Mai ai puțin de aprofundat.",
+      "full": "Ai răspuns corect la toate întrebările."
+    },
+    "missedHeading": "Învață ce ai greșit",
+    "missedIntro": "Fiecare subiect duce la o lecție gratuită pe care o poți citi fără cont.",
+    "missedLink": "Citește lecția gratuită",
+    "noneMissed": "Nu ai greșit nimic. Poți răsfoi în continuare lecțiile gratuite.",
+    "browse": "Vezi lecțiile gratuite",
+    "retry": "Încearcă din nou"
+  },
+  "share": {
+    "button": "Distribuie scorul",
+    "text": "Am obținut {{score}} din {{total}} la testul Garzoni de cunoștințe despre bani. Tu câte știi?",
+    "copied": "Copiat. Lipește textul oriunde vrei ca să-ți distribui scorul.",
+    "failed": "Copierea nu a funcționat. Poți copia acest link:"
+  },
+  "disclaimer": "Doar în scop educativ, nu este consultanță financiară.",
+  "covers": {
+    "heading": "Ce acoperă testul",
+    "body": "Întrebările verifică dacă înțelegi o idee, nu dacă ții minte o cotă de impozit sau un plafon. Subiecte:"
+  },
+  "faqHeading": "Întrebări frecvente",
+  "faq": {
+    "q1": "Testul este gratuit?",
+    "a1": "Da. Toate cele zece întrebări, explicațiile și lecțiile recomandate sunt gratuite și nu ai nevoie de cont.",
+    "q2": "Testul îmi salvează răspunsurile?",
+    "a2": "Nu poți reveni la ele: progresul dispare când închizi sau reîncarci pagina. Înregistrăm scorul final și subiectele greșite, ca să îmbunătățim lecțiile.",
+    "q3": "Ce înseamnă un scor bun?",
+    "a3": "Nu există prag de trecere. O întrebare greșită îți arată despre ce să citești mai departe, iar testul îl poți repeta de câte ori vrei."
+  },
+  "cta": {
+    "heading": "Învață mai departe, în lecții scurte",
+    "body": "Garzoni te învață despre buget, economii, datorii și investiții în lecții de cinci minute, cu întrebări de exersat. Poți începe gratuit.",
+    "button": "Începe gratuit",
+    "appStore": "Descarcă din App Store",
+    "googlePlay": "Descarcă din Google Play"
+  },
+  "questions": {
+    "netGross": {
+      "topic": "Salariu brut și net",
+      "prompt": "Oferta ta de muncă menționează un salariu brut. Ce sumă îți va intra în cont?",
+      "options": {
+        "a": "Toată suma brută, în tranșe egale",
+        "b": "Suma netă, după toate reținerile",
+        "c": "Suma brută, plus impozitul datorat",
+        "d": "Suma netă, înainte de orice reținere"
+      },
+      "explanation": "Brutul este salariul înainte de rețineri, cum ar fi impozitul. Netul este ce rămâne după ele, așa că bugetul se face pornind de la net."
+    },
+    "compound": {
+      "topic": "Dobânda compusă",
+      "prompt": "Economisești 1.000 cu o dobândă de 10% pe an și lași dobânda în cont. Cât ai după doi ani?",
+      "options": {
+        "a": "1.020",
+        "b": "1.200",
+        "c": "1.210",
+        "d": "1.220"
+      },
+      "explanation": "Primul an adaugă 100, deci ajungi la 1.100. Al doilea an adaugă 10% din 1.100, adică 110, pentru că primești dobândă și la dobândă."
+    },
+    "inflation": {
+      "topic": "Inflația",
+      "prompt": "Prețurile cresc cu 5% într-un an, iar economiile tale cresc cu 2%. Ce se întâmplă cu ce poți cumpăra din ele?",
+      "options": {
+        "a": "Scade, pentru că prețurile au crescut mai repede",
+        "b": "Crește, pentru că ai o sumă mai mare în cont",
+        "c": "Rămâne la fel, pentru că banii au fost economisiți",
+        "d": "Se dublează, pentru că ambele valori au crescut"
+      },
+      "explanation": "Suma din cont e mai mare, dar cumperi cu ea cu aproximativ 3% mai puțin decât acum un an. Economiile își păstrează puterea de cumpărare doar dacă cresc cel puțin la fel de repede ca prețurile."
+    },
+    "emergencyFund": {
+      "topic": "Fondul de urgență",
+      "prompt": "La ce folosește în principal un fond de urgență?",
+      "options": {
+        "a": "La obținerea celui mai mare câștig posibil",
+        "b": "La acoperirea cheltuielilor esențiale neprevăzute",
+        "c": "La plata vacanțelor și a cumpărăturilor planificate",
+        "d": "La înlocuirea tuturor asigurărilor pe care le ai"
+      },
+      "explanation": "Sunt bani la care ajungi repede dacă îți pierzi venitul sau se strică ceva, ca să nu fie nevoie să te împrumuți. Accesul ușor contează mai mult decât un câștig mare."
+    },
+    "diversification": {
+      "topic": "Diversificarea",
+      "prompt": "Ce efect are împărțirea banilor între multe investiții diferite?",
+      "options": {
+        "a": "Garantează că nu poți pierde bani",
+        "b": "Te asigură că vei depăși piața",
+        "c": "Elimină toate comisioanele de plătit",
+        "d": "Limitează paguba dacă una eșuează"
+      },
+      "explanation": "Dacă unei companii sau unui sector îi merge prost, celelalte pot atenua pierderea. Riscul scade, dar nu dispare, pentru că piețele pot cădea și împreună."
+    },
+    "aprAer": {
+      "topic": "DAE (APR) și AER",
+      "prompt": "Conturile de economii pot afișa o rată anuală efectivă (AER sau APY). Ce include ea și nu apare într-o dobândă anuală simplă?",
+      "options": {
+        "a": "Efectul capitalizării dobânzii în cursul anului",
+        "b": "Efectul creșterii prețurilor asupra banilor tăi",
+        "c": "Impozitul pe care îl poți datora pentru dobândă",
+        "d": "Profitul pe care îl obține banca din acest cont"
+      },
+      "explanation": "AER ține cont de dobânda câștigată la dobândă în cursul anului, așa că poți compara conturi care plătesc lunar cu unele care plătesc anual. La credite, cifra de comparat este DAE (APR în engleză)."
+    },
+    "fixedVariable": {
+      "topic": "Cheltuieli fixe și variabile",
+      "prompt": "Care dintre acestea este de obicei o cheltuială lunară fixă?",
+      "options": {
+        "a": "Alimentele",
+        "b": "Mesele în oraș",
+        "c": "Chiria",
+        "d": "Cursele cu taxiul"
+      },
+      "explanation": "Chiria este de obicei aceeași în fiecare lună, orice ai face. Alimentele, mesele în oraș și taxiul depind de alegerile tale, deci le poți reduce mai repede."
+    },
+    "debtOrder": {
+      "topic": "Ce datorie plătești prima",
+      "prompt": "Plătești rata minimă la toate datoriile și îți mai rămân niște bani. Spre ce datorie îi îndrepți dacă vrei să plătești cât mai puțină dobândă?",
+      "options": {
+        "a": "Spre cea cu dobânda cea mai mare",
+        "b": "Spre cea cu soldul cel mai mare",
+        "c": "Spre cea cu soldul cel mai mic",
+        "d": "Spre cea pe care o ai de cel mai mult timp"
+      },
+      "explanation": "Aceeași plată economisește cel mai mult acolo unde dobânda e cea mai mare. Dacă achiți întâi soldul cel mai mic, te poate motiva, dar de obicei plătești mai multă dobândă."
+    },
+    "riskReturn": {
+      "topic": "Risc și câștig",
+      "prompt": "Cineva îți propune o investiție cu câștiguri mari și fără niciun risc. Ce înseamnă asta, cel mai probabil?",
+      "options": {
+        "a": "Investiția este gândită pentru începători",
+        "b": "Câștigurile au fost deja plătite altora",
+        "c": "Oferta e potrivită pentru bani de care ai nevoie curând",
+        "d": "Riscul este ascuns sau oferta este o înșelătorie"
+      },
+      "explanation": "Șansa unui câștig mai mare vine, în mod normal, cu un risc mai mare de pierdere. Promisiunea unuia fără celălalt este un semn frecvent de fraudă."
+    },
+    "opportunityCost": {
+      "topic": "Costul de oportunitate",
+      "prompt": "Ce este costul de oportunitate al unei alegeri?",
+      "options": {
+        "a": "Prețul total care apare pe bon",
+        "b": "Valoarea celei mai bune opțiuni la care renunți",
+        "c": "Taxa plătită dacă te răzgândești",
+        "d": "Reducerea primită dacă plătești mai devreme"
+      },
+      "explanation": "Banii cheltuiți pe un lucru nu mai pot merge spre altul. Dacă îți iei un telefon nou în loc să strângi bani pentru o excursie, excursia este costul de oportunitate."
+    }
+  }
+}
