@@ -3,7 +3,7 @@ Replace the "Auto-generated lesson ..." placeholder in Lesson.short_description 
 written EN + RO copy in education/content/fixes/placeholder_descriptions.json.
 
 Lessons are matched by course title + slug, never by id. A lesson whose English text is no
-longer the placeholder is skipped, so re-running is safe.
+longer the placeholder is skipped, unless only its Romanian is still one; re-running is safe.
 
 Writes go through QuerySet.update(), not save(): the Lesson post_save signal queues
 translate_lesson_async, which re-translates every section with a stale source_hash as well as
@@ -27,6 +27,7 @@ from education.signals import enqueue_lesson_embedding, reindex_chunks_for_lesso
 from education.tasks import LANGUAGE_CODE, lesson_source_hash
 
 PLACEHOLDER = "auto-generated lesson"
+RO_PLACEHOLDER = "lecție generată automat"
 DEFAULT_FILE = "education/content/fixes/placeholder_descriptions.json"
 
 
@@ -67,6 +68,18 @@ class Command(BaseCommand):
                     self._warn(f"not found: {ref}")
                     continue
                 if PLACEHOLDER not in (lesson.short_description or "").lower():
+                    # Real English, but its Romanian row still carries the placeholder.
+                    ro_row = LessonTranslation.objects.filter(
+                        lesson=lesson,
+                        language=LANGUAGE_CODE,
+                        short_description__icontains=RO_PLACEHOLDER,
+                    )
+                    if ro_row.exists():
+                        self.stdout.write(f"{ref}\n  RO only: {entry['ro']}")
+                        n_ro += 1
+                        if not dry_run:
+                            ro_row.update(short_description=entry["ro"])
+                        continue
                     n_skipped += 1
                     self.stdout.write(f"skip, already written: {ref}")
                     continue

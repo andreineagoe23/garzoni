@@ -4,7 +4,7 @@ Garzoni teaches personal finance in short gamified lessons (paths, quizzes, stre
 
 - **Surfaces (2026-11-17):** iOS and Android 1.2.2 live (`app.garzoni.mobile`); web at www.garzoni.app (app + public lessons, guides, 3 calculators in en/ro); one Django API.
 - **Plans:** Starter free · Plus £6.99/mo or £59.99/yr · Pro £7.99/mo or £69.99/yr, yearly has a 7-day trial; RevenueCat everywhere, Stripe-backed on web. Source of truth: `prod/subscription-matrix.md`.
-- **Known gaps:** some public UK lessons have outdated figures and 7 RO tax/banking lessons describe UK rules ([`content-drafts/eeat-drafts-2026-10.md`](../content-drafts/eeat-drafts-2026-10.md)); open banking is disabled (manual entry + statement import); some features are built but flagged off; AI answers in English even for RO users (except Smart Resume); web and mobile are not at parity; the Starter daily-learning and hint limits in the subscription matrix were not built (2026-10-08).
+- **Known gaps:** 7 lessons that teach UK rules are English only on the public site (`HIDDEN_PUBLIC_SLUGS` in `backend/education/services/public_lessons.py`), though Romanian users still get them in the app; open banking is disabled (manual entry + statement import); some features are built but flagged off; AI answers in English even for RO users (except Smart Resume); web and mobile are not at parity; the Starter daily-learning and hint limits in the subscription matrix were not built (2026-10-08).
 
 ## Start here (task → doc)
 

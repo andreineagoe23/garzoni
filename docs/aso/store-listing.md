@@ -305,6 +305,30 @@ under `en-US` and ships with the next `eas metadata:push`. Play en-US was create
 live en-GB text with the same changes (no price block on Play). Before relying on the extra keyword field, check
 Apple's current table of which locales each storefront indexes.
 
+## What's new — 1.2.4
+
+en (en-GB and en-US):
+
+```
+What's new in 1.2.4
+• Your first course is quicker: five lessons, six short screens each
+• Explanations stay on screen until you're ready to move on
+• Turn on a daily reminder from inside your first lesson
+• Updated facts and figures across the lessons
+• Bug fixes and polish
+```
+
+ro:
+
+```
+Noutăți în 1.2.4
+• Primul curs e mai rapid: cinci lecții, câte șase ecrane scurte
+• Explicațiile rămân pe ecran până ești gata să continui
+• Poți activa memento-ul zilnic chiar din prima lecție
+• Date și cifre actualizate în lecții
+• Remedieri și îmbunătățiri
+```
+
 ## What's new — 1.2.3
 
 en:

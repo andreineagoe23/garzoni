@@ -18,6 +18,7 @@ import {
   MONEY_QUIZ_QUESTIONS,
   OPTION_KEYS,
   type OptionKey,
+  quizLessonPath,
   scoreBand,
   scoreMoneyQuiz,
 } from "./moneyQuiz";
@@ -338,7 +339,7 @@ export default function MoneyQuizPage() {
                     <li key={q.id} className="flex flex-col">
                       <span className="font-semibold">{topic}</span>
                       <Link
-                        to={to(`/learn/${q.lesson}`)}
+                        to={quizLessonPath(q, lang)}
                         aria-label={`${t("moneyQuiz.results.missedLink")}: ${topic}`}
                         className={linkClass}
                       >
@@ -375,7 +376,7 @@ export default function MoneyQuizPage() {
             <ul className="flex list-disc flex-col gap-2 pl-6">
               {MONEY_QUIZ_QUESTIONS.map((q) => (
                 <li key={q.id}>
-                  <Link to={to(`/learn/${q.lesson}`)} className={linkClass}>
+                  <Link to={quizLessonPath(q, lang)} className={linkClass}>
                     {t(`moneyQuiz.questions.${q.id}.topic`)}
                   </Link>
                 </li>

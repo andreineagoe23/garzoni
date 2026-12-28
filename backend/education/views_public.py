@@ -32,7 +32,7 @@ from .models import (
     LessonTranslation,
     PathTranslation,
 )
-from .services.public_lessons import public_lessons
+from .services.public_lessons import HIDDEN_PUBLIC_SLUGS, public_lessons
 from .utils import DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES
 
 TRANSLATED_LANGUAGES = [lang for lang in SUPPORTED_LANGUAGES if lang != DEFAULT_LANGUAGE]
@@ -67,7 +67,8 @@ def _public_language(request) -> str:
 
 
 def _lesson_translated(lang: str) -> Exists:
-    """Title, body (when English has one) and every non-empty text section in `lang`."""
+    """Title, body (when English has one) and every non-empty text section in `lang`,
+    unless the lesson is kept out of that language (HIDDEN_PUBLIC_SLUGS)."""
     untranslated_section = (
         LessonSection.objects.filter(lesson=OuterRef("lesson"), content_type="text")
         .exclude(text_content__isnull=True)
@@ -83,6 +84,7 @@ def _lesson_translated(lang: str) -> Exists:
     return Exists(
         LessonTranslation.objects.filter(lesson=OuterRef("pk"), language=lang)
         .exclude(title="")
+        .exclude(lesson__slug__in=HIDDEN_PUBLIC_SLUGS.get(lang, ()))
         .filter(Q(lesson__detailed_content__iregex=_NO_ENGLISH_BODY_RE) | ~Q(detailed_content=""))
         .filter(~Exists(untranslated_section))
     )

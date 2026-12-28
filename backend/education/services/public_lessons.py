@@ -17,6 +17,21 @@ from django.db.models import Min, Q
 
 from education.models import Lesson, LessonSection
 
+# Lessons whose subject is UK rules (income tax, National Insurance, ISAs, HMRC). Their
+# translation reads as advice for Romania, so the public page exists in English only. The
+# in-app lesson is unaffected. frontend moneyQuiz.ts and SavingsGoalPage.tsx link around them.
+HIDDEN_PUBLIC_SLUGS = {
+    "ro": (
+        "why-we-pay-taxes-and-where-it-goes",
+        "how-to-read-your-payslip",
+        "income-tax-tax-free-allowances",
+        "national-insurance-other-deductions",
+        "where-to-keep-your-emergency-fund",
+        "short-term-vs-long-term-goals",
+        "managing-rental-expenses",
+    ),
+}
+
 
 def first_lesson_ids():
     """Subquery: the first lesson of every active course."""

@@ -149,6 +149,20 @@ class PublicLessonLanguageTests(TestCase):
         en = self.client.get("/api/public/lessons/compound-interest/").json()
         self.assertEqual(en["available_languages"], ["en"])
 
+    def test_uk_rules_lesson_stays_english_only(self):
+        slug = "how-to-read-your-payslip"
+        Lesson.objects.filter(pk=self.translated.pk).update(slug=slug)
+        self.assertEqual(self.client.get(f"/api/public/lessons/{slug}/?lang=ro").status_code, 404)
+        english = self.client.get(f"/api/public/lessons/{slug}/")
+        self.assertEqual(english.status_code, 200)
+        self.assertEqual(english.json()["available_languages"], ["en"])
+        ro_list = self.client.get("/api/public/lessons/", {"lang": "ro"}).json()["results"]
+        self.assertEqual(ro_list, [])
+        cache.clear()  # sitemap_xml is cache_page'd
+        sitemap = self.client.get("/sitemap.xml").content.decode()
+        self.assertIn(f"{SITE}/learn/{slug}", sitemap)
+        self.assertNotIn(f"/ro/learn/{slug}", sitemap)
+
     def test_ro_list_only_contains_translated_lessons(self):
         body = self.client.get("/api/public/lessons/", {"lang": "ro"}).json()
 

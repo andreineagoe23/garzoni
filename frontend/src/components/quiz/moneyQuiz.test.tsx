@@ -13,6 +13,7 @@ import {
   type OptionKey,
   scoreBand,
   scoreMoneyQuiz,
+  quizLessonPath,
 } from "./moneyQuiz";
 
 const mockRecordFunnelEvent = vi.hoisted(() =>
@@ -59,6 +60,21 @@ describe("scoreMoneyQuiz", () => {
       expect(uses).toBeGreaterThan(0);
       expect(uses).toBeLessThanOrEqual(3);
     }
+  });
+});
+
+describe("quiz lesson links", () => {
+  it("swaps in a lesson that exists on /ro when the English one does not", () => {
+    const [payslip, compound] = MONEY_QUIZ_QUESTIONS;
+    expect(quizLessonPath(payslip, "en")).toBe(
+      "/learn/how-to-read-your-payslip"
+    );
+    expect(quizLessonPath(payslip, "ro")).toBe(
+      "/ro/learn/tracking-income-and-expenses"
+    );
+    expect(quizLessonPath(compound, "ro")).toBe(
+      "/ro/learn/how-compound-interest-works"
+    );
   });
 });
 

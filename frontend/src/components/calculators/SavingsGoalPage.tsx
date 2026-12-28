@@ -29,6 +29,18 @@ const DEFAULTS = {
   ro: { goal: "20000", start: "2000", months: "24", monthly: "800", rate: "5" },
 } as const;
 
+// The lesson matching each link label; the English pair teaches UK accounts (ISAs).
+const LESSONS = {
+  en: {
+    goals: "short-term-vs-long-term-goals",
+    emergency: "where-to-keep-your-emergency-fund",
+  },
+  ro: {
+    goals: "defining-your-financial-goals",
+    emergency: "why-you-need-an-emergency-fund",
+  },
+} as const;
+
 type Mode = "monthly" | "time";
 type Field = "goal" | "start" | "months" | "monthly" | "rate";
 
@@ -337,7 +349,7 @@ export default function SavingsGoalPage() {
         <ul className="flex list-disc flex-col gap-2 pl-6">
           <li>
             <Link
-              to={to("/learn/short-term-vs-long-term-goals")}
+              to={to(`/learn/${LESSONS[lang].goals}`)}
               className={linkClass}
             >
               {t("calculators.savingsGoal.learn.goals")}
@@ -345,7 +357,7 @@ export default function SavingsGoalPage() {
           </li>
           <li>
             <Link
-              to={to("/learn/where-to-keep-your-emergency-fund")}
+              to={to(`/learn/${LESSONS[lang].emergency}`)}
               className={linkClass}
             >
               {t("calculators.savingsGoal.learn.emergency")}

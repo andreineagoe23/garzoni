@@ -3,14 +3,29 @@
  * question order, answer key and the free lesson behind each topic. The copy is
  * in packages/core/src/locales/{en,ro}/quiz.json, keyed by question id.
  */
+import { localizedPath, type PublicLang } from "components/seo/publicLocale";
+
 export const OPTION_KEYS = ["a", "b", "c", "d"] as const;
 export type OptionKey = (typeof OPTION_KEYS)[number];
 
-/** `lesson` is a public /learn/<slug> that exists in English and Romanian. */
+/**
+ * `lesson` is a public /learn/<slug>. `lessonRo` replaces it on /ro when that lesson is
+ * English only (HIDDEN_PUBLIC_SLUGS in backend public_lessons.py).
+ */
 export const MONEY_QUIZ_QUESTIONS = [
-  { id: "netGross", correct: "b", lesson: "how-to-read-your-payslip" },
+  {
+    id: "netGross",
+    correct: "b",
+    lesson: "how-to-read-your-payslip",
+    lessonRo: "tracking-income-and-expenses",
+  },
   { id: "compound", correct: "c", lesson: "how-compound-interest-works" },
-  { id: "inflation", correct: "a", lesson: "short-term-vs-long-term-goals" },
+  {
+    id: "inflation",
+    correct: "a",
+    lesson: "short-term-vs-long-term-goals",
+    lessonRo: "understanding-high-yield-savings-accounts",
+  },
   {
     id: "emergencyFund",
     correct: "b",
@@ -30,9 +45,15 @@ export const MONEY_QUIZ_QUESTIONS = [
   id: string;
   correct: OptionKey;
   lesson: string;
+  lessonRo?: string;
 }>;
 
 export type MoneyQuizQuestion = (typeof MONEY_QUIZ_QUESTIONS)[number];
+
+export function quizLessonPath(q: MoneyQuizQuestion, lang: PublicLang): string {
+  const slug = lang === "ro" && "lessonRo" in q ? q.lessonRo : q.lesson;
+  return localizedPath(`/learn/${slug}`, lang);
+}
 
 /** Answers in question order; an unanswered question counts as missed. */
 export function scoreMoneyQuiz(answers: readonly OptionKey[]): {
