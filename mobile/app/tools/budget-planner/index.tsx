@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { leavePlusTool } from "../../../src/components/tools/leavePlusTool";
 import { useQuery } from "@tanstack/react-query";
 import {
   DEFAULT_CURRENCY,
@@ -16,6 +17,7 @@ import {
   fetchEntitlements,
   queryKeys,
   staleTimes,
+  normalizeDecimalInput,
 } from "@garzoni/core";
 import { useThemeColors } from "../../../src/theme/ThemeContext";
 import { layout, radius, spacing, typography } from "../../../src/theme/tokens";
@@ -83,9 +85,9 @@ export default function BudgetPlannerScreen() {
 
   useEffect(() => {
     if (entQuery.isFetched && !hasPlus) {
-      router.replace(href("/(tabs)/tools"));
+      leavePlusTool(entQuery.isSuccess);
     }
-  }, [entQuery.isFetched, hasPlus, router]);
+  }, [entQuery.isFetched, entQuery.isSuccess, hasPlus]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -398,7 +400,7 @@ export default function BudgetPlannerScreen() {
               placeholder={t("tools.budgetPlanner.envelopes.targetPlaceholder")}
               placeholderTextColor={c.textMuted}
               value={target}
-              onChangeText={(v) => setTarget(v.replace(/[^0-9.]/g, ""))}
+              onChangeText={(v) => setTarget(normalizeDecimalInput(v))}
               keyboardType="numeric"
               style={[styles.input, { borderColor: c.border, color: c.text }]}
             />

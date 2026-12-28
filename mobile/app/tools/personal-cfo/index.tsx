@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { leavePlusTool } from "../../../src/components/tools/leavePlusTool";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Stack, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -118,9 +119,9 @@ export default function PersonalCfoScreen() {
 
   useEffect(() => {
     if (entQuery.isFetched && !hasPlus) {
-      router.replace(href("/(tabs)/tools"));
+      leavePlusTool(entQuery.isSuccess);
     }
-  }, [entQuery.isFetched, hasPlus, router]);
+  }, [entQuery.isFetched, entQuery.isSuccess, hasPlus]);
 
   useEffect(() => {
     void (async () => {

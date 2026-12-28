@@ -74,9 +74,9 @@ export function AppleSignInButton({
       }
       const gn = credential.fullName?.givenName ?? "";
       const fn = credential.fullName?.familyName ?? "";
-      const { consumePendingReferralCode } =
+      const { clearPendingReferralCode, getPendingReferralCode } =
         await import("../auth/pendingReferral");
-      const referralCode = await consumePendingReferralCode();
+      const referralCode = await getPendingReferralCode();
       const { data } = await appleVerifyIdentity({
         identity_token: identityToken,
         state: "all-topics",
@@ -86,6 +86,7 @@ export function AppleSignInButton({
         ...(referralCode ? { referral_code: referralCode } : {}),
       });
       if (data?.access) {
+        await clearPendingReferralCode();
         onSuccess(data.access, data.refresh, { next: data.next });
       } else {
         onError("Invalid response from server.");

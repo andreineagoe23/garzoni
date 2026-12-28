@@ -401,7 +401,7 @@ function LearnInner() {
   const expandedLocked = expandedPath?.is_locked === true;
 
   const coursesQuery = useQuery<CourseRow[]>({
-    queryKey: ["courses", expandedPathId],
+    queryKey: queryKeys.learningPathCourses(expandedPathId ?? 0),
     enabled: hydrated && expandedPathId != null && !expandedLocked,
     queryFn: () =>
       courseService
@@ -556,11 +556,15 @@ function LearnInner() {
   const onRefreshAllTopics = useCallback(async () => {
     setPullRefreshing(true);
     try {
-      await Promise.all([pathsQuery.refetch(), progressQuery.refetch()]);
+      await Promise.all([
+        pathsQuery.refetch(),
+        progressQuery.refetch(),
+        queryClient.invalidateQueries({ queryKey: ["learningPathCourses"] }),
+      ]);
     } finally {
       setPullRefreshing(false);
     }
-  }, [pathsQuery, progressQuery]);
+  }, [pathsQuery, progressQuery, queryClient]);
 
   // Tapping the active tab scrolls this screen back to the top — the standard
   // affordance after a long scroll. Driven by React Navigation off this ref.

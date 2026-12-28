@@ -39,6 +39,16 @@ function flushQueue(error: unknown, token: string | null) {
   pendingQueue = [];
 }
 
+/** No stored token, or the server refused it (400 missing, 401 expired/invalid). */
+function isSessionGone(error: unknown): boolean {
+  if (error instanceof Error && error.message === "no_refresh_token") {
+    return true;
+  }
+  const status = (error as { response?: { status?: number } })?.response
+    ?.status;
+  return status === 400 || status === 401;
+}
+
 async function clearSessionAndRedirect() {
   const sessionAtStart = getSessionVersion();
   await resetNativeSessionStores(sessionAtStart);
@@ -200,7 +210,9 @@ export function initHttpClientMobile() {
       return apiClient(originalRequest);
     } catch (refreshError) {
       flushQueue(refreshError, null);
-      await clearSessionAndRedirect();
+      // Only sign out when the session is really gone. A dropped connection, a
+      // 5xx or a 429 says nothing about the refresh token.
+      if (isSessionGone(refreshError)) await clearSessionAndRedirect();
       return Promise.reject(refreshError);
     } finally {
       isRefreshing = false;

@@ -11,8 +11,8 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { leavePlusTool } from "../../../src/components/tools/leavePlusTool";
 import { useQuery } from "@tanstack/react-query";
 import {
   apiClient,
@@ -24,7 +24,6 @@ import { brand } from "../../../src/theme/brand";
 import { spacing, typography, radius } from "../../../src/theme/tokens";
 import { useScreenGutter } from "../../../src/utils/platform";
 import { trackGarzoniEvent } from "../../../src/bootstrap/customerIoMobile";
-import { href } from "../../../src/navigation/href";
 import { logDevError } from "../../../src/lib/logDevError";
 
 // Always-dark design constants — matches mobile/app/chat.tsx (Finance Assistant)
@@ -117,7 +116,6 @@ export default function PersonalCfoCoachScreen() {
   const gutter = useScreenGutter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation("common");
-  const router = useRouter();
 
   const entQuery = useQuery({
     queryKey: queryKeys.entitlements(),
@@ -128,9 +126,9 @@ export default function PersonalCfoCoachScreen() {
 
   useEffect(() => {
     if (entQuery.isFetched && !hasPlus) {
-      router.replace(href("/(tabs)/tools"));
+      leavePlusTool(entQuery.isSuccess);
     }
-  }, [entQuery.isFetched, hasPlus, router]);
+  }, [entQuery.isFetched, entQuery.isSuccess, hasPlus]);
 
   useEffect(() => {
     void trackGarzoniEvent("personal_cfo_coach_open", { surface: "mobile" });

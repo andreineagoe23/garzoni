@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useTranslation } from "react-i18next";
-import { submitExerciseAnswer } from "@garzoni/core";
+import { normalizeDecimalInput, submitExerciseAnswer } from "@garzoni/core";
 import { Button } from "../ui";
 import { spacing, typography, radius } from "../../theme/tokens";
 import { useThemeColors } from "../../theme/ThemeContext";
@@ -85,7 +85,7 @@ export default function NumericInput({
     if (done || disabled || !value.trim() || submitting) return;
     Keyboard.dismiss();
 
-    const userNum = Number(value.replace(/,/g, ""));
+    const userNum = Number(value);
     if (!Number.isFinite(userNum)) return;
 
     if (gradingMode === "standalone" && exerciseId != null) {
@@ -188,12 +188,17 @@ export default function NumericInput({
           ]}
           value={value}
           onChangeText={(v) => {
-            setValue(v);
+            setValue(normalizeDecimalInput(v));
             if (gradingMode === "standalone") setResult(null);
           }}
           placeholder={placeholder}
           placeholderTextColor={c.textFaint}
-          keyboardType="decimal-pad"
+          // iOS decimal-pad has no minus key, so negative answers were untypeable.
+          keyboardType={
+            expected != null && expected < 0
+              ? "numbers-and-punctuation"
+              : "decimal-pad"
+          }
           returnKeyType="done"
           onSubmitEditing={handleSubmit}
           editable={!done && !disabled}

@@ -612,7 +612,7 @@
     "incorrect": "Nu chiar",
     "info1": {
       "title": "Regula 50/30/20",
-      "body": "O metodă simplă de a-ți împărți venitul net — banii care ajung efectiv în cont după taxe. Jumătate merg la nevoi, o treime la dorințe, iar restul spre viitorul tău: 50% nevoi, 30% dorințe, 20% economii și datorii.\n\nNevoile sunt lucrurile la care nu poți renunța — chirie, mâncare, facturi, transportul la muncă. Dorințele sunt lucrurile plăcute, precum ieșitul în oraș, abonamentele sau o escapadă de weekend. Ultimii 20% construiesc în liniște plasa ta de siguranță.\n\nCel mai bun lucru: fără tabele și fără să notezi fiecare cafea. Ții doar fiecare categorie aproximativ pe făgașul ei, iar bugetul se descurcă aproape singur."
+      "body": "O metodă simplă de a-ți împărți venitul net — banii care ajung efectiv în cont după taxe. Jumătate merg la nevoi, puțin sub o treime la dorințe, iar restul spre viitorul tău: 50% nevoi, 30% dorințe, 20% economii și datorii.\n\nNevoile sunt lucrurile la care nu poți renunța — chirie, mâncare, facturi, transportul la muncă. Dorințele sunt lucrurile plăcute, precum ieșitul în oraș, abonamentele sau o escapadă de weekend. Ultimii 20% construiesc în liniște plasa ta de siguranță.\n\nCel mai bun lucru: fără tabele și fără să notezi fiecare cafea. Ții doar fiecare categorie aproximativ pe făgașul ei, iar bugetul se descurcă aproape singur."
     },
     "q1": {
       "prompt": "În regula 50/30/20, ce acoperă cei 50%?",
@@ -629,16 +629,12 @@
     },
     "q2": {
       "prompt": "Ai un venit net de 2.000 £ pe lună. Cât ar trebui să meargă spre economii și datorii?",
-      "options": [
-        "100 £",
-        "400 £",
-        "1.000 £"
-      ],
+      "options": ["100 £", "400 £", "1.000 £"],
       "explanation": "20% din 2.000 £ înseamnă 400 £ — ținta ta lunară pentru economii și achitarea datoriilor."
     },
     "done": {
-      "title": "Bravo — tocmai ai câștigat {{xp}} XP",
-      "subtitle": "Creează un cont gratuit ca să îl păstrezi și să-ți începi seria.",
+      "title": "Bravo — ai terminat lecția de probă",
+      "subtitle": "Creează un cont gratuit ca să primești traseul tău și să-ți începi seria.",
       "createAccount": "Creează cont gratuit",
       "login": "Autentifică-te"
     }
@@ -1078,6 +1074,9 @@
       "recommendedSubtitle": "Pe baza profilului tău și a vizitelor recente la instrumente.",
       "noMatches": "Niciun instrument nu se potrivește căutării. Încearcă alt cuvânt sau resetează filtrele.",
       "badgePlus": "✦ Plus",
+      "badgePro": "✦ Pro",
+      "plusOnlyTitle": "Instrument Plus",
+      "plusOnlyBody": "Acest instrument este inclus în planurile Plus și Pro.",
       "estimatedMinutes": "{{count}} min",
       "plusOnlyHint": "Doar Plus",
       "signalStrip": {
@@ -2010,6 +2009,10 @@
     }
   },
   "missions": {
+    "items": {
+      "streak_freeze": "Protecție serie",
+      "streak_boost": "Bonus serie"
+    },
     "savings": {
       "unlocked": "Deblocat",
       "locked": "Blocat",
@@ -3113,6 +3116,7 @@
         "successTier": "Bine ai venit la Garzoni {{tier}}. Instrumentele tale noi sunt deblocate.",
         "success": "Bine ai venit — instrumentele tale noi sunt deblocate.",
         "errorTitle": "Aproape gata",
+        "failedTitle": "Plata nu a fost finalizată",
         "errorBody": "Nu am putut activa abonamentul. Te rugăm să încerci din nou.",
         "retry": "Reîncearcă",
         "close": "Închide",
@@ -3137,7 +3141,7 @@
       }
     },
     "intro": "Starter este gratuit după onboarding. Plus și Pro deblochează traseul personalizat și funcțiile premium direct prin App Store sau Google Play.",
-    "paywallHeadlineGoal": "Deblochează traseul creat pentru {{goal}}",
+    "paywallHeadlineGoal": "Deblochează-ți traseul: {{goal}}",
     "noCommitment": "Fără angajament — anulează oricând",
     "perWeek": "Adică {{price}}/săptămână",
     "exitIntent": {
@@ -3258,11 +3262,11 @@
       },
       "step2": {
         "label": "Identificăm punctele slabe",
-        "detail": "Găsim lacune de cunoștințe în 12 domenii financiare"
+        "detail": "Găsim lacunele pe care să le acoperim mai întâi"
       },
       "step3": {
         "label": "Selectăm primele lecții",
-        "detail": "Construim un traseu personalizat din peste 200 de module"
+        "detail": "Construim un traseu personalizat din biblioteca noastră de lecții"
       }
     },
     "loading": "Se încarcă onboardingul...",

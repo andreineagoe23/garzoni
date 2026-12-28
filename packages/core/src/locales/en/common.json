@@ -612,7 +612,7 @@
     "incorrect": "Not quite",
     "info1": {
       "title": "The 50/30/20 rule",
-      "body": "A simple way to split your take-home pay — the money that actually lands in your account after tax. Half goes to needs, a third to wants, and the rest to your future: 50% needs, 30% wants, 20% savings and debt.\n\nNeeds are the things you can't skip — rent, food, bills, getting to work. Wants are the nice-to-haves like eating out, subscriptions, or a weekend away. The last 20% is what quietly builds your safety net.\n\nBest of all, there's no spreadsheet and no tracking every coffee. You just keep each bucket roughly in its lane, and the budget mostly takes care of itself."
+      "body": "A simple way to split your take-home pay — the money that actually lands in your account after tax. Half goes to needs, just under a third to wants, and the rest to your future: 50% needs, 30% wants, 20% savings and debt.\n\nNeeds are the things you can't skip — rent, food, bills, getting to work. Wants are the nice-to-haves like eating out, subscriptions, or a weekend away. The last 20% is what quietly builds your safety net.\n\nBest of all, there's no spreadsheet and no tracking every coffee. You just keep each bucket roughly in its lane, and the budget mostly takes care of itself."
     },
     "q1": {
       "prompt": "In the 50/30/20 rule, what does the 50% cover?",
@@ -629,16 +629,12 @@
     },
     "q2": {
       "prompt": "You take home £2,000 a month. How much should go to savings and debt?",
-      "options": [
-        "£100",
-        "£400",
-        "£1,000"
-      ],
+      "options": ["£100", "£400", "£1,000"],
       "explanation": "20% of £2,000 is £400 — that's your monthly target for savings and paying down debt."
     },
     "done": {
-      "title": "Nice — you just earned {{xp}} XP",
-      "subtitle": "Create a free account to keep it and start your streak.",
+      "title": "Nice — sample lesson done",
+      "subtitle": "Create a free account to get your own path and start your streak.",
       "createAccount": "Create free account",
       "login": "Log in"
     }
@@ -1078,6 +1074,9 @@
       "recommendedSubtitle": "Based on your profile and recent tool visits.",
       "noMatches": "No tools match your search. Try another keyword or reset filters.",
       "badgePlus": "✦ Plus",
+      "badgePro": "✦ Pro",
+      "plusOnlyTitle": "Plus tool",
+      "plusOnlyBody": "This tool is part of the Plus and Pro plans.",
       "estimatedMinutes": "{{count}} min",
       "plusOnlyHint": "Plus only",
       "signalStrip": {
@@ -2010,6 +2009,10 @@
     }
   },
   "missions": {
+    "items": {
+      "streak_freeze": "Streak freeze",
+      "streak_boost": "Streak boost"
+    },
     "savings": {
       "unlocked": "Unlocked",
       "locked": "Locked",
@@ -3113,6 +3116,7 @@
         "successTier": "Welcome to Garzoni {{tier}}. Your new tools are unlocked.",
         "success": "Welcome — your new tools are unlocked.",
         "errorTitle": "Almost there",
+        "failedTitle": "That didn't go through",
         "errorBody": "We couldn't activate your subscription. Please retry.",
         "retry": "Retry",
         "close": "Close",
@@ -3137,7 +3141,7 @@
       }
     },
     "intro": "Start free — no credit card needed. Upgrade to Plus or Pro when you're ready to unlock your personalized learning path and the full suite of tools.",
-    "paywallHeadlineGoal": "Unlock the path built for {{goal}}",
+    "paywallHeadlineGoal": "Unlock your path: {{goal}}",
     "noCommitment": "No commitment — cancel anytime",
     "perWeek": "That's {{price}}/week",
     "exitIntent": {
@@ -3258,11 +3262,11 @@
       },
       "step2": {
         "label": "Mapping your weak spots",
-        "detail": "Identifying knowledge gaps across 12 finance topics"
+        "detail": "Identifying knowledge gaps to work on first"
       },
       "step3": {
         "label": "Curating your first lessons",
-        "detail": "Assembling a personalised path from 200+ modules"
+        "detail": "Assembling a personalised path from our lesson library"
       }
     },
     "loading": "Loading onboarding...",

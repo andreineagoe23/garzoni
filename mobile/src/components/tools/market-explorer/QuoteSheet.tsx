@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { normalizeDecimalInput } from "@garzoni/core";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import KeyboardAwareScrollView from "../../../components/ui/KeyboardAwareScrollView";
@@ -272,7 +273,7 @@ export function QuoteSheet({
                     {quote.volume != null && (
                       <QuoteStat
                         label="Volume"
-                        value={formatLargeNumber(quote.volume)}
+                        value={formatLargeNumber(quote.volume, "")}
                         colors={c}
                       />
                     )}
@@ -353,7 +354,9 @@ export function QuoteSheet({
                         },
                       ]}
                       value={buyAmount}
-                      onChangeText={setBuyAmount}
+                      onChangeText={(v) =>
+                        setBuyAmount(normalizeDecimalInput(v))
+                      }
                       keyboardType="numeric"
                       placeholder="500"
                       placeholderTextColor={c.textFaint}
@@ -423,7 +426,7 @@ export function QuoteSheet({
                         },
                       ]}
                       value={realQty}
-                      onChangeText={setRealQty}
+                      onChangeText={(v) => setRealQty(normalizeDecimalInput(v))}
                       keyboardType="decimal-pad"
                       placeholder="e.g. 0.05"
                       placeholderTextColor={c.textFaint}
@@ -442,7 +445,9 @@ export function QuoteSheet({
                         },
                       ]}
                       value={realPrice}
-                      onChangeText={setRealPrice}
+                      onChangeText={(v) =>
+                        setRealPrice(normalizeDecimalInput(v))
+                      }
                       keyboardType="decimal-pad"
                       placeholder="0.00"
                       placeholderTextColor={c.textFaint}

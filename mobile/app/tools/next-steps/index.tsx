@@ -35,7 +35,6 @@ export default function NextStepsScreen() {
   const [dailyLimit, setDailyLimit] = useState(3);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const confettiRef = useRef<any>(null);
   const fadeAnim = useRef(new Animated.Value(1)).current;
 
   const fetchSteps = useCallback(async () => {
@@ -65,6 +64,11 @@ export default function NextStepsScreen() {
     setRefreshing(true);
     void fetchSteps();
   }, [fetchSteps]);
+
+  // Remounts the card per swipe: it animates itself off screen, and with one step
+  // left a skip brings back the same id.
+  const [cardTurn, setCardTurn] = useState(0);
+  const [burst, setBurst] = useState(0);
 
   const animateCardOut = useCallback(
     (cb: () => void) => {
@@ -98,10 +102,11 @@ export default function NextStepsScreen() {
 
     animateCardOut(() => {
       setSteps((prev) => prev.slice(1));
+      setCardTurn((n) => n + 1);
       setCompletedToday((n) => n + 1);
     });
 
-    confettiRef.current?.start();
+    setBurst((n) => n + 1);
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   }, [steps, animateCardOut]);
 
@@ -109,6 +114,7 @@ export default function NextStepsScreen() {
     if (steps.length === 0) return;
     animateCardOut(() => {
       setSteps((prev) => [...prev.slice(1), prev[0]]);
+      setCardTurn((n) => n + 1);
     });
   }, [steps, animateCardOut]);
 
@@ -158,6 +164,7 @@ export default function NextStepsScreen() {
         ) : (
           <Animated.View style={{ opacity: fadeAnim }}>
             <SwipeCard
+              key={`${steps[0].id}-${cardTurn}`}
               step={steps[0]}
               onComplete={() => {
                 void handleComplete();
@@ -192,14 +199,16 @@ export default function NextStepsScreen() {
           zIndex: 9999,
         }}
       >
-        <ConfettiCannon
-          ref={confettiRef}
-          count={60}
-          origin={{ x: width / 2, y: 0 }}
-          autoStart={false}
-          fadeOut
-          colors={["#ffd700", "#2a6041", "#ffffff", "#f59e0b"]}
-        />
+        {/* Mounted per burst: idle pieces peek in at the bottom edge. */}
+        {burst > 0 ? (
+          <ConfettiCannon
+            key={burst}
+            count={60}
+            origin={{ x: width / 2, y: 0 }}
+            fadeOut
+            colors={["#ffd700", "#2a6041", "#ffffff", "#f59e0b"]}
+          />
+        ) : null}
       </View>
     </>
   );

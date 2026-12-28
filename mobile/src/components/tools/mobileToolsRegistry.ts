@@ -10,6 +10,8 @@ export type MobileToolDef = {
   icon: string;
   accentColor: string;
   plusOnly?: boolean;
+  /** Shows the Pro badge; the screen itself carries the gate. */
+  proOnly?: boolean;
   estimatedMinutes?: number;
   /** Opens as disabled tile with “coming soon” instead of navigating */
   comingSoon?: boolean;
@@ -87,6 +89,7 @@ export const MOBILE_TOOLS: MobileToolDef[] = [
     subtitle: "Photograph a receipt, see where the money went",
     icon: "Camera",
     accentColor: "#7c2d12",
+    proOnly: true,
     estimatedMinutes: 2,
   },
   {

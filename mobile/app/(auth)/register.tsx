@@ -6,7 +6,10 @@ import { useTranslation } from "react-i18next";
 import { useAuthSession } from "../../src/auth/AuthContext";
 import { replaceAfterSocialAuth } from "../../src/auth/replaceAfterSocialAuth";
 import { formatAuthRequestError } from "../../src/auth/authErrorMessage";
-import { consumePendingReferralCode } from "../../src/auth/pendingReferral";
+import {
+  clearPendingReferralCode,
+  getPendingReferralCode,
+} from "../../src/auth/pendingReferral";
 import AuthBackendBanner from "../../src/components/AuthBackendBanner";
 import { AuthSocialSection } from "../../src/components/AuthSocialSection";
 import { trackEvent } from "../../src/lib/analytics";
@@ -134,7 +137,7 @@ export default function RegisterScreen() {
     setLoading(true);
     trackEvent("register_step_continue", { step: 2, skipped_names: skipNames });
     try {
-      const referralCode = await consumePendingReferralCode();
+      const referralCode = await getPendingReferralCode();
       const firstName = skipNames ? "" : form.first_name.trim();
       const lastName = skipNames ? "" : form.last_name.trim();
       // No username: the backend auto-generates one from the email local-part.
@@ -150,6 +153,7 @@ export default function RegisterScreen() {
         ...(lastName ? { last_name: lastName } : {}),
         ...(referralCode ? { referral_code: referralCode } : {}),
       });
+      await clearPendingReferralCode();
       const { access, refresh } = extractTokens(data as TokenResponseLike);
       if (access) {
         await applyTokens(access, refresh);

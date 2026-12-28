@@ -91,7 +91,7 @@
     "testWhatYouLearned": "Test what you learned",
     "refillFailed": "Couldn't refill hearts. Check your connection and try again.",
     "aiHelpTitle": "Let's break this down",
-    "aiHelpSubtitle": "Garzoni noticed you're stuck — here's a hand before you lose a heart.",
+    "aiHelpSubtitle": "Garzoni noticed you're stuck — here's a hand before your next try.",
     "aiHelpHintLabel": "Hint",
     "aiHelpGenericHint": "Take another look at the prompt — one detail is key.",
     "aiHelpContinue": "Got it, continue",

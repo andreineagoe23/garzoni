@@ -119,7 +119,7 @@ export default function TabsLayout() {
         <Tabs.Screen
           name="account-menu"
           options={{
-            title: t("nav.ariaAccountMenu", { defaultValue: "Account" }),
+            title: t("nav.menu", { defaultValue: "Account" }),
             tabBarLabel: t("nav.menu", { defaultValue: "Account" }),
           }}
           listeners={{

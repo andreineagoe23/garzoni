@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Stack } from "expo-router";
-import { currencySymbol } from "@garzoni/core";
+import { currencySymbol, normalizeDecimalInput } from "@garzoni/core";
 import { useThemeColors } from "../../../src/theme/ThemeContext";
 import {
   layout,
@@ -112,7 +112,7 @@ export default function SavingsGoalsScreen() {
   }, [result, profile.projectedFutureValue, setProfile]);
 
   const set = (k: keyof SavingsForm) => (v: string) =>
-    setForm((f) => ({ ...f, [k]: v.replace(/[^0-9.]/g, "") }));
+    setForm((f) => ({ ...f, [k]: normalizeDecimalInput(v) }));
 
   const applyPreset = (preset: Partial<SavingsForm>) =>
     setForm((f) => ({ ...f, ...preset }));

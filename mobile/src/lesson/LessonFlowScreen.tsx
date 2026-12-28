@@ -647,10 +647,15 @@ export default function LessonFlowScreen({
     };
   }, []);
 
-  const armStreakReminder = useCallback(() => {
-    const cached = queryClient.getQueryData<UserProfile>(queryKeys.profile());
-    void scheduleStreakReminder(Math.max(cached?.streak ?? 0, 1));
-  }, [queryClient]);
+  const armStreakReminder = useCallback(
+    (lessonDone: boolean) => {
+      const cached = queryClient.getQueryData<UserProfile>(queryKeys.profile());
+      void scheduleStreakReminder(Math.max(cached?.streak ?? 0, 1), {
+        doneToday: lessonDone || cached?.streak_meta?.completed_today === true,
+      });
+    },
+    [queryClient],
+  );
 
   // Runs between a step's completion and advancing. Push priming goes first;
   // the rating ask only fires on a lesson end that did not spend the push ask,
@@ -665,7 +670,7 @@ export default function LessonFlowScreen({
       // onboarding deep-links here with no dashboard mounted. Arm it here too.
       // A lesson was just completed, so today counts even before the refetch
       // carrying the new streak lands.
-      armStreakReminder();
+      armStreakReminder(true);
       if (!asked) {
         void import("../bootstrap/reviewPrompt").then(
           ({ maybeRequestReview }) => maybeRequestReview("lesson_complete"),
@@ -691,7 +696,7 @@ export default function LessonFlowScreen({
         isReminderAskStep(items, idx) &&
         (await maybeShowPushPrompt("lesson_mid"))
       ) {
-        armStreakReminder();
+        armStreakReminder(false);
       }
       await runLessonEndGates(resolveCheckpointLessonId(items, idx, item));
     },
@@ -722,7 +727,9 @@ export default function LessonFlowScreen({
   const baseLessonMascotSituation = useMemo((): MascotSituation => {
     if (courseComplete) return "lesson_course_completed";
     if (!currentItem) return "lesson_reading";
-    if (isExerciseItem(currentItem)) return "lesson_exercise_neutral";
+    if (isExerciseItem(currentItem) && !currentItem.isCompleted) {
+      return "lesson_exercise_neutral";
+    }
     return "lesson_reading";
   }, [courseComplete, currentItem]);
 
@@ -764,10 +771,12 @@ export default function LessonFlowScreen({
     void AsyncStorage.setItem(LESSON_FONT_SCALE_KEY, String(next));
   }, []);
 
+  // Each hearts poll moves the timestamp; open the sheet once per outage.
+  const outOfHeartsShownRef = useRef(false);
   useEffect(() => {
-    if (outOfHeartsUntilTs && outOfHeartsUntilTs > Date.now()) {
-      setOutOfHeartsVisible(true);
-    }
+    const out = Boolean(outOfHeartsUntilTs && outOfHeartsUntilTs > Date.now());
+    if (out && !outOfHeartsShownRef.current) setOutOfHeartsVisible(true);
+    outOfHeartsShownRef.current = out;
   }, [outOfHeartsUntilTs]);
 
   useEffect(() => {
@@ -842,8 +851,13 @@ export default function LessonFlowScreen({
             exerciseType: currentItem.section.exercise_type,
             correctAnswer: data.correctAnswer,
             skill: typeof data.skill === "string" ? data.skill : null,
-            exerciseId:
-              catalogExerciseIdFromData(data) ?? currentItem.section.id,
+            // Not section.id: the hint endpoint takes an Exercise id, so a section
+            // id 404s or fetches an unrelated exercise's hint.
+            exerciseId: catalogExerciseIdFromData(data),
+            authoredHint:
+              Array.isArray(data.hints) && typeof data.hints[0] === "string"
+                ? data.hints[0]
+                : null,
           });
           setAiHelpVisible(true);
           // Defer this attempt's heart loss until the learner dismisses the
@@ -1370,11 +1384,13 @@ export default function LessonFlowScreen({
         onRequestClose={() => setReadingSettingsOpen(false)}
       >
         <Pressable
+          accessible={false}
           style={styles.modalOverlay}
           onPress={() => setReadingSettingsOpen(false)}
         >
           <Pressable
             style={styles.modalCard}
+            accessible={false}
             onPress={(e) => e.stopPropagation()}
           >
             <Text style={styles.modalTitle}>Reading</Text>

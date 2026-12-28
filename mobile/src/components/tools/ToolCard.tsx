@@ -67,7 +67,7 @@ export default function ToolCard({ tool, onPress, comingSoonLabel }: Props) {
                   </Text>
                 </View>
               ) : null}
-              {tool.plusOnly && (
+              {(tool.plusOnly || tool.proOnly) && (
                 <View
                   style={[
                     styles.chip,
@@ -75,7 +75,11 @@ export default function ToolCard({ tool, onPress, comingSoonLabel }: Props) {
                   ]}
                 >
                   <Text style={[styles.chipText, { color: c.accent }]}>
-                    {t("tools.hub.badgePlus", { defaultValue: "✦ Plus" })}
+                    {t(
+                      tool.proOnly
+                        ? "tools.hub.badgePro"
+                        : "tools.hub.badgePlus",
+                    )}
                   </Text>
                 </View>
               )}

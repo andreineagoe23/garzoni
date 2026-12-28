@@ -104,8 +104,19 @@ export default function PasswordResetConfirmScreen() {
         confirm_password: confirm,
       });
       setDone(true);
-    } catch {
-      setError(t("auth.resetPassword.mobileLinkInvalid"));
+    } catch (e: unknown) {
+      const res = (
+        e as { response?: { status?: number; data?: { error?: string } } }
+      )?.response;
+      const detail = res?.data?.error ?? "";
+      if (!res || (res.status ?? 0) >= 500) {
+        setError(t("auth.resetPassword.error"));
+      } else if (!detail || /token|user id/i.test(detail)) {
+        setError(t("auth.resetPassword.mobileLinkInvalid"));
+      } else {
+        // The password itself was refused (too common, too similar…).
+        setError(detail);
+      }
     } finally {
       setLoading(false);
     }
@@ -192,6 +203,13 @@ export default function PasswordResetConfirmScreen() {
 
         <Button loading={loading} onPress={() => void onSubmit()}>
           {t("auth.resetPassword.mobileSubmit")}
+        </Button>
+        <Button
+          variant="ghost"
+          onPress={() => router.replace("/login")}
+          style={{ marginTop: spacing.md }}
+        >
+          {t("auth.resetPassword.mobileBackLogin")}
         </Button>
       </KeyboardAwareScrollView>
     </>

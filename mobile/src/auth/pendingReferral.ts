@@ -18,13 +18,19 @@ export async function savePendingReferralCode(
   }
 }
 
-/** Reads and clears the pending referral code in one shot. */
-export async function consumePendingReferralCode(): Promise<string> {
+/** Read without clearing: a failed sign-up must be able to send it again. */
+export async function getPendingReferralCode(): Promise<string> {
   try {
-    const raw = await AsyncStorage.getItem(KEY);
-    if (raw) await AsyncStorage.removeItem(KEY);
-    return normalize(raw);
+    return normalize(await AsyncStorage.getItem(KEY));
   } catch {
     return "";
+  }
+}
+
+export async function clearPendingReferralCode(): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(KEY);
+  } catch {
+    // best-effort
   }
 }

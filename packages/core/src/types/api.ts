@@ -32,6 +32,8 @@ export type UserProfile = {
     next_milestone?: number | null;
     days_to_next_milestone?: number;
     streak_at_risk?: boolean;
+    /** Today already counts toward the streak, in the user's own timezone. */
+    completed_today?: boolean;
   };
   daily_goal?: {
     target_xp?: number;

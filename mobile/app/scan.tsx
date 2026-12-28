@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import {
   apiClient,
@@ -21,6 +22,7 @@ import {
   staleTimes,
 } from "@garzoni/core";
 import { useQuery } from "@tanstack/react-query";
+import { brand } from "../src/theme/brand";
 import { useThemeColors } from "../src/theme/ThemeContext";
 import { spacing, typography, radius } from "../src/theme/tokens";
 import { useScreenGutter } from "../src/utils/platform";
@@ -65,7 +67,7 @@ function createStyles(c: ThemeColors) {
       marginBottom: spacing.lg,
     },
     pickBtnText: {
-      color: "#fff",
+      color: brand.bgDark,
       fontWeight: "700",
       fontSize: typography.base,
     },
@@ -129,7 +131,7 @@ function createStyles(c: ThemeColors) {
       paddingHorizontal: spacing.xl,
     },
     upgradeBtnText: {
-      color: "#fff",
+      color: brand.bgDark,
       fontWeight: "700",
       fontSize: typography.base,
     },
@@ -196,32 +198,39 @@ export default function Scan() {
     }
   };
 
+  const header = (
+    <View style={styles.header}>
+      <Text style={styles.title}>Scan Receipt</Text>
+      <Pressable onPress={() => router.back()} accessibilityRole="button">
+        <Text style={styles.closeText}>Done</Text>
+      </Pressable>
+    </View>
+  );
+
   if (!canScan) {
     return (
-      <View style={styles.proGate}>
-        <Text style={styles.proTitle}>Receipt Scan is Pro-only</Text>
-        <Text style={styles.proBody}>
-          Upgrade to Pro to scan receipts and statements. Garzoni will analyse
-          your spending and recommend the perfect lesson.
-        </Text>
-        <Pressable
-          style={styles.upgradeBtn}
-          onPress={() => router.push("/subscriptions")}
-        >
-          <Text style={styles.upgradeBtnText}>Upgrade to Pro</Text>
-        </Pressable>
-      </View>
+      <SafeAreaView style={styles.container}>
+        {header}
+        <View style={styles.proGate}>
+          <Text style={styles.proTitle}>Receipt Scan is Pro-only</Text>
+          <Text style={styles.proBody}>
+            Upgrade to Pro to scan receipts and statements. Garzoni will analyse
+            your spending and recommend the perfect lesson.
+          </Text>
+          <Pressable
+            style={styles.upgradeBtn}
+            onPress={() => router.push("/subscriptions")}
+          >
+            <Text style={styles.upgradeBtnText}>Upgrade to Pro</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Scan Receipt</Text>
-        <Pressable onPress={() => router.back()}>
-          <Text style={styles.closeText}>Done</Text>
-        </Pressable>
-      </View>
+    <SafeAreaView style={styles.container}>
+      {header}
 
       <ScrollView
         style={styles.scroll}
@@ -299,6 +308,6 @@ export default function Scan() {
           </>
         )}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }

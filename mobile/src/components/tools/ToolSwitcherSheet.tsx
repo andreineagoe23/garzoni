@@ -132,7 +132,7 @@ export default function ToolSwitcherSheet({ visible, onClose }: Props) {
                           {localizedToolSubtitle(t, tool)}
                         </Text>
                       </View>
-                      {tool.plusOnly && (
+                      {(tool.plusOnly || tool.proOnly) && (
                         <Ionicons
                           name={navIcons.plusOnly}
                           size={14}

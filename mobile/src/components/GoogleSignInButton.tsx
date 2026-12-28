@@ -139,9 +139,9 @@ export function GoogleSignInButton({
         );
         return;
       }
-      const { consumePendingReferralCode } =
+      const { clearPendingReferralCode, getPendingReferralCode } =
         await import("../auth/pendingReferral");
-      const referralCode = await consumePendingReferralCode();
+      const referralCode = await getPendingReferralCode();
       const { data } = await googleVerifyCredential({
         credential: idToken,
         state: "all-topics",
@@ -149,6 +149,7 @@ export function GoogleSignInButton({
         ...(referralCode ? { referral_code: referralCode } : {}),
       });
       if (data?.access) {
+        await clearPendingReferralCode();
         onSuccess(data.access, data.refresh, { next: data.next });
       } else {
         onError("Invalid response from server.");

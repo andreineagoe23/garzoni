@@ -98,7 +98,9 @@ export default function PersonalizedPathContentMobile({
     const streak = profilePayload?.streak;
     if (typeof streak !== "number") return;
 
-    void scheduleStreakReminder(streak);
+    void scheduleStreakReminder(streak, {
+      doneToday: profilePayload?.streak_meta?.completed_today === true,
+    });
 
     if (
       STREAK_REVIEW_MILESTONES.has(streak) &&
@@ -109,7 +111,7 @@ export default function PersonalizedPathContentMobile({
       );
     }
     prevStreakRef.current = streak;
-  }, [profilePayload?.streak]);
+  }, [profilePayload?.streak, profilePayload?.streak_meta?.completed_today]);
 
   const questionnaireQuery = useQuery({
     queryKey: queryKeys.questionnaireProgress(),

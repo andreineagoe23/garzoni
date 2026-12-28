@@ -91,4 +91,14 @@ describe("scheduleStreakReminder", () => {
       expect(arg.trigger.date.getTime()).toBeGreaterThan(now);
     }
   });
+
+  it("leaves today alone once today's lesson is done", async () => {
+    await scheduleStreakReminder(5, { doneToday: true });
+    const endOfToday = new Date();
+    endOfToday.setHours(23, 59, 59, 999);
+    expect(scheduled).toHaveBeenCalledTimes(7);
+    for (const [arg] of scheduled.mock.calls) {
+      expect(arg.trigger.date.getTime()).toBeGreaterThan(endOfToday.getTime());
+    }
+  });
 });

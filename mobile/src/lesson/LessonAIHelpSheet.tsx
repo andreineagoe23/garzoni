@@ -25,6 +25,8 @@ export type LessonAIHelpContext = {
   correctAnswer?: unknown;
   skill?: string | null;
   exerciseId?: number | string | null;
+  /** Hint written with the question; shown when the AI has nothing. */
+  authoredHint?: string | null;
 };
 
 type Props = {
@@ -177,6 +179,12 @@ export default function LessonAIHelpSheet({
     setHintText(null);
 
     const fallbackToHint = async () => {
+      if (context.authoredHint) {
+        if (cancelled) return;
+        setHintText(context.authoredHint);
+        setMode("hint");
+        return;
+      }
       if (context.exerciseId != null) {
         try {
           const hint = await requestAiTutorHint(context.exerciseId, 2);

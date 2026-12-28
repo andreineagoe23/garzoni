@@ -45,9 +45,10 @@ export default function ConfirmRedeemSheet({
       animationType="slide"
       onRequestClose={onCancel}
     >
-      <Pressable style={styles.backdrop} onPress={onCancel}>
+      <Pressable accessible={false} style={styles.backdrop} onPress={onCancel}>
         <Pressable
           style={[styles.sheet, { backgroundColor: c.surface }]}
+          accessible={false}
           onPress={(e) => e.stopPropagation()}
         >
           {/* Handle */}

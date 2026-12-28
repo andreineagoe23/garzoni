@@ -655,7 +655,10 @@ export default function MissionsScreen() {
                 variant="caption"
                 style={{ color: c.primary }}
               >
-                {item.type} ×{item.quantity}
+                {t(`missions.items.${item.type}`, {
+                  defaultValue: item.type.replace(/_/g, " "),
+                })}{" "}
+                ×{item.quantity}
               </AppText>
             ))}
             {isOffline ? (

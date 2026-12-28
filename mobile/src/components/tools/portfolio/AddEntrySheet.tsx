@@ -23,7 +23,7 @@ import {
   inferCoingeckoIdFromSymbol,
 } from "../../../types/portfolio";
 import type { NewEntryForm } from "../../../types/portfolio";
-import { apiClient } from "@garzoni/core";
+import { apiClient, normalizeDecimalInput } from "@garzoni/core";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   fetchMarketQuoteFresh,
@@ -47,6 +47,8 @@ type Props = {
   onAdded: () => void;
   isPaperTrade?: boolean;
   onFirstTrade?: (xpGained: number) => void;
+  /** Example holding to start from; applied each time the sheet opens. */
+  prefill?: Partial<NewEntryForm> | null;
 };
 
 const EMPTY_FORM: NewEntryForm = {
@@ -80,6 +82,7 @@ export function AddEntrySheet({
   onAdded,
   isPaperTrade = false,
   onFirstTrade,
+  prefill = null,
 }: Props) {
   const c = useThemeColors();
   const queryClient = useQueryClient();
@@ -119,6 +122,15 @@ export function AddEntrySheet({
       }).start();
     }
   }, [visible, translateY]);
+
+  useEffect(() => {
+    if (!visible || !prefill) return;
+    setForm({ ...EMPTY_FORM, ...prefill });
+    setSymbolQuery(prefill.symbol ?? "");
+    setSelectedCoingeckoId(
+      prefill.asset_type === "crypto" ? (prefill.symbol ?? null) : null,
+    );
+  }, [visible, prefill]);
 
   const expandFull = useCallback(() => {
     Animated.spring(translateY, {
@@ -404,14 +416,7 @@ export function AddEntrySheet({
     } finally {
       setSubmitting(false);
     }
-  }, [
-    form,
-    isPaperTrade,
-    onAdded,
-    onClose,
-    onFirstTrade,
-    selectedCoingeckoId,
-  ]);
+  }, [form, isPaperTrade, onAdded, onClose, onFirstTrade, selectedCoingeckoId]);
 
   const currentAssetLabel =
     ASSET_TYPES.find((t) => t.value === form.asset_type)?.label ?? "Stock";
@@ -672,7 +677,10 @@ export function AddEntrySheet({
                 placeholderTextColor={c.textFaint}
                 value={form.quantity}
                 onChangeText={(v) =>
-                  setForm((prev) => ({ ...prev, quantity: v }))
+                  setForm((prev) => ({
+                    ...prev,
+                    quantity: normalizeDecimalInput(v),
+                  }))
                 }
                 keyboardType="decimal-pad"
                 returnKeyType="done"
@@ -695,7 +703,10 @@ export function AddEntrySheet({
                 placeholderTextColor={c.textFaint}
                 value={form.purchase_price}
                 onChangeText={(v) =>
-                  setForm((prev) => ({ ...prev, purchase_price: v }))
+                  setForm((prev) => ({
+                    ...prev,
+                    purchase_price: normalizeDecimalInput(v),
+                  }))
                 }
                 keyboardType="decimal-pad"
                 returnKeyType="done"

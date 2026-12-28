@@ -76,8 +76,9 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
       statusBarTranslucent
       navigationBarTranslucent
     >
-      <Pressable style={styles.backdrop} onPress={onClose}>
+      <Pressable accessible={false} style={styles.backdrop} onPress={onClose}>
         <Pressable
+          accessible={false}
           onPress={(e) => e.stopPropagation()}
           style={[styles.sheetWrap, { paddingBottom: sheetBottomPad }]}
         >
@@ -88,7 +89,7 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
             fillOverlay={glassFill}
           >
             <Text style={[styles.sheetTitle, { color: c.textMuted }]}>
-              {t("nav.ariaAccountMenu", { defaultValue: "Account" })}
+              {t("nav.menu", { defaultValue: "Account" })}
             </Text>
             <ScrollView
               style={styles.scroll}

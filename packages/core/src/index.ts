@@ -253,6 +253,7 @@ export {
   formatCurrency,
   resolveCurrency,
 } from "./utils/currency";
+export { normalizeDecimalInput, parseDecimalInput } from "./utils/decimalInput";
 export type { FormatCurrencyOptions } from "./utils/currency";
 export {
   MAX_GOAL_MONTHS,

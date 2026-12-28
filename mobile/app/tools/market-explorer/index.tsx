@@ -15,7 +15,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { Stack, useRouter } from "expo-router";
+import { Stack } from "expo-router";
 import * as Haptics from "expo-haptics";
 import {
   apiClient,
@@ -23,6 +23,7 @@ import {
   queryKeys,
   staleTimes,
 } from "@garzoni/core";
+import { leavePlusTool } from "../../../src/components/tools/leavePlusTool";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useThemeColors } from "../../../src/theme/ThemeContext";
 import {
@@ -74,7 +75,6 @@ export default function MarketExplorerScreen() {
   const c = useThemeColors();
   const gutter = useScreenGutter();
   const keyboardPad = useFormKeyboardPadding();
-  const router = useRouter();
   const queryClient = useQueryClient();
   const invalidatePortfolioTools = useInvalidatePortfolioTools();
 
@@ -87,9 +87,9 @@ export default function MarketExplorerScreen() {
 
   useEffect(() => {
     if (entQuery.isFetched && !hasPlus) {
-      router.replace("/(tabs)/tools");
+      leavePlusTool(entQuery.isSuccess);
     }
-  }, [entQuery.isFetched, hasPlus, router]);
+  }, [entQuery.isFetched, entQuery.isSuccess, hasPlus]);
 
   const [tab, setTab] = useState<MarketTab>("stocks");
   const [query, setQuery] = useState("");

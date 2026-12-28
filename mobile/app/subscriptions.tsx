@@ -761,7 +761,7 @@ function PurchaseProgressOverlay({
   onRetry,
   onDismiss,
 }: {
-  step: "syncing" | "success" | "error";
+  step: "syncing" | "success" | "error" | "failed";
   tier: Tier | null;
   error: string | null;
   onRetry: () => void;
@@ -808,7 +808,7 @@ function PurchaseProgressOverlay({
           </>
         )}
 
-        {step === "error" && (
+        {(step === "error" || step === "failed") && (
           <>
             <View
               style={[
@@ -819,20 +819,27 @@ function PurchaseProgressOverlay({
               <MaterialCommunityIcons name="alert" size={32} color="#fff" />
             </View>
             <Text style={styles.overlayTitle}>
-              {t("subscriptions.mobilePaywall.overlay.errorTitle")}
+              {t(
+                step === "failed"
+                  ? "subscriptions.mobilePaywall.overlay.failedTitle"
+                  : "subscriptions.mobilePaywall.overlay.errorTitle",
+              )}
             </Text>
             <Text style={styles.overlayBody}>
               {error ?? t("subscriptions.mobilePaywall.overlay.errorBody")}
             </Text>
             <View style={styles.overlayBtnRow}>
-              <Pressable
-                style={[styles.overlayBtn, styles.overlayBtnPrimary]}
-                onPress={onRetry}
-              >
-                <Text style={styles.overlayBtnPrimaryText}>
-                  {t("subscriptions.mobilePaywall.overlay.retry")}
-                </Text>
-              </Pressable>
+              {/* Retry re-checks a paid purchase; nothing was paid on "failed". */}
+              {step === "error" ? (
+                <Pressable
+                  style={[styles.overlayBtn, styles.overlayBtnPrimary]}
+                  onPress={onRetry}
+                >
+                  <Text style={styles.overlayBtnPrimaryText}>
+                    {t("subscriptions.mobilePaywall.overlay.retry")}
+                  </Text>
+                </Pressable>
+              ) : null}
               <Pressable
                 style={[styles.overlayBtn, styles.overlayBtnSecondary]}
                 onPress={onDismiss}
@@ -870,9 +877,14 @@ function ExitIntentSheet({
       animationType="slide"
       onRequestClose={onDecline}
     >
-      <Pressable style={styles.sheetBackdrop} onPress={onDecline}>
+      <Pressable
+        accessible={false}
+        style={styles.sheetBackdrop}
+        onPress={onDecline}
+      >
         <Pressable
           style={styles.sheetCard}
+          accessible={false}
           onPress={(e) => e.stopPropagation()}
         >
           <View style={styles.sheetHandle} />
@@ -960,6 +972,13 @@ export default function SubscriptionsScreen() {
   const [cycle, setCycle] = useState<Cycle>("yearly");
   const [exitIntentVisible, setExitIntentVisible] = useState(false);
   const exitIntentShownRef = useRef(false);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   const scrollRef = useRef<ScrollView>(null);
   const plansYRef = useRef(0);
   const [plusPkgs, setPlusPkgs] = useState<PurchasesPackage[] | null>(null);
@@ -967,7 +986,7 @@ export default function SubscriptionsScreen() {
   const [loading, setLoading] = useState(rcNative);
   const [purchasingTier, setPurchasingTier] = useState<Tier | null>(null);
   const [purchaseStep, setPurchaseStep] = useState<
-    "idle" | "syncing" | "success" | "error"
+    "idle" | "syncing" | "success" | "error" | "failed"
   >("idle");
   const [purchaseError, setPurchaseError] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
@@ -1061,7 +1080,7 @@ export default function SubscriptionsScreen() {
           setPurchaseError(
             t("subscriptions.mobilePaywall.errors.identityMissing"),
           );
-          setPurchaseStep("error");
+          setPurchaseStep("failed");
           return;
         }
         if (configureRevenueCatForUser(userId) && userId) {
@@ -1089,7 +1108,7 @@ export default function SubscriptionsScreen() {
               }),
             );
             setPurchasingTier(null);
-            setPurchaseStep("error");
+            setPurchaseStep("failed");
             return;
           }
         } catch {
@@ -1151,7 +1170,7 @@ export default function SubscriptionsScreen() {
         setPurchaseError(
           err.message ?? t("subscriptions.mobilePaywall.errors.generic"),
         );
-        setPurchaseStep("error");
+        setPurchaseStep("failed");
         trackEvent("checkout_failed", {
           tier,
           package: pkg.identifier,
@@ -1289,14 +1308,12 @@ export default function SubscriptionsScreen() {
       await identifyRevenueCatUser(userId);
     }
 
-    setPurchaseStep("syncing");
-    setPurchasingTier(null);
-    setPurchaseError(null);
-
+    // The sheet reports neither success nor cancel, so stay quiet until a better
+    // plan than the current one shows up.
+    const rankBefore = planRank(currentPlan);
     try {
       await rc.Purchases.presentCodeRedemptionSheet();
     } catch {
-      setPurchaseStep("idle");
       return;
     }
 
@@ -1305,7 +1322,7 @@ export default function SubscriptionsScreen() {
     const maxPolls = 24;
     let detectedTier: Tier | null = null;
 
-    for (let i = 0; i < maxPolls; i++) {
+    for (let i = 0; i < maxPolls && mountedRef.current; i++) {
       try {
         await rc.Purchases.syncPurchasesForResult();
       } catch {
@@ -1315,11 +1332,10 @@ export default function SubscriptionsScreen() {
         const ci = await rc.Purchases.getCustomerInfo();
         if (rcIsEntitled(ci)) {
           const p = rcGetActivePlan(ci);
-          if (p === "plus" || p === "pro") {
+          if ((p === "plus" || p === "pro") && planRank(p) > rankBefore) {
             detectedTier = p;
-            setPurchasingTier(p);
+            break;
           }
-          break;
         }
       } catch {
         /* ignore */
@@ -1327,10 +1343,16 @@ export default function SubscriptionsScreen() {
       await new Promise<void>((resolve) => setTimeout(resolve, pollMs));
     }
 
+    if (!detectedTier || !mountedRef.current) return;
+    setPurchaseError(null);
+    setPurchasingTier(detectedTier);
+    setPurchaseStep("syncing");
+
     const entitlements = await waitForActiveSubscription(queryClient, {
       maxAttempts: 8,
       delayMs: 1000,
     });
+    if (!mountedRef.current) return;
 
     const plan = entitlements?.plan;
     const navigate = () => {
@@ -1344,17 +1366,13 @@ export default function SubscriptionsScreen() {
       setPurchasingTier(plan);
       setPurchaseStep("success");
       setTimeout(navigate, 1400);
-    } else if (detectedTier) {
+    } else {
       // RC confirmed entitlement but backend webhook hasn't fired yet — navigate
       // immediately using RC as source of truth; backend will sync via webhook.
-      setPurchasingTier(detectedTier);
       setPurchaseStep("success");
       setTimeout(navigate, 1400);
-    } else {
-      setPurchaseError(t("subscriptions.mobilePaywall.errors.redeemPending"));
-      setPurchaseStep("error");
     }
-  }, [isPaywall, backendUserId, queryClient, t]);
+  }, [isPaywall, backendUserId, currentPlan, queryClient]);
 
   const plusPkg = pickPackage(plusPkgs ?? undefined, cycle);
   const proPkg = pickPackage(proPkgs ?? undefined, cycle);
@@ -1487,7 +1505,10 @@ export default function SubscriptionsScreen() {
                           pkg={pkg}
                           cycle={cycle}
                           isCurrent={
-                            currentPlan === tier && currentInterval === cycle
+                            // Store subscriptions carry no interval.
+                            currentPlan === tier &&
+                            (currentInterval == null ||
+                              currentInterval === cycle)
                           }
                           loading={purchasingTier === tier}
                           recommended={tier === recommendedTier}

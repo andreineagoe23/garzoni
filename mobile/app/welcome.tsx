@@ -12,7 +12,10 @@ import {
 } from "react-native";
 import { Image as ExpoImage } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import Svg, {
   Path,
   Circle,
@@ -555,7 +558,12 @@ export default function WelcomeScreen() {
   // default Display Size / density, so the same DP art overflows short/zoomed
   // screens. Shrink the hero art (and headline) to fit available height; caps
   // at 1 so tall screens stay byte-identical to the original design.
-  const heroScale = Math.min(1, Math.max(0.72, (height - 300) / 512));
+  // 485 = header, copy, dots and both buttons of the tallest slide (the first).
+  const insets = useSafeAreaInsets();
+  const heroScale = Math.min(
+    1,
+    Math.max(0.5, (height - insets.top - insets.bottom - 485) / 320),
+  );
   const compact = height < 760;
   const heroSlotHeight = Math.round(320 * heroScale);
   const horizontalPad = HEADER_PAD_H + (isTablet ? gutter : 0);

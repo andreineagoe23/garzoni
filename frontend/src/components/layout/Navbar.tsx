@@ -346,7 +346,7 @@ function Navbar() {
               <NavLink
                 to="/login"
                 aria-label={t("nav.login")}
-                className="relative z-10 inline-flex h-7 items-center justify-center rounded-full border border-[color:var(--color-brand-primary,var(--color-brand-primary))] bg-[color:var(--color-brand-primary,var(--color-brand-primary))] px-3 text-xs font-semibold text-[color:var(--color-text-inverse,#ffffff)] shadow-sm transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[color:var(--color-brand-primary)]/40 touch-manipulation sm:h-[34px]"
+                className="relative z-10 inline-flex h-7 whitespace-nowrap items-center justify-center rounded-full border border-[color:var(--color-brand-primary,var(--color-brand-primary))] bg-[color:var(--color-brand-primary,var(--color-brand-primary))] px-3 text-xs font-semibold text-[color:var(--color-text-inverse,#ffffff)] shadow-sm transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[color:var(--color-brand-primary)]/40 touch-manipulation sm:h-[34px]"
                 style={{ WebkitTapHighlightColor: "transparent" }}
               >
                 {t("nav.login")}

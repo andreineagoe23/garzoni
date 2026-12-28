@@ -37,8 +37,9 @@ export function LanguagePickerSheet({
       navigationBarTranslucent
       presentationStyle="overFullScreen"
     >
-      <Pressable style={styles.backdrop} onPress={onClose}>
+      <Pressable accessible={false} style={styles.backdrop} onPress={onClose}>
         <Pressable
+          accessible={false}
           onPress={(e) => e.stopPropagation()}
           style={[
             styles.sheetWrap,

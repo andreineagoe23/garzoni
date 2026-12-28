@@ -84,11 +84,13 @@ export default function ShakeFeedbackModal({
     >
       <View style={{ flex: 1 }}>
         <Pressable
+          accessible={false}
           style={[styles.backdrop, { backgroundColor: "#000a" }]}
           onPress={onDismiss}
         >
           <Pressable
             style={styles.sheetWrap}
+            accessible={false}
             onPress={(e) => e.stopPropagation()}
           >
             <Animated.View

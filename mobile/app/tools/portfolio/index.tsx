@@ -1,4 +1,5 @@
 import React, {
+  type ComponentProps,
   useCallback,
   useEffect,
   useMemo,
@@ -26,6 +27,7 @@ import {
   queryKeys,
   staleTimes,
 } from "@garzoni/core";
+import { leavePlusTool } from "../../../src/components/tools/leavePlusTool";
 import { useQuery } from "@tanstack/react-query";
 import { useTheme, useThemeColors } from "../../../src/theme/ThemeContext";
 import {
@@ -466,9 +468,9 @@ export default function PortfolioScreen() {
 
   useEffect(() => {
     if (entQuery.isFetched && !hasPlus) {
-      router.replace("/(tabs)/tools");
+      leavePlusTool(entQuery.isSuccess);
     }
-  }, [entQuery.isFetched, hasPlus, router]);
+  }, [entQuery.isFetched, entQuery.isSuccess, hasPlus]);
 
   const portfolioQuery = useQuery<PortfolioDashboardPayload, Error>({
     queryKey: queryKeys.portfolioDashboard(),
@@ -538,13 +540,9 @@ export default function PortfolioScreen() {
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiText, setAiText] = useState("");
 
-  // Demo form prefill (passed to add sheet via a callback queue)
-  const demoQueueRef = useRef<{
-    asset_type: string;
-    symbol: string;
-    quantity: string;
-    purchase_price: string;
-  } | null>(null);
+  // "Try AAPL" / "Try Bitcoin": example holding the add sheet opens with.
+  const [demoEntry, setDemoEntry] =
+    useState<ComponentProps<typeof AddEntrySheet>["prefill"]>(null);
 
   const handleRefresh = useCallback(() => {
     void portfolioQuery.refetch();
@@ -568,23 +566,23 @@ export default function PortfolioScreen() {
   // ── Demo prefill ─────────────────────────────────────────────────────────
 
   const handleDemoStock = useCallback(() => {
-    demoQueueRef.current = {
+    setDemoEntry({
       asset_type: "stock",
       symbol: "AAPL",
       quantity: "10",
       purchase_price: "185",
-    };
+    });
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setAddSheetOpen(true);
   }, []);
 
   const handleDemoCrypto = useCallback(() => {
-    demoQueueRef.current = {
+    setDemoEntry({
       asset_type: "crypto",
       symbol: "bitcoin",
       quantity: "0.25",
       purchase_price: "34000",
-    };
+    });
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setAddSheetOpen(true);
   }, []);
@@ -1296,7 +1294,11 @@ export default function PortfolioScreen() {
       {/* Sheets */}
       <AddEntrySheet
         visible={addSheetOpen}
-        onClose={() => setAddSheetOpen(false)}
+        onClose={() => {
+          setAddSheetOpen(false);
+          setDemoEntry(null);
+        }}
+        prefill={demoEntry}
         onAdded={() => void invalidatePortfolioTools()}
         isPaperTrade={mode === "virtual"}
         onFirstTrade={handleFirstTrade}

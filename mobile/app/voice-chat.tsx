@@ -30,6 +30,7 @@ import {
   staleTimes,
 } from "@garzoni/core";
 import { useQuery } from "@tanstack/react-query";
+import { brand } from "../src/theme/brand";
 import { useThemeColors } from "../src/theme/ThemeContext";
 import { spacing, typography, radius } from "../src/theme/tokens";
 import { useScreenGutter } from "../src/utils/platform";
@@ -173,7 +174,7 @@ function createStyles(c: ThemeColors) {
       paddingHorizontal: spacing.xl,
     },
     upgradeBtnText: {
-      color: "#fff",
+      color: brand.bgDark,
       fontWeight: "700",
       fontSize: typography.base,
     },
@@ -248,8 +249,10 @@ export default function VoiceChat() {
     [unloadSound],
   );
 
+  const holdingRef = useRef(false);
   useEffect(() => {
     return () => {
+      holdingRef.current = false;
       void unloadSound();
       const rec = recorderRef.current;
       recorderRef.current = null;
@@ -274,6 +277,7 @@ export default function VoiceChat() {
   }, [playTtsFromUri]);
 
   const startRecording = async () => {
+    holdingRef.current = true;
     const Audio = getAudio();
     if (!Audio) {
       Alert.alert(
@@ -306,6 +310,8 @@ export default function VoiceChat() {
         );
         return;
       }
+      // Released while the permission dialog or setup was still pending.
+      if (!holdingRef.current) return;
       await Audio.setAudioModeAsync({
         allowsRecording: true,
         playsInSilentMode: true,
@@ -314,6 +320,10 @@ export default function VoiceChat() {
       const rec = createRecorder(Audio);
       try {
         await rec.prepareToRecordAsync();
+        if (!holdingRef.current) {
+          releaseRecorder(rec);
+          return;
+        }
         rec.record();
       } catch (e) {
         releaseRecorder(rec);
@@ -329,6 +339,7 @@ export default function VoiceChat() {
   };
 
   const stopRecordingAndProcess = async () => {
+    holdingRef.current = false;
     const Audio = getAudio();
     const rec = recorderRef.current;
     if (!rec) return;

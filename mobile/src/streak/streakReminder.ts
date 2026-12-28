@@ -34,12 +34,13 @@ function reminderId(dayOffset: number): string {
 /**
  * Next occurrence of 8pm device-local, `dayOffset` days out. Never fires
  * immediately — "don't break your streak" only makes sense before midnight.
+ * Starts tomorrow when today already counts: that streak is safe.
  */
-function reminderDate(dayOffset: number): Date {
+function reminderDate(dayOffset: number, doneToday: boolean): Date {
   const now = new Date();
   const target = new Date(now);
   target.setHours(REMINDER_HOUR_LOCAL, 0, 0, 0);
-  if (target.getTime() <= now.getTime()) {
+  if (doneToday || target.getTime() <= now.getTime()) {
     target.setDate(target.getDate() + 1);
   }
   target.setDate(target.getDate() + dayOffset);
@@ -98,7 +99,10 @@ export async function cancelStreakReminder(): Promise<void> {
  * has nothing to be reminded about. Everyone from day one onward gets the
  * window; {@link reminderContent} adjusts the tone to how much is at stake.
  */
-export async function scheduleStreakReminder(streak: number): Promise<void> {
+export async function scheduleStreakReminder(
+  streak: number,
+  { doneToday = false }: { doneToday?: boolean } = {},
+): Promise<void> {
   if (Platform.OS === "web") return;
   await cancelStreakReminder();
   if (!Number.isFinite(streak) || streak < STREAK_MIN_TO_ARM) return;
@@ -133,7 +137,7 @@ export async function scheduleStreakReminder(streak: number): Promise<void> {
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
-          date: reminderDate(dayOffset),
+          date: reminderDate(dayOffset, doneToday),
         },
       });
     } catch {

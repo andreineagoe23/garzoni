@@ -119,7 +119,14 @@ export default function FillInTable({
     setFeedbackType(null);
     setIsCompleted(Boolean(isCompletedProp));
     setSubmitting(false);
-  }, [exerciseId, sectionId, isCompletedProp, rows, columns]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exerciseId, sectionId, rows, columns]);
+
+  // Synced separately: saving a right answer flips this prop, and resetting on it
+  // wiped the "Correct!" state the learner had just earned.
+  useEffect(() => {
+    if (isCompletedProp) setIsCompleted(true);
+  }, [isCompletedProp]);
 
   const handleSubmit = async () => {
     if (disabled || submitting) return;

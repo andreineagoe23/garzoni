@@ -216,9 +216,14 @@ export function useLessonFlow(
     if (appliedInitialLessonRef.current) return;
     if (initialLessonId == null || !Number.isFinite(initialLessonId)) return;
     if (!flowItems.length) return;
-    const idx = flowItems.findIndex(
+    const firstIdx = flowItems.findIndex(
       (item) => item.lessonId === initialLessonId,
     );
+    // Resume at the first step still open; a finished lesson starts over.
+    const openIdx = flowItems.findIndex(
+      (item) => item.lessonId === initialLessonId && !item.isCompleted,
+    );
+    const idx = openIdx >= 0 ? openIdx : firstIdx;
     if (idx >= 0) {
       setCurrentIndex(idx);
       appliedInitialLessonRef.current = true;
@@ -247,9 +252,18 @@ export function useLessonFlow(
     currentIndexRef.current = currentIndex;
   }, [currentIndex]);
 
+  // Until the saved place has loaded, index 0 is a placeholder: writing it back
+  // would erase the real one.
+  const placeLoadedRef = useRef(false);
+  useEffect(() => {
+    placeLoadedRef.current =
+      initialLessonId != null ? flowItems.length > 0 : flowStateQuery.isSuccess;
+  }, [flowItems.length, flowStateQuery.isSuccess, initialLessonId]);
+
   const persistFlowState = useCallback(
     (index: number) => {
       if (!flowEnabled) return;
+      if (index === 0 && !placeLoadedRef.current) return;
       void saveCourseFlowState(courseId, index)
         .then(() => {
           queryClient.setQueryData(["flowState", courseId], index);

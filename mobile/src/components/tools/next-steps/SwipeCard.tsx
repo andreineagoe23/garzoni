@@ -43,6 +43,22 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
     extrapolate: "clamp",
   });
 
+  const leavingRef = useRef(false);
+  const leave = (action: "complete" | "skip") => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    if (action === "complete") {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    } else {
+      void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
+    Animated.timing(translateX, {
+      toValue: SCREEN_WIDTH * (action === "complete" ? 1.5 : -1.5),
+      duration: 250,
+      useNativeDriver: true,
+    }).start(() => (action === "complete" ? onComplete() : onSkip()));
+  };
+
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -51,21 +67,9 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
       },
       onPanResponderRelease: (_, g) => {
         if (g.dx > SWIPE_THRESHOLD) {
-          void Haptics.notificationAsync(
-            Haptics.NotificationFeedbackType.Success,
-          );
-          Animated.timing(translateX, {
-            toValue: SCREEN_WIDTH * 1.5,
-            duration: 250,
-            useNativeDriver: true,
-          }).start(() => onComplete());
+          leave("complete");
         } else if (g.dx < -SWIPE_THRESHOLD) {
-          void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-          Animated.timing(translateX, {
-            toValue: -SCREEN_WIDTH * 1.5,
-            duration: 250,
-            useNativeDriver: true,
-          }).start(() => onSkip());
+          leave("skip");
         } else {
           Animated.spring(translateX, {
             toValue: 0,
@@ -102,7 +106,7 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
       <Animated.View
         style={[styles.swipeHint, styles.skipHint, { opacity: skipOpacity }]}
       >
-        <Text style={styles.hintText}>Skip →</Text>
+        <Text style={styles.hintText}>← Skip</Text>
       </Animated.View>
 
       {/* Category badge */}
@@ -156,10 +160,22 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
 
       {/* Swipe hints */}
       <View style={styles.swipeGuide}>
-        <Text style={[styles.guideText, { color: c.textFaint }]}>← Skip</Text>
-        <Text style={[styles.guideText, { color: c.textFaint }]}>
-          Complete →
-        </Text>
+        <Pressable
+          onPress={() => leave("skip")}
+          accessibilityRole="button"
+          hitSlop={spacing.md}
+        >
+          <Text style={[styles.guideText, { color: c.textMuted }]}>← Skip</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => leave("complete")}
+          accessibilityRole="button"
+          hitSlop={spacing.md}
+        >
+          <Text style={[styles.guideText, { color: c.textMuted }]}>
+            Complete →
+          </Text>
+        </Pressable>
       </View>
     </Animated.View>
   );

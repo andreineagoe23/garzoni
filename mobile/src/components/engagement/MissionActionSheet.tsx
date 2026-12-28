@@ -6,6 +6,7 @@ import {
   Text,
   TextInput,
 } from "react-native";
+import { normalizeDecimalInput } from "@garzoni/core";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import type { FinanceFact, MissionActionKind } from "@garzoni/core";
 import { useKeyboardBottomInset } from "../../hooks/useKeyboardBottomInset";
@@ -69,10 +70,15 @@ export default function MissionActionSheet({
       onRequestClose={onClose}
     >
       <Pressable
+        accessible={false}
         style={[styles.backdrop, { paddingBottom: keyboardInset / 2 }]}
         onPress={onClose}
       >
-        <Pressable style={styles.cardWrap} onPress={(e) => e.stopPropagation()}>
+        <Pressable
+          style={styles.cardWrap}
+          accessible={false}
+          onPress={(e) => e.stopPropagation()}
+        >
           <Animated.View
             entering={FadeIn.duration(160)}
             exiting={FadeOut.duration(140)}
@@ -102,7 +108,9 @@ export default function MissionActionSheet({
                   />
                   <TextInput
                     value={savingsAmount}
-                    onChangeText={onSavingsAmountChange}
+                    onChangeText={(v) =>
+                      onSavingsAmountChange(normalizeDecimalInput(v))
+                    }
                     placeholder={
                       isDaily
                         ? t("missions.savings.placeholderDaily")

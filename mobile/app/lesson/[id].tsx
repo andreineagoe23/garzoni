@@ -118,6 +118,7 @@ export default function LessonScreen() {
       courseId={effectiveCourseId}
       headerTitle={headerTitle}
       rotationKey={lessonId}
+      initialLessonId={lessonId}
     />
   );
 }

@@ -17,7 +17,7 @@ import KeyboardAwareScrollView from "../../../components/ui/KeyboardAwareScrollV
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import type { RealityCheckForm } from "../../../types/reality-check";
-import { currencySymbol } from "@garzoni/core";
+import { currencySymbol, normalizeDecimalInput } from "@garzoni/core";
 
 const CUR = currencySymbol();
 
@@ -71,7 +71,9 @@ export function InputSheet({
           placeholder={placeholder}
           placeholderTextColor={c.textFaint}
           value={form[key]}
-          onChangeText={(v) => onChange(key, v)}
+          onChangeText={(v) =>
+            onChange(key, key === "goalName" ? v : normalizeDecimalInput(v))
+          }
           keyboardType={key === "goalName" ? "default" : "decimal-pad"}
           returnKeyType="done"
         />
