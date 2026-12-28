@@ -53,6 +53,7 @@ import { useLessonFlow, type FlowItem } from "./useLessonFlow";
 import RewardClaimModal from "../components/engagement/RewardClaimModal";
 import PushPromptScreen from "../components/onboarding/PushPromptScreen";
 import { scheduleStreakReminder } from "../streak/streakReminder";
+import { hasExplanation, isReminderAskStep } from "./exerciseSteps";
 import {
   hasAskedForPush,
   markAskedForPush,
@@ -605,20 +606,30 @@ export default function LessonFlowScreen({
   const [pushPromptVisible, setPushPromptVisible] = useState(false);
   const pushPromptResolveRef = useRef<(() => void) | null>(null);
 
-  const maybeShowPushPrompt = useCallback(async (): Promise<boolean> => {
-    try {
-      if (await hasAskedForPush()) return false;
-      const { getPushPermissionStatus } =
-        await import("../bootstrap/pushNotificationsMobile");
-      if ((await getPushPermissionStatus()) !== "undetermined") return false;
-    } catch {
-      return false;
-    }
-    return new Promise<boolean>((resolve) => {
-      pushPromptResolveRef.current = () => resolve(true);
-      setPushPromptVisible(true);
-    });
-  }, []);
+  const [pushPromptSource, setPushPromptSource] = useState<
+    "lesson_flow" | "lesson_mid"
+  >("lesson_flow");
+
+  const maybeShowPushPrompt = useCallback(
+    async (
+      source: "lesson_flow" | "lesson_mid" = "lesson_flow",
+    ): Promise<boolean> => {
+      try {
+        if (await hasAskedForPush()) return false;
+        const { getPushPermissionStatus } =
+          await import("../bootstrap/pushNotificationsMobile");
+        if ((await getPushPermissionStatus()) !== "undetermined") return false;
+      } catch {
+        return false;
+      }
+      return new Promise<boolean>((resolve) => {
+        pushPromptResolveRef.current = () => resolve(true);
+        setPushPromptSource(source);
+        setPushPromptVisible(true);
+      });
+    },
+    [],
+  );
 
   const finishPushPrompt = useCallback(() => {
     void markAskedForPush();
@@ -636,6 +647,11 @@ export default function LessonFlowScreen({
     };
   }, []);
 
+  const armStreakReminder = useCallback(() => {
+    const cached = queryClient.getQueryData<UserProfile>(queryKeys.profile());
+    void scheduleStreakReminder(Math.max(cached?.streak ?? 0, 1));
+  }, [queryClient]);
+
   // Runs between a step's completion and advancing. Push priming goes first;
   // the rating ask only fires on a lesson end that did not spend the push ask,
   // so the two system sheets never land on the same tap.
@@ -649,8 +665,7 @@ export default function LessonFlowScreen({
       // onboarding deep-links here with no dashboard mounted. Arm it here too.
       // A lesson was just completed, so today counts even before the refetch
       // carrying the new streak lands.
-      const cached = queryClient.getQueryData<UserProfile>(queryKeys.profile());
-      void scheduleStreakReminder(Math.max(cached?.streak ?? 0, 1));
+      armStreakReminder();
       if (!asked) {
         void import("../bootstrap/reviewPrompt").then(
           ({ maybeRequestReview }) => maybeRequestReview("lesson_complete"),
@@ -658,10 +673,33 @@ export default function LessonFlowScreen({
       }
     },
     [
+      armStreakReminder,
       maybeShowPushPrompt,
-      queryClient,
       takeLessonJustCompleted,
       waitLessonCheckpoint,
+    ],
+  );
+
+  const answeredRef = useRef<Set<string>>(new Set());
+  // The ask follows a right answer, never a skipped question. When it spends the
+  // push ask here, the lesson end is left free for the rating ask.
+  const runStepGates = useCallback(
+    async (items: FlowItem[], idx: number, item: FlowItem | null) => {
+      if (
+        item &&
+        answeredRef.current.has(item.key) &&
+        isReminderAskStep(items, idx) &&
+        (await maybeShowPushPrompt("lesson_mid"))
+      ) {
+        armStreakReminder();
+      }
+      await runLessonEndGates(resolveCheckpointLessonId(items, idx, item));
+    },
+    [
+      armStreakReminder,
+      maybeShowPushPrompt,
+      resolveCheckpointLessonId,
+      runLessonEndGates,
     ],
   );
 
@@ -832,17 +870,18 @@ export default function LessonFlowScreen({
       );
       return;
     }
-    const cid = resolveCheckpointLessonId(items, idx, item);
-    await runLessonEndGates(cid);
+    if (item) answeredRef.current.add(item.key);
+    // Stay on the explanation; Continue runs the gates and moves on.
+    if (hasExplanation(item)) return;
+    await runStepGates(items, idx, item);
     await advanceAfterStep();
   }, [
     advanceAfterStep,
     currentIndex,
     flowItems,
     handleCompleteCurrent,
-    resolveCheckpointLessonId,
     t,
-    runLessonEndGates,
+    runStepGates,
   ]);
 
   const stepHeading = useMemo(() => {
@@ -886,7 +925,7 @@ export default function LessonFlowScreen({
           return;
         }
       }
-      await runLessonEndGates(resolveCheckpointLessonId(items, idx, item));
+      await runStepGates(items, idx, item);
       await advanceAfterStep();
       return;
     }
@@ -900,7 +939,7 @@ export default function LessonFlowScreen({
         return;
       }
     }
-    await runLessonEndGates(resolveCheckpointLessonId(items, idx, item));
+    await runStepGates(items, idx, item);
     await advanceAfterStep();
   }, [
     advanceAfterStep,
@@ -910,9 +949,8 @@ export default function LessonFlowScreen({
     currentItem,
     flowItems,
     handleCompleteCurrent,
-    resolveCheckpointLessonId,
     t,
-    runLessonEndGates,
+    runStepGates,
   ]);
 
   const themeColors = useThemeColors();
@@ -1507,7 +1545,10 @@ export default function LessonFlowScreen({
         presentationStyle="fullScreen"
         onRequestClose={finishPushPrompt}
       >
-        <PushPromptScreen source="lesson_flow" onComplete={finishPushPrompt} />
+        <PushPromptScreen
+          source={pushPromptSource}
+          onComplete={finishPushPrompt}
+        />
       </Modal>
 
       <RewardClaimModal

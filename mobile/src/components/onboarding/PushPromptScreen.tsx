@@ -73,7 +73,7 @@ type Props = {
    */
   onComplete: () => void;
   /** Where the ask is shown, for the push_prompt_* analytics events. */
-  source?: "onboarding" | "lesson_flow";
+  source?: "onboarding" | "lesson_flow" | "lesson_mid";
 };
 
 /**

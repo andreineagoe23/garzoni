@@ -72,6 +72,7 @@ export default function NumericInput({
     ? String(data.placeholder)
     : "Enter a number";
   const unit = data.unit ? String(data.unit) : null;
+  const explanation = data.explanation ? String(data.explanation) : null;
   const expectedRaw = data.expected_value ?? data.correct_answer;
   const expected = expectedRaw != null ? Number(expectedRaw) : null;
   const tolerance = data.tolerance != null ? Number(data.tolerance) : undefined;
@@ -230,6 +231,12 @@ export default function NumericInput({
             </Text>
           )}
         </View>
+      ) : null}
+
+      {gradingMode === "lesson" && done && explanation ? (
+        <Text style={[styles.reveal, { color: c.textMuted }]}>
+          {explanation}
+        </Text>
       ) : null}
 
       {!done && !disabled ? (

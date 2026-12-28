@@ -89,10 +89,19 @@ export default function ExerciseSection({
   const [attempt, setAttempt] = useState(0);
   const [reopened, setReopened] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  // Answered on this visit: the learner is reading the explanation, so the
+  // "already answered / try again" footer would be noise.
+  const [answeredNow, setAnsweredNow] = useState(false);
 
   useEffect(() => {
     setReopened(false);
+    setAnsweredNow(false);
   }, [exerciseId, sectionId]);
+
+  const handleComplete = async () => {
+    setAnsweredNow(true);
+    await onComplete?.();
+  };
 
   const locked = Boolean(isCompleted) && !reopened;
 
@@ -120,7 +129,7 @@ export default function ExerciseSection({
     isCompleted: locked,
     disabled,
     onAttempt,
-    onComplete,
+    onComplete: handleComplete,
     gradingMode,
     hintsUsed,
     onStandaloneSubmitResult,
@@ -131,7 +140,7 @@ export default function ExerciseSection({
       {/* Keyed on `attempt` so Try Again remounts the widget rather than
           relying on each one to expose a reset of its own. */}
       <View key={attempt}>{widget}</View>
-      {locked && !disabled ? (
+      {locked && !disabled && !answeredNow ? (
         <View style={styles.answeredFooter}>
           <AppText style={styles.answeredNote}>
             {t("exercises.widgets.alreadyAnswered")}

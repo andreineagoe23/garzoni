@@ -35,6 +35,7 @@ import {
 import { attachToken } from "services/httpClient";
 import { recordFunnelEvent } from "services/analyticsService";
 import MultipleChoiceExercise from "components/exercises/MultipleChoiceExercise";
+import NumericExercise from "components/exercises/NumericExercise";
 import DragAndDropExercise from "components/exercises/DragAndDropExercise";
 import BudgetAllocationExercise from "components/exercises/BudgetAllocationExercise";
 import FillInTableExercise from "components/exercises/FillInTableExercise";
@@ -1249,65 +1250,84 @@ function CourseFlowPage() {
     [adminMode, handleNavigateForward, t]
   );
 
-  const handleCompleteCurrent = useCallback(async () => {
-    const item = currentItem;
-    const idx = currentIndex;
-    const sectionsSnap = flowSections;
-    if (!item) return;
-    if (isBlocked) return;
+  const completeCurrent = useCallback(
+    async (stay = false) => {
+      const item = currentItem;
+      const idx = currentIndex;
+      const sectionsSnap = flowSections;
+      if (!item) return;
+      if (isBlocked) return;
 
-    const checkpointLessonId = resolveCheckpointLessonId(
-      sectionsSnap,
-      idx,
-      item
-    );
+      const checkpointLessonId = resolveCheckpointLessonId(
+        sectionsSnap,
+        idx,
+        item
+      );
 
-    clearAttemptMascotSituation();
-    setMascotRotationKey((n) => n + 1);
+      clearAttemptMascotSituation();
+      setMascotRotationKey((n) => n + 1);
 
-    try {
-      if (item.kind === "section") {
-        const sectionId = item.section?.id;
-        const sectionIdNum =
-          typeof sectionId === "number" ? sectionId : Number(sectionId);
-        if (Number.isFinite(sectionIdNum)) {
-          await completeSectionMutation.mutateAsync(sectionIdNum);
-          setSectionInsight(
-            t("courses.flow.skillInsightSection", {
-              section: item.section?.title || t("courses.flow.thisSection"),
-            })
-          );
+      try {
+        if (item.kind === "section") {
+          const sectionId = item.section?.id;
+          const sectionIdNum =
+            typeof sectionId === "number" ? sectionId : Number(sectionId);
+          if (Number.isFinite(sectionIdNum)) {
+            await completeSectionMutation.mutateAsync(sectionIdNum);
+            setSectionInsight(
+              t("courses.flow.skillInsightSection", {
+                section: item.section?.title || t("courses.flow.thisSection"),
+              })
+            );
+          }
+        } else {
+          const lessonId = item.lessonId;
+          const lessonIdNum =
+            typeof lessonId === "number" ? lessonId : Number(lessonId);
+          if (Number.isFinite(lessonIdNum)) {
+            await completeLessonMutation.mutateAsync(lessonIdNum);
+            setSectionInsight(
+              t("courses.flow.skillInsightLesson", {
+                lesson: item.lessonTitle || t("courses.flow.thisLesson"),
+              })
+            );
+          }
         }
-      } else {
-        const lessonId = item.lessonId;
-        const lessonIdNum =
-          typeof lessonId === "number" ? lessonId : Number(lessonId);
-        if (Number.isFinite(lessonIdNum)) {
-          await completeLessonMutation.mutateAsync(lessonIdNum);
-          setSectionInsight(
-            t("courses.flow.skillInsightLesson", {
-              lesson: item.lessonTitle || t("courses.flow.thisLesson"),
-            })
-          );
-        }
+      } catch {
+        toast.error(t("courses.flow.saveProgressFailed"));
+        return;
       }
-    } catch {
-      toast.error(t("courses.flow.saveProgressFailed"));
-      return;
-    }
 
-    await maybeCheckpointThenContinue(checkpointLessonId);
-  }, [
-    clearAttemptMascotSituation,
-    completeLessonMutation,
-    completeSectionMutation,
-    currentIndex,
-    currentItem,
-    flowSections,
-    isBlocked,
-    maybeCheckpointThenContinue,
-    t,
-  ]);
+      if (!stay) await maybeCheckpointThenContinue(checkpointLessonId);
+    },
+    [
+      clearAttemptMascotSituation,
+      completeLessonMutation,
+      completeSectionMutation,
+      currentIndex,
+      currentItem,
+      flowSections,
+      isBlocked,
+      maybeCheckpointThenContinue,
+      t,
+    ]
+  );
+
+  const handleCompleteCurrent = useCallback(
+    () => completeCurrent(),
+    [completeCurrent]
+  );
+
+  // A right answer with something to explain waits for Continue, as on mobile.
+  const handleExerciseComplete = useCallback(() => {
+    const explanation =
+      currentItem?.kind === "section"
+        ? currentItem.section?.exercise_data?.explanation
+        : null;
+    return completeCurrent(
+      typeof explanation === "string" && Boolean(explanation.trim())
+    );
+  }, [completeCurrent, currentItem]);
 
   const heartCountdownMs = useMemo(() => {
     if (!heartsEnabled) return null;
@@ -1495,7 +1515,7 @@ function CourseFlowPage() {
                 exerciseId={section.id}
                 isCompleted={isCompleted}
                 onAttempt={handleAttempt}
-                onComplete={handleCompleteCurrent}
+                onComplete={handleExerciseComplete}
                 disabled={isBlocked || isHeartsMutating}
               />
             )}
@@ -1505,7 +1525,7 @@ function CourseFlowPage() {
                 exerciseId={section.id}
                 isCompleted={isCompleted}
                 onAttempt={handleAttempt}
-                onComplete={handleCompleteCurrent}
+                onComplete={handleExerciseComplete}
                 disabled={isBlocked || isHeartsMutating}
               />
             )}
@@ -1515,7 +1535,7 @@ function CourseFlowPage() {
                 exerciseId={section.id}
                 isCompleted={isCompleted}
                 onAttempt={handleAttempt}
-                onComplete={handleCompleteCurrent}
+                onComplete={handleExerciseComplete}
                 disabled={isBlocked || isHeartsMutating}
               />
             )}
@@ -1525,7 +1545,7 @@ function CourseFlowPage() {
                 exerciseId={section.id}
                 isCompleted={isCompleted}
                 onAttempt={handleAttempt}
-                onComplete={handleCompleteCurrent}
+                onComplete={handleExerciseComplete}
                 disabled={isBlocked || isHeartsMutating}
               />
             )}
@@ -1535,7 +1555,17 @@ function CourseFlowPage() {
                 exerciseId={section.id}
                 isCompleted={isCompleted}
                 onAttempt={handleAttempt}
-                onComplete={handleCompleteCurrent}
+                onComplete={handleExerciseComplete}
+                disabled={isBlocked || isHeartsMutating}
+              />
+            )}
+            {section.exercise_type === "numeric" && (
+              <NumericExercise
+                data={section.exercise_data}
+                exerciseId={section.id}
+                isCompleted={isCompleted}
+                onAttempt={handleAttempt}
+                onComplete={handleExerciseComplete}
                 disabled={isBlocked || isHeartsMutating}
               />
             )}

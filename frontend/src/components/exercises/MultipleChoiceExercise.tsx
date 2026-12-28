@@ -176,6 +176,12 @@ const MultipleChoiceExercise = ({
         )}
       </div>
 
+      {locked && explanation && (
+        <p className="mt-4 text-sm text-content-muted" aria-live="polite">
+          {explanation}
+        </p>
+      )}
+
       {feedback && (
         <div
           className={`mt-4 rounded-2xl border px-4 py-3 text-sm ${
