@@ -1096,23 +1096,6 @@ function MarketingPage() {
           </div>
         </section>
 
-        {/* QUOTE */}
-        <section className="quote-wrap">
-          <div className="wrap quote">
-            <div className="eyebrow" style={{ marginBottom: "24px" }}>
-              What users say
-            </div>
-            <blockquote>
-              "I'd read three personal-finance books and retained{" "}
-              <em>nothing.</em> Two weeks on Garzoni and I finally understand
-              what my own money is doing."
-            </blockquote>
-            <div className="quote-author">
-              <strong>Léa M.</strong> — Early user, Paris
-            </div>
-          </div>
-        </section>
-
         {/* FAQ */}
         <section
           className="section"
@@ -1152,91 +1135,6 @@ function MarketingPage() {
                   <div className="faq-a">{item.a}</div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* REVIEWER BLOCK */}
-        <section id="review">
-          <div className="wrap">
-            <div className="reviewer">
-              <div className="reviewer-head">
-                <span className="reviewer-tag">For App Review</span>
-                <h3>Reviewer information</h3>
-              </div>
-              <p
-                style={{
-                  color: "var(--muted)",
-                  fontSize: "14px",
-                  lineHeight: "1.6",
-                  maxWidth: "640px",
-                  margin: "0 0 28px",
-                }}
-              >
-                This section exists for the App Store review team. It provides a
-                demo account, testing notes, and direct contact details so
-                reviewing Garzoni is fast and frictionless.
-              </p>
-              <dl className="reviewer-grid">
-                <div className="rv-block">
-                  <dt>Demo Email</dt>
-                  <dd>reviewer@garzoni.app</dd>
-                </div>
-                <div className="rv-block">
-                  <dt>Demo Password</dt>
-                  <dd>Review2026!</dd>
-                </div>
-                <div className="rv-block copy">
-                  <dt>Support Contact</dt>
-                  <dd>andreineagoe@garzoni.app</dd>
-                </div>
-                <div className="rv-block copy">
-                  <dt>Response Time</dt>
-                  <dd>Within 24 hours, Monday–Friday</dd>
-                </div>
-                <div className="rv-block">
-                  <dt>TestFlight Build</dt>
-                  <dd>testflight.apple.com/join/XXXXXXXX</dd>
-                </div>
-                <div className="rv-block copy">
-                  <dt>In-App Purchase Notes</dt>
-                  <dd>
-                    Use the demo account above. Sandbox purchases are
-                    pre-configured for Plus & Pro tiers (monthly and annual).
-                  </dd>
-                </div>
-              </dl>
-              <div className="reviewer-note" id="privacy">
-                <strong style={{ color: "var(--text)", fontWeight: 500 }}>
-                  Compliance notes:
-                </strong>{" "}
-                Garzoni is an educational product and does not provide
-                personalised financial advice. We do not connect to banks,
-                execute trades, or custody funds. Content is age-appropriate for
-                a 12+ rating. Full Privacy Policy and Terms available at{" "}
-                <Link
-                  to="/privacy-policy"
-                  style={{
-                    color: "var(--primary-bright)",
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  garzoni.app/privacy
-                </Link>{" "}
-                and{" "}
-                <Link
-                  to="/terms-of-service"
-                  style={{
-                    color: "var(--primary-bright)",
-                    textDecoration: "underline",
-                    textUnderlineOffset: "3px",
-                  }}
-                >
-                  garzoni.app/terms
-                </Link>
-                .
-              </div>
             </div>
           </div>
         </section>
