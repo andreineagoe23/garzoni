@@ -289,6 +289,10 @@ a right answer on a lesson's second exercise (`source: "lesson_mid"`), and both 
 explanation after a right answer instead of jumping ahead. Only 1 user has completed 5 or more
 lessons (3 have completed 3 or more), so 1.7 cannot move rank by itself. 27 lessons, not one, had
 placeholder descriptions, seen in the mobile course list (`apply_placeholder_descriptions`).
+**Live the same day:** lesson 1 switched on prod (78 saved positions shifted; undo with
+`apply_short_lesson what-are-income-and-expenses --revert`) and the OTA published to `production` for
+runtime 1.2.3 from master `5d21cd1f` (`4b3f4b7f` ios / `7518b029` android). 1.2.2 and 1.2.0 did not get
+it. Read lesson-1 finishes and `lesson_mid` prompts from this date. Descriptions: not applied yet.
 
 ### Phase 2 — The store engine (weeks 2–8)
 
