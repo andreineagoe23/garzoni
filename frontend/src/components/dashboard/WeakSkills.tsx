@@ -132,7 +132,7 @@ const WeakSkills = ({
               >
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-sm font-semibold text-content-primary">
-                    {skill.skill}
+                    {skill.course_title || skill.skill}
                   </span>
                   <span className="text-xs font-medium text-content-muted">
                     {formatPercentage(skill.proficiency, locale, 0)}

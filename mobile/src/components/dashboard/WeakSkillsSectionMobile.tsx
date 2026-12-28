@@ -128,7 +128,7 @@ export default function WeakSkillsSectionMobile({
                   style={[styles.skillName, { color: c.text }]}
                   numberOfLines={2}
                 >
-                  {skill.skill}
+                  {skill.course_title || skill.skill}
                 </Text>
                 <Text style={[styles.pct, { color: c.textMuted }]}>
                   {formatPct(skill.proficiency, locale)}
