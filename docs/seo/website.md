@@ -17,7 +17,7 @@ _Last reviewed: 2026-10-08._
 | `/learn`, `/learn/<slug>`                                                         | Free lessons hub and lesson pages (73 lessons: curated ones plus the first lesson of every course) | en        | yes           | yes     |
 | `/ro/learn`, `/ro/learn/<slug>`                                                   | Romanian lessons (only fully translated ones)                                                      | ro        | yes           | yes     |
 | `/guides`, `/guides/<slug>`                                                       | 20 long-form guides and app comparisons                                                            | en        | yes           | yes     |
-| `/ro/guides/<slug>`                                                               | 7 Romanian guides                                                                                  | ro        | yes           | yes     |
+| `/ro/guides/<slug>`                                                               | 8 Romanian guides                                                                                  | ro        | yes           | yes     |
 | `/calculators/compound-interest`, `/savings-goal`, `/50-30-20-budget`             | Free calculators in £                                                                              | en        | yes           | yes     |
 | `/ro/calculators/...`                                                             | The same three calculators in lei                                                                  | ro        | yes           | yes     |
 | `/quiz/money-knowledge`, `/ro/quiz/money-knowledge`                               | Ten-question money quiz: score, share button, links to matching lessons                            | en, ro    | yes           | yes     |
@@ -93,6 +93,6 @@ return a real 404.
 - Several public lessons contain outdated UK figures; see
   [`content-drafts/eeat-drafts-2026-10.md`](../../content-drafts/eeat-drafts-2026-10.md).
 - Most existing lesson sources point to US agencies, not UK or Romanian ones.
-- Only 7 of 20 guides are in Romanian; the competitor comparisons are deliberately English-only.
+- Only 8 of 20 guides are in Romanian; the competitor comparisons are deliberately English-only.
 - A few public lessons have near-duplicate titles (two "Technical Analysis Basics", two DeFi intros).
 - The author page has no photo or personal LinkedIn yet.
