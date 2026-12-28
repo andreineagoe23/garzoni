@@ -48,7 +48,11 @@ export default function PrimaryCTAMobile({ primaryCTA }: Props) {
       <View style={styles.row}>
         <View style={styles.left}>
           {icon ? (
-            <MaterialCommunityIcons name={icon} size={24} color={c.primary} />
+            <MaterialCommunityIcons
+              name={icon}
+              size={24}
+              color={c.primaryText}
+            />
           ) : null}
           <View style={styles.textCol}>
             <Text style={[styles.title, { color: c.text }]}>

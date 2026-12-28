@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius, shadows } from "../../../theme/tokens";
 import { formatCurrency } from "../../../types/savings-calculator";
@@ -9,6 +10,7 @@ type Props = { result: SavingsResult; goalAmount: number };
 
 export function ResultSummary({ result, goalAmount }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const goalMet = goalAmount > 0 && result.futureValue >= goalAmount;
 
   return (
@@ -22,9 +24,9 @@ export function ResultSummary({ result, goalAmount }: Props) {
       {/* Primary stat */}
       <View style={styles.primaryStat}>
         <Text style={[styles.primaryLabel, { color: c.textMuted }]}>
-          Future Value
+          {t("mobileTools.savings.futureValue")}
         </Text>
-        <Text style={[styles.primaryValue, { color: c.primary }]}>
+        <Text style={[styles.primaryValue, { color: c.primaryText }]}>
           {formatCurrency(result.futureValue)}
         </Text>
         {goalAmount > 0 && (
@@ -41,8 +43,10 @@ export function ResultSummary({ result, goalAmount }: Props) {
               ]}
             >
               {goalMet
-                ? "✓ Goal reached"
-                : `${formatCurrency(goalAmount - result.futureValue)} short of goal`}
+                ? t("mobileTools.savings.goalReached")
+                : t("mobileTools.savings.shortOfGoal", {
+                    amount: formatCurrency(goalAmount - result.futureValue),
+                  })}
             </Text>
           </View>
         )}
@@ -51,22 +55,24 @@ export function ResultSummary({ result, goalAmount }: Props) {
       {/* Stats row */}
       <View style={[styles.statsRow, { borderTopColor: c.border }]}>
         <StatItem
-          label="Total Contributed"
+          label={t("mobileTools.savings.totalContributed")}
           value={formatCurrency(result.totalContributed)}
           color={c.text}
           muted={c.textMuted}
         />
         <StatItem
-          label="Interest Earned"
+          label={t("mobileTools.savings.interestEarned")}
           value={formatCurrency(result.interestEarned)}
           color={c.success}
           muted={c.textMuted}
         />
         {result.monthsToGoal != null && (
           <StatItem
-            label="Months to Goal"
-            value={`${result.monthsToGoal}mo`}
-            color={c.primary}
+            label={t("mobileTools.savings.monthsToGoal")}
+            value={t("mobileTools.units.months", {
+              count: result.monthsToGoal,
+            })}
+            color={c.primaryText}
             muted={c.textMuted}
           />
         )}

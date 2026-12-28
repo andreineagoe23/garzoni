@@ -8,6 +8,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { router, Stack, type Href } from "expo-router";
 import * as Haptics from "expo-haptics";
 import ConfettiCannon from "react-native-confetti-cannon";
@@ -28,6 +29,7 @@ import WhyThisMattersMobile from "../../../src/components/tools/WhyThisMattersMo
 
 export default function NextStepsScreen() {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const gutter = useScreenGutter();
   const { width } = useWindowDimensions();
   const [steps, setSteps] = useState<NextStep[]>([]);
@@ -47,14 +49,20 @@ export default function NextStepsScreen() {
     } catch (e) {
       logDevError("tools/next-steps/fetch", e);
       // Fallback to local demo steps
-      setSteps(DEMO_STEPS);
+      setSteps(
+        DEMO_STEPS.map(({ titleKey, descriptionKey, ...step }) => ({
+          ...step,
+          title: t(titleKey),
+          description: t(descriptionKey),
+        })),
+      );
       setCompletedToday(0);
       setDailyLimit(3);
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void fetchSteps();
@@ -122,7 +130,7 @@ export default function NextStepsScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Next Steps" }} />
+      <Stack.Screen options={{ title: t("mobileTools.titles.nextSteps") }} />
       <ScrollView
         style={[styles.root, { backgroundColor: c.bg }]}
         contentContainerStyle={[
@@ -140,9 +148,11 @@ export default function NextStepsScreen() {
       >
         <WhyThisMattersMobile toolSlug="next-steps" />
         <View style={styles.headerSection}>
-          <Text style={[styles.heroTitle, { color: c.text }]}>Next Steps</Text>
+          <Text style={[styles.heroTitle, { color: c.text }]}>
+            {t("mobileTools.titles.nextSteps")}
+          </Text>
           <Text style={[styles.heroSubtitle, { color: c.textMuted }]}>
-            Personalized actions to improve your financial health
+            {t("mobileTools.nextSteps.subtitle")}
           </Text>
         </View>
 
@@ -156,7 +166,7 @@ export default function NextStepsScreen() {
             ]}
           >
             <Text style={[styles.loadingText, { color: c.textMuted }]}>
-              Loading your steps…
+              {t("mobileTools.nextSteps.loading")}
             </Text>
           </View>
         ) : isDone ? (
@@ -182,8 +192,7 @@ export default function NextStepsScreen() {
         {/* Remaining count */}
         {!isDone && steps.length > 1 && (
           <Text style={[styles.remaining, { color: c.textFaint }]}>
-            {steps.length - 1} more step{steps.length - 1 !== 1 ? "s" : ""}{" "}
-            queued
+            {t("mobileTools.nextSteps.queued", { count: steps.length - 1 })}
           </Text>
         )}
       </ScrollView>

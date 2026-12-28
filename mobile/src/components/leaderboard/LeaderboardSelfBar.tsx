@@ -26,7 +26,7 @@ export default function LeaderboardSelfBar({
   rank,
   formatPoints,
   onPress,
-  label = "You",
+  label,
   t,
   timeFilter = "all-time",
 }: Props) {
@@ -62,14 +62,16 @@ export default function LeaderboardSelfBar({
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={[styles.name, { color: c.text }]} numberOfLines={1}>
-            {label} · {entry.user?.username ?? "—"}
+            {label ?? t("leaderboard.youBadge")} · {entry.user?.username ?? "—"}
           </Text>
           <Text style={[styles.pts, { color: c.textMuted }]}>
             {leaderboardPointsLabel(t, formatPoints, entry, timeFilter)}
           </Text>
         </View>
         {onPress ? (
-          <Text style={[styles.hint, { color: c.primary }]}>Profile</Text>
+          <Text style={[styles.hint, { color: c.primaryText }]}>
+            {t("nav.profile")}
+          </Text>
         ) : null}
       </Pressable>
     </View>

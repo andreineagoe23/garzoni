@@ -343,5 +343,10 @@ const styles = StyleSheet.create({
   },
   context: { fontSize: typography.xs },
   meta: { fontSize: typography.xs, fontWeight: "600" },
-  actions: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.xs },
+  actions: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing.sm,
+    marginTop: spacing.xs,
+  },
 });

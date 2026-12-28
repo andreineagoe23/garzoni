@@ -164,12 +164,12 @@ function ProfileInner() {
       String(data?.username ?? "Garzoni");
     try {
       await Share.share({
-        message: `I'm building money skills on Garzoni — ${name}`,
+        message: t("mobileUi.profile.shareMessage", { name }),
       });
     } catch {
       /* user dismissed share sheet */
     }
-  }, [profileQuery.data]);
+  }, [profileQuery.data, t]);
 
   const closeDeleteFlow = useCallback(() => {
     setDeleteFlow("hidden");
@@ -467,7 +467,7 @@ function ProfileInner() {
               onPress={() => void shareProfile()}
               style={styles.actionBtn}
             >
-              Share profile
+              {t("mobileUi.profile.share")}
             </Button>
             <Button
               variant="secondary"
@@ -638,7 +638,7 @@ function ProfileInner() {
             <Pressable onPress={() => setShowAllBadges((v) => !v)}>
               <Text
                 style={{
-                  color: colors.primary,
+                  color: colors.primaryText,
                   fontWeight: "600",
                   marginBottom: spacing.lg,
                 }}
@@ -754,7 +754,7 @@ function ProfileInner() {
                 <Pressable onPress={() => setShowAllActivity((v) => !v)}>
                   <Text
                     style={{
-                      color: colors.primary,
+                      color: colors.primaryText,
                       fontWeight: "600",
                       marginBottom: spacing.lg,
                     }}
@@ -797,7 +797,7 @@ function ProfileInner() {
             />
             <MenuRow
               icon={navIcons.chat}
-              label="Send Feedback"
+              label={t("mobileUi.common.sendFeedback")}
               onPress={() => router.push("/feedback")}
               colors={colors}
             />
@@ -932,7 +932,7 @@ function ProfileInner() {
                   }}
                 >
                   {t("profile.deleteStreakReminder")}{" "}
-                  {t("missions.summary.streakDays", { count: streakDays })}
+                  {t("mobileUi.common.days", { count: streakDays })}
                 </Text>
                 <View style={{ flexDirection: "row", gap: spacing.sm }}>
                   <Button
@@ -1161,7 +1161,7 @@ function MenuRow({
       <Ionicons
         name={icon as keyof typeof Ionicons.glyphMap}
         size={22}
-        color={colors.primary}
+        color={colors.primaryText}
       />
       <Text style={[styles.menuLabel, { color: colors.text }]}>{label}</Text>
       <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />

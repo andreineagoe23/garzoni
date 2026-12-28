@@ -643,17 +643,17 @@ export default function MissionsScreen() {
             </AppText>
             {streakCount > 0 ? (
               <AppText variant="caption" muted>
-                🔥 {t("missions.summary.streakDays", { count: streakCount })}
+                🔥 {t("mobileUi.common.days", { count: streakCount })}
               </AppText>
             ) : null}
-            <AppText variant="caption" style={{ color: c.primary }}>
+            <AppText variant="caption" style={{ color: c.primaryText }}>
               {resetLabel}
             </AppText>
             {streakItems.map((item, index) => (
               <AppText
                 key={`${item.type}-${index}`}
                 variant="caption"
-                style={{ color: c.primary }}
+                style={{ color: c.primaryText }}
               >
                 {t(`missions.items.${item.type}`, {
                   defaultValue: item.type.replace(/_/g, " "),
@@ -706,7 +706,7 @@ export default function MissionsScreen() {
                       </View>
                       <AppText
                         variant="caption"
-                        style={{ color: c.primary, fontWeight: "800" }}
+                        style={{ color: c.primaryText, fontWeight: "800" }}
                       >
                         {t("missions.quests.steps", {
                           done,

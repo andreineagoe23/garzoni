@@ -6,7 +6,7 @@ import Animated, {
 } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import Toast from "react-native-toast-message";
-import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchStreakItems, postStreakItem, queryKeys } from "@garzoni/core";
 import GlassButton from "../ui/GlassButton";
@@ -17,6 +17,7 @@ const FREEZE_COIN_COST = 10;
 
 type Props = {
   visible: boolean;
+  lostStreak: number;
   coinBalance: number;
   onDismiss: () => void;
   onStreakRestored: (newStreak: number) => void;
@@ -24,11 +25,13 @@ type Props = {
 
 export default function StreakFreezeModal({
   visible,
+  lostStreak,
   coinBalance,
   onDismiss,
   onStreakRestored,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const queryClient = useQueryClient();
 
   const itemsQuery = useQuery({
@@ -55,11 +58,11 @@ export default function StreakFreezeModal({
       if (data.streak != null) onStreakRestored(data.streak);
       Toast.show({
         type: "success",
-        text1: "Streak Restored!",
+        text1: t("streakRestore.doneTitle"),
         text2:
           data.method === "coins"
-            ? `Used ${FREEZE_COIN_COST} coins to restore your streak.`
-            : "Your streak freeze saved the day!",
+            ? t("streakRestore.doneCoins", { coins: FREEZE_COIN_COST })
+            : t("streakRestore.doneFreeze"),
       });
       onDismiss();
     },
@@ -69,19 +72,19 @@ export default function StreakFreezeModal({
         ?.response?.data?.error;
       Toast.show({
         type: "error",
-        text1: "Couldn't restore streak",
+        text1: t("streakRestore.failedTitle"),
         text2:
           code === "no_freezes_or_coins"
-            ? "You need coins or a streak freeze."
-            : "Something went wrong.",
+            ? t("streakRestore.needCoins", { coins: FREEZE_COIN_COST })
+            : t("streakRestore.failedBody"),
       });
     },
   });
 
   const buttonLabel = canUseInventory
-    ? `Use Streak Freeze (${freezeCount} left)`
+    ? t("streakRestore.useFreeze", { left: freezeCount })
     : canUseCoins
-      ? `Restore with Coins (${FREEZE_COIN_COST} 🪙)`
+      ? t("streakRestore.useCoins", { coins: FREEZE_COIN_COST })
       : null;
 
   return (
@@ -115,19 +118,18 @@ export default function StreakFreezeModal({
           >
             <Text style={styles.emoji}>🧊</Text>
             <Text style={[styles.title, { color: c.text }]}>
-              Your streak broke!
+              {t("streakRestore.title", { count: lostStreak })}
             </Text>
             <Text style={[styles.body, { color: c.textMuted }]}>
-              You missed a day and lost your learning streak.
               {canUseInventory
-                ? ` Use a Streak Freeze to restore it instantly.`
+                ? t("streakRestore.bodyFreeze")
                 : canUseCoins
-                  ? ` Spend ${FREEZE_COIN_COST} coins to restore it.`
-                  : ` Upgrade to Premium for unlimited Streak Freezes.`}
+                  ? t("streakRestore.bodyCoins", { coins: FREEZE_COIN_COST })
+                  : t("streakRestore.needCoins", { coins: FREEZE_COIN_COST })}
             </Text>
 
             <Text style={[styles.balance, { color: c.textMuted }]}>
-              Balance: {coinBalance.toFixed(0)} 🪙{" "}
+              {t("streakRestore.balance")}: {coinBalance.toFixed(0)} 🪙{" "}
               {freezeCount > 0 ? `· ${freezeCount} ❄️` : ""}
             </Text>
 
@@ -138,24 +140,13 @@ export default function StreakFreezeModal({
                 style={{ marginTop: spacing.lg }}
                 disabled={mutation.isPending}
               >
-                {mutation.isPending ? "Restoring…" : buttonLabel}
+                {mutation.isPending ? t("streakRestore.busy") : buttonLabel}
               </GlassButton>
             ) : null}
 
-            <GlassButton
-              variant="secondary"
-              onPress={() => {
-                onDismiss();
-                router.push("/subscriptions");
-              }}
-              style={{ marginTop: spacing.sm }}
-            >
-              Go Premium — Unlimited Freezes
-            </GlassButton>
-
             <Pressable onPress={onDismiss} style={{ marginTop: spacing.md }}>
               <Text style={[styles.dismiss, { color: c.textMuted }]}>
-                Not now
+                {t("streakRestore.notNow")}
               </Text>
             </Pressable>
           </Animated.View>

@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Stack, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { useThemeColors } from "../../../src/theme/ThemeContext";
@@ -37,7 +38,7 @@ const EMPTY_FORM: RealityCheckForm = {
 };
 
 const DEMO_FORM: RealityCheckForm = {
-  goalName: "Emergency Fund",
+  goalName: "",
   goalAmount: "6000",
   months: "12",
   currentSaved: "900",
@@ -49,6 +50,7 @@ const DEMO_FORM: RealityCheckForm = {
 
 export default function RealityCheckScreen() {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const gutter = useScreenGutter();
   const router = useRouter();
   const { profile, setProfile, hydrated } = useCfoProfile();
@@ -129,11 +131,15 @@ export default function RealityCheckScreen() {
 
   const loadDemo = useCallback(() => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    setForm(DEMO_FORM);
-    const r = calcRealityCheck(DEMO_FORM);
+    const demo = {
+      ...DEMO_FORM,
+      goalName: t("tools.goalsTracker.defaultGoalName"),
+    };
+    setForm(demo);
+    const r = calcRealityCheck(demo);
     setResult(r);
     setProfile({
-      ...DEMO_FORM,
+      ...demo,
       requiredMonthly: r.requiredMonthly,
     });
     Animated.timing(fadeAnim, {
@@ -141,7 +147,7 @@ export default function RealityCheckScreen() {
       duration: 400,
       useNativeDriver: true,
     }).start();
-  }, [fadeAnim, setProfile]);
+  }, [fadeAnim, setProfile, t]);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
@@ -153,7 +159,7 @@ export default function RealityCheckScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Goals Reality Check" }} />
+      <Stack.Screen options={{ title: t("mobileTools.titles.realityCheck") }} />
       <ScrollView
         style={[styles.root, { backgroundColor: c.bg }]}
         contentContainerStyle={[
@@ -173,11 +179,10 @@ export default function RealityCheckScreen() {
         {/* Header */}
         <View style={styles.headerSection}>
           <Text style={[styles.heroTitle, { color: c.text }]}>
-            Goals Reality Check
+            {t("mobileTools.titles.realityCheck")}
           </Text>
           <Text style={[styles.heroSubtitle, { color: c.textMuted }]}>
-            Is your savings goal actually achievable given your income and
-            expenses?
+            {t("mobileTools.realityCheck.subtitle")}
           </Text>
         </View>
 
@@ -195,7 +200,9 @@ export default function RealityCheckScreen() {
             accessibilityRole="button"
           >
             <Text style={[styles.primaryBtnText, { color: c.textOnPrimary }]}>
-              {result ? "Edit Inputs" : "Enter Details"}
+              {result
+                ? t("mobileTools.realityCheck.editInputs")
+                : t("mobileTools.realityCheck.enterDetails")}
             </Text>
           </Pressable>
 
@@ -213,7 +220,7 @@ export default function RealityCheckScreen() {
               accessibilityRole="button"
             >
               <Text style={[styles.secondaryBtnText, { color: c.textMuted }]}>
-                Try Demo
+                {t("mobileTools.realityCheck.tryDemo")}
               </Text>
             </Pressable>
           )}
@@ -249,7 +256,7 @@ export default function RealityCheckScreen() {
                   style={[styles.linkBtnText, { color: c.textOnPrimary }]}
                   numberOfLines={1}
                 >
-                  Project these savings →
+                  {t("mobileTools.realityCheck.projectSavings")}
                 </Text>
               </Pressable>
               <Pressable
@@ -271,7 +278,7 @@ export default function RealityCheckScreen() {
                   style={[styles.linkBtnSecondaryText, { color: c.text }]}
                   numberOfLines={1}
                 >
-                  Track in budget →
+                  {t("mobileTools.realityCheck.trackInBudget")}
                 </Text>
               </Pressable>
             </View>
@@ -288,11 +295,10 @@ export default function RealityCheckScreen() {
           >
             <Text style={[styles.emptyIcon]}>🎯</Text>
             <Text style={[styles.emptyTitle, { color: c.text }]}>
-              Check Your Goal
+              {t("mobileTools.realityCheck.emptyTitle")}
             </Text>
             <Text style={[styles.emptyBody, { color: c.textMuted }]}>
-              Enter your goal amount, timeline, and income/expenses to see if
-              you're on track.
+              {t("mobileTools.realityCheck.emptyBody")}
             </Text>
           </View>
         )}

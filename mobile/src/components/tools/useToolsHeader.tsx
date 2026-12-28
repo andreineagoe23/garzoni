@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pressable, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useTheme } from "../../theme/ThemeContext";
@@ -37,6 +38,7 @@ const styles = StyleSheet.create({
 
 export function useToolsHeader(fallbackRoute = "/(tabs)/tools") {
   const { colors } = useTheme();
+  const { t } = useTranslation("common");
   const [switcherOpen, setSwitcherOpen] = useState(false);
 
   const headerRight = () => (
@@ -45,7 +47,7 @@ export function useToolsHeader(fallbackRoute = "/(tabs)/tools") {
       hitSlop={8}
       style={({ pressed }) => [styles.button, { opacity: pressed ? 0.6 : 1 }]}
       accessibilityRole="button"
-      accessibilityLabel="Switch tool"
+      accessibilityLabel={t("tools.workspace.switcherLabel")}
     >
       {/* Ionicons from the shared nav vocabulary — this was a raw "⊞" glyph,
           the only text-character icon in the app's chrome. */}
@@ -65,7 +67,7 @@ export function useToolsHeader(fallbackRoute = "/(tabs)/tools") {
       hitSlop={8}
       style={({ pressed }) => [styles.button, { opacity: pressed ? 0.6 : 1 }]}
       accessibilityRole="button"
-      accessibilityLabel="Back"
+      accessibilityLabel={t("onboarding.introButtonBack")}
     >
       <Ionicons name="chevron-back" size={ICON_SIZE} color={colors.text} />
     </Pressable>

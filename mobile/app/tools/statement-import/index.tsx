@@ -513,7 +513,7 @@ export default function StatementImportScreen() {
             accessibilityRole="progressbar"
             accessibilityLabel={t("tools.statementImport.analysing.title")}
           >
-            <ActivityIndicator size="large" color={c.primary} />
+            <ActivityIndicator size="large" color={c.primaryText} />
             <Text style={[styles.dropTitle, { color: c.text }]}>
               {t("tools.statementImport.analysing.title")}
             </Text>
@@ -575,7 +575,7 @@ export default function StatementImportScreen() {
                 accessibilityRole="button"
                 hitSlop={8}
               >
-                <Text style={[styles.linkText, { color: c.primary }]}>
+                <Text style={[styles.linkText, { color: c.primaryText }]}>
                   {t("tools.statementImport.paste.open")}
                 </Text>
               </Pressable>
@@ -698,11 +698,13 @@ export default function StatementImportScreen() {
                   {t("tools.statementImport.ai.title")}
                 </Text>
                 {aiLoading ? (
-                  <ActivityIndicator color={c.primary} />
+                  <ActivityIndicator color={c.primaryText} />
                 ) : (
                   aiBullets?.map((bullet) => (
                     <View key={bullet} style={styles.bulletRow}>
-                      <Text style={[styles.bulletDot, { color: c.primary }]}>
+                      <Text
+                        style={[styles.bulletDot, { color: c.primaryText }]}
+                      >
                         {"\u2022"}
                       </Text>
                       <Text style={[styles.bulletText, { color: c.text }]}>
@@ -844,7 +846,7 @@ export default function StatementImportScreen() {
                   <Text
                     style={[
                       styles.listMeta,
-                      { color: row.amount < 0 ? c.text : c.primary },
+                      { color: row.amount < 0 ? c.text : c.primaryText },
                     ]}
                   >
                     {money(row.amount)}

@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import { Stack } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { apiClient } from "@garzoni/core";
 import { useThemeColors } from "../../../src/theme/ThemeContext";
 import { spacing, typography } from "../../../src/theme/tokens";
@@ -27,6 +28,7 @@ import WhyThisMattersMobile from "../../../src/components/tools/WhyThisMattersMo
 
 export default function EconomicCalendarScreen() {
   const c = useThemeColors();
+  const { t, i18n } = useTranslation("common");
   const gutter = useScreenGutter();
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [filter, setFilter] = useState<FilterOption>("all");
@@ -42,7 +44,7 @@ export default function EconomicCalendarScreen() {
       setError(null);
     } catch (e) {
       logDevError("tools/calendar", e);
-      setError("Could not load calendar events.");
+      setError("mobileMarkets.calendar.loadError");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -66,7 +68,7 @@ export default function EconomicCalendarScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Economic Calendar" }} />
+      <Stack.Screen options={{ title: t("tools.entries.calendar.title") }} />
       <SectionList
         style={[styles.root, { backgroundColor: c.bg }]}
         sections={sections}
@@ -79,7 +81,7 @@ export default function EconomicCalendarScreen() {
         renderSectionHeader={({ section: { date } }) => (
           <View style={[styles.sectionHeader, { backgroundColor: c.bg }]}>
             <Text style={[styles.sectionDate, { color: c.textMuted }]}>
-              {formatEventDate(date)}
+              {formatEventDate(date, i18n.language)}
             </Text>
           </View>
         )}
@@ -95,21 +97,20 @@ export default function EconomicCalendarScreen() {
               <>
                 <Text style={[styles.emptyIcon]}>📅</Text>
                 <Text style={[styles.emptyTitle, { color: c.text }]}>
-                  No events loaded
+                  {t("mobileMarkets.calendar.notLoaded")}
                 </Text>
                 <Text style={[styles.emptyBody, { color: c.textMuted }]}>
-                  {error}
+                  {t(error)}
                 </Text>
               </>
             ) : (
               <>
                 <Text style={styles.emptyIcon}>✅</Text>
                 <Text style={[styles.emptyTitle, { color: c.text }]}>
-                  No events
+                  {t("mobileMarkets.calendar.emptyTitle")}
                 </Text>
                 <Text style={[styles.emptyBody, { color: c.textMuted }]}>
-                  No {filter !== "all" ? filter + "-impact" : ""} events this
-                  period.
+                  {t(`mobileMarkets.calendar.empty.${filter}`)}
                 </Text>
               </>
             )}

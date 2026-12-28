@@ -7,6 +7,8 @@ import { brand } from "./brand";
 export type ThemeColors = {
   primary: string;
   primaryBright: string;
+  /** Brand green as text or icon colour; `primary` is for fills. */
+  primaryText: string;
   primaryDark: string;
   primarySoft: string;
   accent: string;
@@ -40,6 +42,7 @@ export type ThemeColors = {
 export const lightPalette: ThemeColors = {
   primary: brand.green,
   primaryBright: brand.greenBright,
+  primaryText: brand.green,
   primaryDark: "#0f3a22",
   primarySoft: brand.greenSoftLight,
   accent: brand.gold,
@@ -72,6 +75,7 @@ export const lightPalette: ThemeColors = {
 export const darkPalette: ThemeColors = {
   primary: brand.green, // was "#2a6041" — WRONG
   primaryBright: brand.greenBright,
+  primaryText: brand.greenText,
   primaryDark: "#0f3a22",
   primarySoft: brand.greenSoft,
   accent: brand.gold,
@@ -88,7 +92,7 @@ export const darkPalette: ThemeColors = {
   textOnPrimary: "#ffffff",
   error: "#dc2626",
   errorBg: "rgba(220, 38, 38, 0.15)",
-  success: brand.greenBright, // was "#2e7d32"
+  success: brand.greenText,
   successBg: "rgba(42, 115, 71, 0.15)", // was wrong green
   heart: "#ef4444",
   heartEmpty: "rgba(239, 68, 68, 0.25)",

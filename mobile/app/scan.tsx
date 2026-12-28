@@ -142,7 +142,7 @@ export default function Scan() {
   const c = useThemeColors();
   const gutter = useScreenGutter();
   const styles = createStyles(c);
-  useTranslation("common");
+  const { t } = useTranslation("common");
 
   const { data: entitlementsRaw } = useQuery({
     queryKey: queryKeys.entitlements(),
@@ -160,8 +160,8 @@ export default function Scan() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
       Alert.alert(
-        "Permission required",
-        "Photo library access is needed to scan receipts.",
+        t("mobileUi.common.permissionRequired"),
+        t("mobileUi.scan.permissionBody"),
       );
       return;
     }
@@ -191,8 +191,8 @@ export default function Scan() {
       });
       setResult(res.data);
     } catch (e: any) {
-      const msg = e?.response?.data?.error || "Could not scan image.";
-      Alert.alert("Scan failed", msg);
+      const msg = e?.response?.data?.error || t("mobileUi.scan.failedBody");
+      Alert.alert(t("mobileUi.scan.failedTitle"), msg);
     } finally {
       setLoading(false);
     }
@@ -200,9 +200,9 @@ export default function Scan() {
 
   const header = (
     <View style={styles.header}>
-      <Text style={styles.title}>Scan Receipt</Text>
+      <Text style={styles.title}>{t("mobileUi.scan.title")}</Text>
       <Pressable onPress={() => router.back()} accessibilityRole="button">
-        <Text style={styles.closeText}>Done</Text>
+        <Text style={styles.closeText}>{t("legalMobile.close")}</Text>
       </Pressable>
     </View>
   );
@@ -212,16 +212,15 @@ export default function Scan() {
       <SafeAreaView style={styles.container}>
         {header}
         <View style={styles.proGate}>
-          <Text style={styles.proTitle}>Receipt Scan is Pro-only</Text>
-          <Text style={styles.proBody}>
-            Upgrade to Pro to scan receipts and statements. Garzoni will analyse
-            your spending and recommend the perfect lesson.
-          </Text>
+          <Text style={styles.proTitle}>{t("mobileUi.scan.proTitle")}</Text>
+          <Text style={styles.proBody}>{t("mobileUi.scan.proBody")}</Text>
           <Pressable
             style={styles.upgradeBtn}
             onPress={() => router.push("/subscriptions")}
           >
-            <Text style={styles.upgradeBtnText}>Upgrade to Pro</Text>
+            <Text style={styles.upgradeBtnText}>
+              {t("mobileUi.common.upgradeToPro")}
+            </Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -245,7 +244,7 @@ export default function Scan() {
           disabled={loading}
         >
           <Text style={styles.pickBtnText}>
-            {loading ? "Analysing…" : "Pick Photo / Receipt"}
+            {loading ? t("mobileUi.scan.analysing") : t("mobileUi.scan.pick")}
           </Text>
         </Pressable>
 
@@ -258,7 +257,7 @@ export default function Scan() {
                 { marginTop: spacing.sm, color: c.textMuted },
               ]}
             >
-              Garzoni is reading your spending…
+              {t("mobileUi.scan.reading")}
             </Text>
           </View>
         )}
@@ -267,14 +266,18 @@ export default function Scan() {
           <>
             {/* Insight */}
             <View style={styles.card}>
-              <Text style={styles.sectionLabel}>Spending Insight</Text>
+              <Text style={styles.sectionLabel}>
+                {t("mobileUi.scan.insight")}
+              </Text>
               <Text style={styles.bodyText}>{result.insight}</Text>
             </View>
 
             {/* Categories */}
             {result.categories?.length > 0 && (
               <View style={styles.card}>
-                <Text style={styles.sectionLabel}>Breakdown</Text>
+                <Text style={styles.sectionLabel}>
+                  {t("mobileUi.scan.breakdown")}
+                </Text>
                 {result.categories.map((cat, i) => (
                   <View key={i} style={styles.categoryRow}>
                     <Text style={styles.categoryName}>
@@ -289,7 +292,9 @@ export default function Scan() {
             {/* Tip */}
             {result.tip && (
               <View style={styles.card}>
-                <Text style={styles.sectionLabel}>Garzoni's Tip</Text>
+                <Text style={styles.sectionLabel}>
+                  {t("mobileUi.scan.tip")}
+                </Text>
                 <Text style={styles.bodyText}>{result.tip}</Text>
               </View>
             )}
@@ -297,7 +302,9 @@ export default function Scan() {
             {/* Recommended lessons */}
             {result.recommended_lessons?.length > 0 && (
               <View style={styles.card}>
-                <Text style={styles.sectionLabel}>Lessons for You</Text>
+                <Text style={styles.sectionLabel}>
+                  {t("mobileUi.scan.lessons")}
+                </Text>
                 {result.recommended_lessons.map((lesson, i) => (
                   <View key={i} style={styles.lessonItem}>
                     <Text style={styles.lessonText}>{lesson.title}</Text>

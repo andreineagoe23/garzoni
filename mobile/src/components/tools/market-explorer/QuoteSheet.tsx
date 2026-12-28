@@ -14,6 +14,7 @@ import {
   View,
 } from "react-native";
 import { normalizeDecimalInput } from "@garzoni/core";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import KeyboardAwareScrollView from "../../../components/ui/KeyboardAwareScrollView";
@@ -64,6 +65,7 @@ export function QuoteSheet({
   onTrackReal,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const translateY = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
   const scrollRef = useRef<ScrollView>(null);
   const [mode, setMode] = useState<SheetMode>("idle");
@@ -198,9 +200,9 @@ export function QuoteSheet({
           >
             {loading ? (
               <View style={styles.loadingRow}>
-                <ActivityIndicator color={c.primary} />
+                <ActivityIndicator color={c.primaryText} />
                 <Text style={[styles.loadingText, { color: c.textMuted }]}>
-                  Loading quote…
+                  {t("mobileMarkets.quote.loading")}
                 </Text>
               </View>
             ) : quote ? (
@@ -251,35 +253,35 @@ export function QuoteSheet({
                   >
                     {quote.open != null && (
                       <QuoteStat
-                        label="Open"
+                        label={t("mobileMarkets.quote.open")}
                         value={formatPrice(quote.open)}
                         colors={c}
                       />
                     )}
                     {quote.high != null && (
                       <QuoteStat
-                        label="High"
+                        label={t("mobileMarkets.quote.high")}
                         value={formatPrice(quote.high)}
                         colors={c}
                       />
                     )}
                     {quote.low != null && (
                       <QuoteStat
-                        label="Low"
+                        label={t("mobileMarkets.quote.low")}
                         value={formatPrice(quote.low)}
                         colors={c}
                       />
                     )}
                     {quote.volume != null && (
                       <QuoteStat
-                        label="Volume"
+                        label={t("mobileMarkets.quote.volume")}
                         value={formatLargeNumber(quote.volume, "")}
                         colors={c}
                       />
                     )}
                     {quote.market_cap != null && (
                       <QuoteStat
-                        label="Mkt Cap"
+                        label={t("mobileMarkets.quote.marketCap")}
                         value={formatLargeNumber(quote.market_cap)}
                         colors={c}
                       />
@@ -305,12 +307,12 @@ export function QuoteSheet({
                           { color: c.text },
                         ]}
                       >
-                        Practice Trade
+                        {t("tools.marketExplorer.trackReal.practiceCta")}
                       </Text>
                       <Text
                         style={[styles.actionBtnHint, { color: c.textMuted }]}
                       >
-                        Virtual cash
+                        {t("tools.marketExplorer.trackReal.practiceSubtitle")}
                       </Text>
                     </TouchableOpacity>
                     {onTrackReal ? (
@@ -323,7 +325,7 @@ export function QuoteSheet({
                         activeOpacity={0.8}
                       >
                         <Text style={styles.actionBtnPrimaryText}>
-                          Track Real Holding
+                          {t("tools.marketExplorer.trackReal.cta")}
                         </Text>
                         <Text
                           style={[
@@ -331,7 +333,7 @@ export function QuoteSheet({
                             { color: "rgba(255,255,255,0.85)" },
                           ]}
                         >
-                          Add to my portfolio
+                          {t("tools.marketExplorer.trackReal.subtitle")}
                         </Text>
                       </TouchableOpacity>
                     ) : null}
@@ -339,10 +341,12 @@ export function QuoteSheet({
                 ) : mode === "virtual" ? (
                   <View style={[styles.buyForm, { borderColor: c.border }]}>
                     <Text style={[styles.buyFormTitle, { color: c.text }]}>
-                      Buy {quote.ticker.toUpperCase()} with Virtual Cash
+                      {t("mobileMarkets.buy.title", {
+                        symbol: quote.ticker.toUpperCase(),
+                      })}
                     </Text>
                     <Text style={[styles.buyFormLabel, { color: c.textMuted }]}>
-                      Dollar amount to spend
+                      {t("mobileMarkets.buy.amount")}
                     </Text>
                     <TextInput
                       style={[
@@ -378,7 +382,7 @@ export function QuoteSheet({
                         <Text
                           style={[styles.buyActionText, { color: c.textMuted }]}
                         >
-                          Cancel
+                          {t("common.cancel")}
                         </Text>
                       </TouchableOpacity>
                       <TouchableOpacity
@@ -398,7 +402,7 @@ export function QuoteSheet({
                           <Text
                             style={[styles.buyActionText, { color: "#fff" }]}
                           >
-                            Confirm Buy
+                            {t("mobileMarkets.buy.confirm")}
                           </Text>
                         )}
                       </TouchableOpacity>
@@ -407,14 +411,15 @@ export function QuoteSheet({
                 ) : (
                   <View style={[styles.buyForm, { borderColor: c.border }]}>
                     <Text style={[styles.buyFormTitle, { color: c.text }]}>
-                      Track Real {quote.ticker.toUpperCase()} Holding
+                      {t("mobileMarkets.track.title", {
+                        symbol: quote.ticker.toUpperCase(),
+                      })}
                     </Text>
                     <Text style={[styles.buyFormHint, { color: c.textMuted }]}>
-                      Log a position you already own. It goes straight into your
-                      real portfolio — no virtual cash involved.
+                      {t("tools.marketExplorer.trackReal.hint")}
                     </Text>
                     <Text style={[styles.buyFormLabel, { color: c.textMuted }]}>
-                      Quantity owned
+                      {t("tools.marketExplorer.trackReal.quantity")}
                     </Text>
                     <TextInput
                       style={[
@@ -428,12 +433,12 @@ export function QuoteSheet({
                       value={realQty}
                       onChangeText={(v) => setRealQty(normalizeDecimalInput(v))}
                       keyboardType="decimal-pad"
-                      placeholder="e.g. 0.05"
+                      placeholder={t("mobileMarkets.track.quantityPlaceholder")}
                       placeholderTextColor={c.textFaint}
                       autoFocus
                     />
                     <Text style={[styles.buyFormLabel, { color: c.textMuted }]}>
-                      Avg purchase price (per unit)
+                      {t("tools.marketExplorer.trackReal.price")}
                     </Text>
                     <TextInput
                       style={[
@@ -453,7 +458,7 @@ export function QuoteSheet({
                       placeholderTextColor={c.textFaint}
                     />
                     <Text style={[styles.buyFormLabel, { color: c.textMuted }]}>
-                      Purchase date (YYYY-MM-DD)
+                      {t("mobileMarkets.track.date")}
                     </Text>
                     <TextInput
                       style={[
@@ -466,7 +471,7 @@ export function QuoteSheet({
                       ]}
                       value={realDate}
                       onChangeText={setRealDate}
-                      placeholder="YYYY-MM-DD"
+                      placeholder={t("mobileMarkets.track.datePlaceholder")}
                       placeholderTextColor={c.textFaint}
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -488,7 +493,7 @@ export function QuoteSheet({
                         <Text
                           style={[styles.buyActionText, { color: c.textMuted }]}
                         >
-                          Cancel
+                          {t("common.cancel")}
                         </Text>
                       </TouchableOpacity>
                       <TouchableOpacity
@@ -513,7 +518,7 @@ export function QuoteSheet({
                           <Text
                             style={[styles.buyActionText, { color: "#fff" }]}
                           >
-                            Add to Portfolio
+                            {t("tools.marketExplorer.trackReal.submit")}
                           </Text>
                         )}
                       </TouchableOpacity>
@@ -523,7 +528,7 @@ export function QuoteSheet({
               </>
             ) : (
               <Text style={[styles.loadingText, { color: c.textMuted }]}>
-                No data available.
+                {t("mobileMarkets.quote.noData")}
               </Text>
             )}
           </KeyboardAwareScrollView>

@@ -21,7 +21,7 @@ import {
 } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import {
   courseService,
   fetchEntitlements,
@@ -150,7 +150,7 @@ function createLearnStyles(c: ThemeColors) {
     },
     expandHint: {
       fontSize: typography.xs,
-      color: c.primary,
+      color: c.primaryText,
       fontWeight: "600",
       marginTop: spacing.md,
     },
@@ -929,7 +929,10 @@ function LearnInner() {
       renderItem={({ item }) => {
         const isExpanded =
           item.id != null && Number(item.id) === Number(expandedPathId);
-        const title = item.title ?? item.name ?? `Path ${item.id}`;
+        const title =
+          item.title ??
+          item.name ??
+          t("mobileUi.learn.pathFallback", { id: item.id });
         const desc = item.description ?? "";
         const pct = pathProgressPercent(item);
         return (
@@ -963,7 +966,7 @@ function LearnInner() {
                     {desc}
                   </Text>
                 ) : null}
-                <Text style={[styles.progressMeta, { color: c.primary }]}>
+                <Text style={[styles.progressMeta, { color: c.primaryText }]}>
                   {t("allTopics.pathProgress")}: {pct}%
                 </Text>
                 {item.is_locked ? (
@@ -995,7 +998,9 @@ function LearnInner() {
                 {coursesQuery.isPending && expandedCourses.length === 0 ? (
                   <Skeleton width="100%" height={70} />
                 ) : coursesQuery.isError && expandedCourses.length === 0 ? (
-                  <Text style={styles.error}>Failed to load courses.</Text>
+                  <Text style={styles.error}>
+                    {t("mobileUi.learn.loadFailed")}
+                  </Text>
                 ) : filterHidesAllCourses ? (
                   <Text
                     style={[
@@ -1003,9 +1008,13 @@ function LearnInner() {
                       { color: c.textMuted, marginTop: spacing.sm },
                     ]}
                   >
-                    No courses match this filter. Tap{" "}
-                    <Text style={{ fontWeight: "700" }}>All</Text> above to see
-                    every course in this path.
+                    <Trans
+                      t={t}
+                      i18nKey="mobileUi.learn.filterEmpty"
+                      components={{
+                        all: <Text style={{ fontWeight: "700" }} />,
+                      }}
+                    />
                   </Text>
                 ) : expandedCourses.length === 0 ? (
                   <Text
@@ -1014,7 +1023,7 @@ function LearnInner() {
                       { color: c.textMuted, marginTop: spacing.sm },
                     ]}
                   >
-                    No courses for this path yet.
+                    {t("mobileUi.learn.pathEmpty")}
                   </Text>
                 ) : (
                   expandedCourses.map((course, ci) => (

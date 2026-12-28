@@ -870,7 +870,7 @@ export default function LeaderboardScreen() {
               >
                 <Text
                   style={{
-                    color: c.primary,
+                    color: c.primaryText,
                     fontWeight: "700",
                     fontSize: typography.sm,
                   }}

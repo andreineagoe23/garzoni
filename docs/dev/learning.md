@@ -280,8 +280,8 @@ Path access is checked on the server for course lists, quiz lists, checkpoints a
 using `Path.access_tier`. If that field is blank, a fallback based on the path title is used. Staff
 see everything.
 
-The `UX_PAYWALL_PLACEMENT` setting decides whether the paywall appears right after onboarding (the
-default) or after the first lesson (`post_first_lesson`).
+The `UX_PAYWALL_PLACEMENT` setting decides whether the paywall appears after the first finished lesson
+(`post_first_lesson`, the default) or right after onboarding (`onboarding`).
 
 ## Languages
 

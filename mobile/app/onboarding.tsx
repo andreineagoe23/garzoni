@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, {
@@ -31,6 +30,7 @@ import PlanReadyScreen, {
   type PlanReadyContinueOptions,
 } from "../src/components/onboarding/PlanReadyScreen";
 import QuestionnaireSingleChoice from "../src/components/onboarding/steps/QuestionnaireSingleChoice";
+import { stowPostLessonPaywall } from "../src/bootstrap/postLessonPaywall";
 import QuestionnaireMultiChoice from "../src/components/onboarding/steps/QuestionnaireMultiChoice";
 import QuestionnaireTextAnswer from "../src/components/onboarding/steps/QuestionnaireTextAnswer";
 import QuestionnaireNumberAnswer from "../src/components/onboarding/steps/QuestionnaireNumberAnswer";
@@ -262,16 +262,16 @@ export default function OnboardingScreen() {
     setErrorMsg("");
   }, []);
 
-  const goToPaywall = useCallback((opts?: PlanReadyContinueOptions) => {
-    const parts = ["mode=paywall"];
+  const paywallQuery = (opts?: PlanReadyContinueOptions) => {
+    const parts: string[] = [];
     if (opts?.recommendedTier) {
       parts.push(`recommended=${encodeURIComponent(opts.recommendedTier)}`);
     }
     if (opts?.goalLabel) {
       parts.push(`goal=${encodeURIComponent(opts.goalLabel)}`);
     }
-    router.replace(`/subscriptions?${parts.join("&")}`);
-  }, []);
+    return parts.join("&");
+  };
 
   // Plan-ready hands off directly now. The push pre-permission screen used to
   // sit here, but iOS grants one permission dialog per install and spending it
@@ -283,11 +283,10 @@ export default function OnboardingScreen() {
   // hands off straight to the first curated lesson and stows a flag; the
   // first-lesson celebration then routes to the paywall (see LessonFlowScreen).
   // If no curated lesson is available, fall back to Home.
-  const PENDING_POST_LESSON_PAYWALL_KEY = "garzoni:pending_post_lesson_paywall";
   const handlePlanReadyContinue = useCallback(
     (opts: PlanReadyContinueOptions | undefined) => {
       if (opts?.placement === "post_first_lesson") {
-        void AsyncStorage.setItem(PENDING_POST_LESSON_PAYWALL_KEY, "1");
+        void stowPostLessonPaywall(paywallQuery(opts));
         // /flow/[id] is keyed by *course* id and takes the lesson as a query
         // param; passing the lesson id as the route param opened the wrong course
         // (or the "Invalid course." state).
@@ -304,9 +303,9 @@ export default function OnboardingScreen() {
         }
         return;
       }
-      goToPaywall(opts);
+      router.replace(`/subscriptions?mode=paywall&${paywallQuery(opts)}`);
     },
-    [goToPaywall],
+    [],
   );
 
   if (phase === "checking") {
@@ -314,11 +313,9 @@ export default function OnboardingScreen() {
       <SafeAreaView style={[styles.safe, styles.centered]}>
         <Stack.Screen options={{ headerShown: false }} />
         <View style={styles.loadingCard}>
-          <LoadingSpinner size="lg" color={DARK.primary} />
-          <Text style={styles.loadingTitle}>Preparing your onboarding</Text>
-          <Text style={styles.loadingSub}>
-            Loading your progress and personalizing what comes next.
-          </Text>
+          <LoadingSpinner size="lg" color={brand.greenText} />
+          <Text style={styles.loadingTitle}>{t("onboarding.preparing")}</Text>
+          <Text style={styles.loadingSub}>{t("onboarding.preparingSub")}</Text>
         </View>
       </SafeAreaView>
     );
@@ -418,12 +415,12 @@ export default function OnboardingScreen() {
       >
         {loading ? (
           <View style={styles.centeredLoader}>
-            <LoadingSpinner size="sm" color={DARK.primary} />
+            <LoadingSpinner size="sm" color={brand.greenText} />
             <Text style={styles.inlineLoadingTitle}>
-              Curating your next question
+              {t("onboarding.nextQuestion")}
             </Text>
             <Text style={styles.inlineLoadingSub}>
-              We are syncing your answers and preparing the next step.
+              {t("onboarding.nextQuestionSub")}
             </Text>
           </View>
         ) : question ? (
@@ -436,7 +433,10 @@ export default function OnboardingScreen() {
               <Text style={styles.subhead}>{question.description}</Text>
             ) : null}
 
-            {question.type === "single_choice" && (
+            {/* The server means multiple_choice as one tap, as on web; only
+                multiple_select takes several. */}
+            {(question.type === "single_choice" ||
+              question.type === "multiple_choice") && (
               <QuestionnaireSingleChoice
                 question={question}
                 selected={typeof answer === "string" ? answer : null}
@@ -444,7 +444,7 @@ export default function OnboardingScreen() {
               />
             )}
 
-            {question.type === "multiple_choice" && (
+            {question.type === "multiple_select" && (
               <QuestionnaireMultiChoice
                 question={question}
                 selected={Array.isArray(answer) ? answer : []}
@@ -514,7 +514,7 @@ export default function OnboardingScreen() {
 }
 
 function deriveDefaultAnswer(q: QuestionnaireQuestion): AnswerValue {
-  if (q.type === "multiple_choice") return [];
+  if (q.type === "multiple_select") return [];
   return null;
 }
 

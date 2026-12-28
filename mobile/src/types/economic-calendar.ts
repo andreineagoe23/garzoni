@@ -27,10 +27,10 @@ export function groupEventsByDate(
     .map(([date, data]) => ({ date, data }));
 }
 
-export function formatEventDate(dateStr: string): string {
+export function formatEventDate(dateStr: string, locale: string): string {
   try {
     const d = new Date(dateStr + "T00:00:00");
-    return d.toLocaleDateString("en-US", {
+    return d.toLocaleDateString(locale, {
       weekday: "short",
       month: "short",
       day: "numeric",

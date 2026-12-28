@@ -6,6 +6,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../theme/tokens";
 
@@ -33,6 +34,7 @@ export default function ExerciseTimer({
   active = true,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const [left, setLeft] = useState(totalSeconds);
   const expiredRef = useRef(false);
   const appState = useRef(AppState.currentState);
@@ -83,7 +85,9 @@ export default function ExerciseTimer({
         },
       ]}
     >
-      <Text style={[styles.label, { color: c.textMuted }]}>Time</Text>
+      <Text style={[styles.label, { color: c.textMuted }]}>
+        {t("exercises.widgets.time")}
+      </Text>
       <Text style={[styles.time, { color: urgent ? c.error : c.text }]}>
         {formatMmSs(left)}
       </Text>

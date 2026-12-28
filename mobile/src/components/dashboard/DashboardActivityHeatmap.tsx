@@ -1,4 +1,5 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import type { ThemeColors } from "../../theme/palettes";
 import { spacing, typography, radius } from "../../theme/tokens";
 
@@ -25,7 +26,6 @@ type Props = {
 };
 
 const COLS = 7;
-const WEEKDAY_LABELS = ["S", "M", "T", "W", "T", "F", "S"];
 
 /** 5-level intensity: transparent border for 0, progressively opaque primary for activity */
 function cellBg(count: number, primary: string, surfaceOffset: string): string {
@@ -36,9 +36,9 @@ function cellBg(count: number, primary: string, surfaceOffset: string): string {
   return primary;
 }
 
-function formatDisplayDate(dateStr: string): string {
+function formatDisplayDate(dateStr: string, language: string): string {
   const d = new Date(dateStr + "T00:00:00");
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString(language === "ro" ? "ro" : undefined, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -53,6 +53,10 @@ export default function DashboardActivityHeatmap({
   onDaySelected,
   selectedDate,
 }: Props) {
+  const { t, i18n } = useTranslation("common");
+  const weekdayLabels = t("mobileUi.heatmap.weekdays", {
+    returnObjects: true,
+  }) as unknown as string[];
   const [y, m] = firstDay.split("-");
   const firstDate = new Date(firstDay);
   const lastDate = new Date(lastDay);
@@ -88,7 +92,7 @@ export default function DashboardActivityHeatmap({
     <View>
       {/* Weekday header */}
       <View style={styles.weekRow}>
-        {WEEKDAY_LABELS.map((label, i) => (
+        {weekdayLabels.map((label, i) => (
           <View key={i} style={styles.cellSlot}>
             <Text style={[styles.weekday, { color: colors.textMuted }]}>
               {label}
@@ -152,7 +156,7 @@ export default function DashboardActivityHeatmap({
                           count > 5
                             ? colors.surface
                             : isToday
-                              ? colors.primary
+                              ? colors.primaryText
                               : colors.text,
                       },
                     ]}
@@ -186,34 +190,34 @@ export default function DashboardActivityHeatmap({
           ]}
         >
           <Text style={[styles.detailDate, { color: colors.text }]}>
-            {formatDisplayDate(selectedDate)}
+            {formatDisplayDate(selectedDate, i18n.language)}
           </Text>
           {selectedSummary && selectedSummary.totalActivities > 0 ? (
             <View style={styles.statsRow}>
               <Stat
-                label="Lessons"
+                label={t("profile.stats.lessonsShort")}
                 value={selectedSummary.lessonsCompleted}
-                color={colors.primary}
+                color={colors.primaryText}
               />
               <Stat
-                label="Sections"
+                label={t("mobileUi.heatmap.sections")}
                 value={selectedSummary.sectionsCompleted}
-                color={colors.primary}
+                color={colors.primaryText}
               />
               <Stat
-                label="Exercises"
+                label={t("nav.exercises")}
                 value={selectedSummary.exercisesCompleted}
                 color={colors.accent}
               />
               <Stat
-                label="Quizzes"
+                label={t("mobileUi.heatmap.quizzes")}
                 value={selectedSummary.quizzesCompleted}
-                color={colors.primary}
+                color={colors.primaryText}
               />
             </View>
           ) : (
             <Text style={[styles.noActivity, { color: colors.textMuted }]}>
-              No activity this day
+              {t("mobileUi.heatmap.empty")}
             </Text>
           )}
         </View>

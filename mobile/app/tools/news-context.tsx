@@ -8,7 +8,12 @@ import { useTheme, useThemeColors } from "../../src/theme/ThemeContext";
 import { spacing, typography } from "../../src/theme/tokens";
 import WhyThisMattersMobile from "../../src/components/tools/WhyThisMattersMobile";
 
-function buildHtml(theme: "light" | "dark", bg: string, locale: string) {
+function buildHtml(
+  theme: "light" | "dark",
+  bg: string,
+  locale: string,
+  storiesLabel: string,
+) {
   const config = {
     feedMode: "all_symbols",
     isTransparent: false,
@@ -35,7 +40,7 @@ function buildHtml(theme: "light" | "dark", bg: string, locale: string) {
   <div class="tradingview-widget-container">
     <div class="tradingview-widget-container__widget"></div>
     <div class="tradingview-widget-copyright">
-      <a href="https://www.tradingview.com/" rel="noopener noreferrer nofollow" target="_blank">Top stories by TradingView</a>
+      <a href="https://www.tradingview.com/" rel="noopener noreferrer nofollow" target="_blank">${storiesLabel}</a>
     </div>
     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
       ${JSON.stringify(config)}
@@ -51,8 +56,8 @@ export default function NewsContextScreen() {
   const { t, i18n } = useTranslation("common");
   const locale = (i18n.language || "en").split("-")[0];
   const html = useMemo(
-    () => buildHtml(resolved, c.bg, locale),
-    [resolved, c.bg, locale],
+    () => buildHtml(resolved, c.bg, locale, t("mobileMarkets.topStories")),
+    [resolved, c.bg, locale, t],
   );
 
   return (

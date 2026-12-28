@@ -609,7 +609,7 @@ function CompareMatrix() {
       <MaterialCommunityIcons
         name="check-circle"
         size={14}
-        color={gold ? D.goldWarm : D.primaryBright}
+        color={gold ? D.goldWarm : brand.greenText}
       />
     ) : (
       <View style={styles.dashMark} />
@@ -776,7 +776,10 @@ function PurchaseProgressOverlay({
       <View style={styles.overlayCard}>
         {step === "syncing" && (
           <>
-            <LoadingSpinner size="lg" color={accent} />
+            <LoadingSpinner
+              size="lg"
+              color={tier === "pro" ? D.goldWarm : brand.greenText}
+            />
             <Text style={styles.overlayTitle}>
               {tierLabel
                 ? t("subscriptions.mobilePaywall.overlay.activatingTier", {
@@ -795,7 +798,12 @@ function PurchaseProgressOverlay({
             <View style={[styles.overlayCheck, { backgroundColor: accent }]}>
               <MaterialCommunityIcons name="check" size={36} color="#fff" />
             </View>
-            <Text style={[styles.overlayTitle, { color: accent }]}>
+            <Text
+              style={[
+                styles.overlayTitle,
+                { color: tier === "pro" ? D.goldWarm : brand.greenText },
+              ]}
+            >
               {t("subscriptions.mobilePaywall.overlay.successTitle")}
             </Text>
             <Text style={styles.overlayBody}>
@@ -938,6 +946,15 @@ export default function SubscriptionsScreen() {
   const legacyPaywall = String(onboardingParam ?? "").toLowerCase() === "true";
   const isPaywall =
     String(modeParam ?? "").toLowerCase() === "paywall" || legacyPaywall;
+  // After the first lesson the plans open over it, so closing returns there.
+  const overLesson = fromParam === "post_first_lesson";
+  const leave = useCallback(() => {
+    if (isPaywall && !(overLesson && router.canGoBack())) {
+      router.replace("/(tabs)");
+    } else {
+      router.back();
+    }
+  }, [isPaywall, overLesson]);
 
   // Personalized paywall inputs from the plan-ready segue.
   const recommendedParam = Array.isArray(params.recommended)
@@ -1138,8 +1155,7 @@ export default function SubscriptionsScreen() {
           setTimeout(() => {
             setPurchaseStep("idle");
             setPurchasingTier(null);
-            if (isPaywall) router.replace("/(tabs)");
-            else router.back();
+            leave();
           }, 1400);
         } else {
           // Apple confirmed but backend didn't catch up — surface a retry
@@ -1179,7 +1195,7 @@ export default function SubscriptionsScreen() {
         });
       }
     },
-    [isPaywall, queryClient, backendUserId, accessToken, t],
+    [isPaywall, leave, queryClient, backendUserId, accessToken, t],
   );
 
   const onRetrySync = useCallback(async () => {
@@ -1199,8 +1215,7 @@ export default function SubscriptionsScreen() {
         setTimeout(() => {
           setPurchaseStep("idle");
           setPurchasingTier(null);
-          if (isPaywall) router.replace("/(tabs)");
-          else router.back();
+          leave();
         }, 1400);
       } else {
         setPurchaseError(t("subscriptions.mobilePaywall.errors.retryNoLuck"));
@@ -1210,7 +1225,7 @@ export default function SubscriptionsScreen() {
       setPurchaseError(t("subscriptions.mobilePaywall.errors.retryFailed"));
       setPurchaseStep("error");
     }
-  }, [isPaywall, queryClient, t]);
+  }, [leave, queryClient, t]);
 
   const dismissPurchaseOverlay = useCallback(() => {
     setPurchaseStep("idle");
@@ -1230,8 +1245,8 @@ export default function SubscriptionsScreen() {
       return;
     }
     trackEvent("cta_click", { cta: "paywall_skip" });
-    router.replace("/(tabs)");
-  }, [isPaywall]);
+    leave();
+  }, [isPaywall, leave]);
 
   const handleExitIntentAccept = useCallback(() => {
     trackEvent("exit_intent_accepted", {});
@@ -1246,8 +1261,8 @@ export default function SubscriptionsScreen() {
   const handleExitIntentDecline = useCallback(() => {
     trackEvent("exit_intent_declined", {});
     setExitIntentVisible(false);
-    router.replace("/(tabs)");
-  }, []);
+    leave();
+  }, [leave]);
 
   const onRestore = useCallback(async () => {
     const rc = getRevenueCatPurchases();
@@ -1358,8 +1373,7 @@ export default function SubscriptionsScreen() {
     const navigate = () => {
       setPurchaseStep("idle");
       setPurchasingTier(null);
-      if (isPaywall) router.replace("/(tabs)");
-      else router.back();
+      leave();
     };
 
     if (planRank(plan) >= 1 && (plan === "plus" || plan === "pro")) {
@@ -1372,7 +1386,7 @@ export default function SubscriptionsScreen() {
       setPurchaseStep("success");
       setTimeout(navigate, 1400);
     }
-  }, [isPaywall, backendUserId, currentPlan, queryClient]);
+  }, [leave, backendUserId, currentPlan, queryClient]);
 
   const plusPkg = pickPackage(plusPkgs ?? undefined, cycle);
   const proPkg = pickPackage(proPkgs ?? undefined, cycle);
@@ -1489,7 +1503,7 @@ export default function SubscriptionsScreen() {
                 {/* Tier cards */}
                 {loading ? (
                   <GlassCard padding="lg" style={{ marginBottom: spacing.md }}>
-                    <LoadingSpinner size="lg" color={D.primaryBright} />
+                    <LoadingSpinner size="lg" color={brand.greenText} />
                   </GlassCard>
                 ) : (
                   <>
@@ -1627,7 +1641,7 @@ export default function SubscriptionsScreen() {
         {restoring && (
           <View style={styles.overlayBackdrop} pointerEvents="auto">
             <View style={styles.overlayCard}>
-              <LoadingSpinner size="lg" color={D.primaryBright} />
+              <LoadingSpinner size="lg" color={brand.greenText} />
               <Text style={styles.overlayTitle}>
                 {t("subscriptions.mobilePaywall.overlay.restoringTitle")}
               </Text>

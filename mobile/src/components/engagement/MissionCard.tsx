@@ -85,7 +85,7 @@ export default function MissionCard({
           <Ionicons
             name={ICONS[presentation.iconName] ?? "flag-outline"}
             size={16}
-            color={c.primary}
+            color={c.primaryText}
           />
         </View>
 
@@ -94,13 +94,13 @@ export default function MissionCard({
             <Text style={[styles.title, { color: c.text }]} numberOfLines={1}>
               {title}
             </Text>
-            <Text style={[styles.xp, { color: c.primary }]}>
+            <Text style={[styles.xp, { color: c.primaryText }]}>
               {t("missions.xpPill", { xp })}
             </Text>
           </View>
           <ProgressBar
             value={presentation.percent / 100}
-            color={c.primary}
+            color={c.primaryText}
             height={6}
             style={{ marginTop: spacing.xs }}
           />

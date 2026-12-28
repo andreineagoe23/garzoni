@@ -60,10 +60,7 @@ function formatRelative(
     return t("common.yesterday", { defaultValue: "yesterday" });
   if (diffMs < 30 * day) {
     const days = Math.floor(diffMs / day);
-    return t("common.daysAgo", {
-      count: days,
-      defaultValue: `${days} days ago`,
-    });
+    return t("mobileUi.common.daysAgo", { count: days });
   }
   return d.toLocaleDateString(locale, {
     month: "short",
@@ -363,15 +360,15 @@ function VsYouCard({
       : v.rank_diff === 0
         ? t("friendProfile.vsYou.ranksTied")
         : v.rank_diff > 0
-          ? t("friendProfile.vsYou.ranksAhead", { count: fmt(v.rank_diff) })
-          : t("friendProfile.vsYou.ranksBehind", { count: fmt(v.rank_diff) });
+          ? t("mobileUi.friend.ranksAhead", { count: fmt(v.rank_diff) })
+          : t("mobileUi.friend.ranksBehind", { count: fmt(v.rank_diff) });
 
   const streakLine =
     v.streak_diff === 0
       ? t("friendProfile.vsYou.streakTied")
       : v.streak_diff > 0
-        ? t("friendProfile.vsYou.streakAhead", { count: fmt(v.streak_diff) })
-        : t("friendProfile.vsYou.streakBehind", { count: fmt(v.streak_diff) });
+        ? t("mobileUi.friend.streakAhead", { count: fmt(v.streak_diff) })
+        : t("mobileUi.friend.streakBehind", { count: fmt(v.streak_diff) });
 
   return (
     <GlassCard
@@ -434,7 +431,7 @@ function SkillBars({
             <View key={skill.name} style={styles.skillRow}>
               <View style={styles.skillHeader}>
                 <Text style={[styles.skillName, { color: c.text }]}>
-                  {skill.name}
+                  {t(`leaderboard.skills.${skill.name}`)}
                 </Text>
                 <Text style={[styles.skillPct, { color: c.textMuted }]}>
                   {pct}%

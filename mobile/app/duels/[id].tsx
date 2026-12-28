@@ -250,7 +250,7 @@ function ScoreboardCard({
           <Text style={[styles.sideName, { color: c.text }]} numberOfLines={1}>
             {t("duels.detail.yourScore")}
           </Text>
-          <Text style={[styles.sideXp, { color: c.primary }]}>
+          <Text style={[styles.sideXp, { color: c.primaryText }]}>
             {sides.self.xp_delta.toLocaleString(locale)} XP
           </Text>
         </View>

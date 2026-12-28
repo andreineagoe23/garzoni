@@ -141,7 +141,7 @@ export default function NewDuelScreen() {
                 <Text
                   style={[
                     styles.durationLabel,
-                    { color: selected ? c.primary : c.text },
+                    { color: selected ? c.primaryText : c.text },
                   ]}
                 >
                   {durationLabel(d)}

@@ -53,7 +53,16 @@ import { useLessonFlow, type FlowItem } from "./useLessonFlow";
 import RewardClaimModal from "../components/engagement/RewardClaimModal";
 import PushPromptScreen from "../components/onboarding/PushPromptScreen";
 import { scheduleStreakReminder } from "../streak/streakReminder";
-import { hasExplanation, isReminderAskStep } from "./exerciseSteps";
+import {
+  hasExplanation,
+  isLessonEnd,
+  isReminderAskStep,
+  openQuestions,
+} from "./exerciseSteps";
+import {
+  armPostLessonPaywall,
+  takeDuePostLessonPaywall,
+} from "../bootstrap/postLessonPaywall";
 import {
   hasAskedForPush,
   markAskedForPush,
@@ -326,14 +335,15 @@ export default function LessonFlowScreen({
     isFirst,
     isLast,
     totalSteps,
-    completedIds,
     courseComplete,
     missionCompletedNow,
     firstLessonCelebration,
     setMissionCompletedNow,
+    setCourseComplete,
     takeLessonJustCompleted,
-    goNext,
+    takeFirstLessonCompleted,
     goPrev,
+    goTo,
     handleCompleteCurrent,
     completeSectionMutation,
     completeLessonMutation,
@@ -396,26 +406,6 @@ export default function LessonFlowScreen({
     return true;
   }, [nextPathCourse?.id]);
 
-  // Paywall placement experiment (3.5): the onboarding "post_first_lesson" arm
-  // defers the paywall to here. When the flag is set and this is the learner's
-  // first-ever lesson, the celebration's primary CTA routes to the paywall
-  // instead of the normal destination. Default flow is untouched.
-  const POST_LESSON_PAYWALL_KEY = "garzoni:pending_post_lesson_paywall";
-  const [pendingPostLessonPaywall, setPendingPostLessonPaywall] =
-    useState(false);
-  useEffect(() => {
-    void AsyncStorage.getItem(POST_LESSON_PAYWALL_KEY).then((v) =>
-      setPendingPostLessonPaywall(v === "1"),
-    );
-  }, []);
-  const routeToPostLessonPaywall = useCallback(() => {
-    void AsyncStorage.removeItem(POST_LESSON_PAYWALL_KEY);
-    setPendingPostLessonPaywall(false);
-    router.replace("/subscriptions?mode=paywall&from=post_first_lesson");
-  }, []);
-  const showPostLessonPaywallCta =
-    Boolean(firstLessonCelebration) && pendingPostLessonPaywall;
-
   // Per-section saves only mark progress queries stale (no refetch) to avoid a
   // request burst on every Continue tap. Flush ONE active refresh when the user
   // leaves the flow mid-course, so dashboard/journey are fresh on return.
@@ -444,16 +434,101 @@ export default function LessonFlowScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const advanceAfterStep = useCallback(async () => {
-    if (isLast) {
-      // Complete the current course FIRST so the tile is done before we leave.
-      await finishCourse();
-      if (await goToNextPathCourse()) return;
-      goNext();
-      return;
-    }
-    goNext();
-  }, [goNext, goToNextPathCourse, isLast, finishCourse]);
+  // The plan page waits for the first finished lesson, then opens over the next
+  // step; closing it returns here.
+  const [paywallHref, setPaywallHref] = useState<string | null>(null);
+  const openDuePaywall = useCallback(async () => {
+    const due = await takeDuePostLessonPaywall();
+    const profile = queryClient.getQueryData<UserProfile>(queryKeys.profile());
+    const plan = profile?.subscription_plan_id;
+    if (due && plan !== "plus" && plan !== "pro") setPaywallHref(due);
+  }, [queryClient]);
+  useEffect(() => {
+    void openDuePaywall();
+  }, [openDuePaywall]);
+
+  const askAboutOpenQuestions = useCallback(
+    (count: number, wholeCourse: boolean) =>
+      new Promise<boolean>((resolve) => {
+        Alert.alert(
+          t(
+            wholeCourse
+              ? "courses.flow.openQuestionsCourseTitle"
+              : "courses.flow.openQuestionsLessonTitle",
+          ),
+          t("courses.flow.openQuestionsBody", { count }),
+          [
+            {
+              text: t("courses.flow.openQuestionsLeave"),
+              style: "cancel",
+              onPress: () => resolve(false),
+            },
+            {
+              text: t("courses.flow.openQuestionsAnswer"),
+              onPress: () => resolve(true),
+            },
+          ],
+          { cancelable: true, onDismiss: () => resolve(false) },
+        );
+      }),
+    [t],
+  );
+
+  // Set while the learner goes back over skipped questions: the step they had
+  // reached, so the flow picks up from there afterwards.
+  const revisitEndRef = useRef<number | null>(null);
+
+  const advanceAfterStep = useCallback(
+    async (stepDone: boolean) => {
+      const items = stepDone
+        ? flowItems.map((item, i) =>
+            i === currentIndex ? { ...item, isCompleted: true } : item,
+          )
+        : flowItems;
+      const end = revisitEndRef.current ?? currentIndex;
+      const open = isLessonEnd(items, end) ? openQuestions(items, end) : [];
+
+      if (revisitEndRef.current != null) {
+        const next = open.find((i) => i > currentIndex);
+        if (next != null) {
+          goTo(next);
+          return;
+        }
+      }
+      const courseEnd = end >= items.length - 1;
+      if (open.length > 0) {
+        if (await askAboutOpenQuestions(open.length, courseEnd)) {
+          revisitEndRef.current = end;
+          goTo(open[0]);
+          return;
+        }
+        if (courseEnd) {
+          router.replace("/(tabs)/learn");
+          return;
+        }
+      }
+      revisitEndRef.current = null;
+      if (courseEnd) {
+        // Complete the current course FIRST so the tile is done before we leave.
+        await finishCourse();
+        if (await goToNextPathCourse()) return;
+        setCourseComplete(true);
+      } else {
+        goTo(end + 1);
+      }
+      await openDuePaywall();
+    },
+    [
+      askAboutOpenQuestions,
+      currentIndex,
+      finishCourse,
+      flowItems,
+      goTo,
+      goToNextPathCourse,
+      openDuePaywall,
+      setCourseComplete,
+    ],
+  );
 
   const profileQuery = useQuery({
     queryKey: queryKeys.profile(),
@@ -606,6 +681,13 @@ export default function LessonFlowScreen({
   const [pushPromptVisible, setPushPromptVisible] = useState(false);
   const pushPromptResolveRef = useRef<(() => void) | null>(null);
 
+  // Waits for the mission sheet: a push underneath an open sheet hides the page.
+  useEffect(() => {
+    if (!paywallHref || missionCompletedNow || pushPromptVisible) return;
+    setPaywallHref(null);
+    router.push(href(paywallHref));
+  }, [paywallHref, missionCompletedNow, pushPromptVisible]);
+
   const [pushPromptSource, setPushPromptSource] = useState<
     "lesson_flow" | "lesson_mid"
   >("lesson_flow");
@@ -664,6 +746,7 @@ export default function LessonFlowScreen({
     async (checkpointLessonId: number | null) => {
       await waitLessonCheckpoint(checkpointLessonId);
       if (!takeLessonJustCompleted()) return;
+      if (takeFirstLessonCompleted()) await armPostLessonPaywall();
       const asked = await maybeShowPushPrompt();
       // The dashboard re-arms the 8pm reminder on every profile refetch, but a
       // first lesson grants permission only now, after that refetch, and
@@ -680,6 +763,7 @@ export default function LessonFlowScreen({
     [
       armStreakReminder,
       maybeShowPushPrompt,
+      takeFirstLessonCompleted,
       takeLessonJustCompleted,
       waitLessonCheckpoint,
     ],
@@ -698,7 +782,14 @@ export default function LessonFlowScreen({
       ) {
         armStreakReminder(false);
       }
-      await runLessonEndGates(resolveCheckpointLessonId(items, idx, item));
+      // The recap asks the lesson's own questions, so it waits until none of them
+      // is still open; advanceAfterStep offers those instead.
+      const skipped = openQuestions(items, idx).some(
+        (i) => i !== idx && items[i].lessonId === item?.lessonId,
+      );
+      await runLessonEndGates(
+        skipped ? null : resolveCheckpointLessonId(items, idx, item),
+      );
     },
     [
       armStreakReminder,
@@ -794,7 +885,7 @@ export default function LessonFlowScreen({
       typeof nextHeartInSecondsRaw === "number" &&
       Number.isFinite(nextHeartInSecondsRaw)
     ) {
-      return `Next in ${formatCountdown(nextHeartInSecondsRaw)}`;
+      return formatCountdown(nextHeartInSecondsRaw);
     }
     return null;
   }, [hearts, nextHeartInSecondsRaw]);
@@ -888,7 +979,7 @@ export default function LessonFlowScreen({
     // Stay on the explanation; Continue runs the gates and moves on.
     if (hasExplanation(item)) return;
     await runStepGates(items, idx, item);
-    await advanceAfterStep();
+    await advanceAfterStep(true);
   }, [
     advanceAfterStep,
     currentIndex,
@@ -911,6 +1002,8 @@ export default function LessonFlowScreen({
   const continueBusy =
     completeSectionMutation.isPending || completeLessonMutation.isPending;
 
+  const canSkip = isExerciseItem(currentItem) && !currentItem.isCompleted;
+
   const handleContinuePress = useCallback(async () => {
     if (!currentItem || continueBusy) return;
     void safeImpactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -918,29 +1011,9 @@ export default function LessonFlowScreen({
     const items = flowItems;
     const item = items[idx] ?? null;
 
-    if (isExerciseItem(currentItem)) {
-      const sid = currentItem.section.id;
-      const sidNum = typeof sid === "number" ? sid : Number(sid);
-      const done =
-        Number.isFinite(sidNum) &&
-        (currentItem.isCompleted || completedIds.has(`s-${sid}`));
-      if (!done) {
-        // Continue past an unanswered exercise is a deliberate skip — still
-        // mark the section complete so reaching the end means all sections
-        // are done and the journey tile can reach 100%. (Previously only the
-        // final step saved on skip, so mid-course skips left progress stuck
-        // below 100% even at 45/45.)
-        const ok = await handleCompleteCurrent();
-        if (!ok) {
-          Alert.alert(
-            t("courses.flow.saveProgressAlertTitle"),
-            t("courses.flow.saveProgressFailed"),
-          );
-          return;
-        }
-      }
-      await runStepGates(items, idx, item);
-      await advanceAfterStep();
+    // Leaves the question open; the lesson end offers it again.
+    if (canSkip) {
+      await advanceAfterStep(false);
       return;
     }
     if (!currentItem.isCompleted) {
@@ -954,10 +1027,10 @@ export default function LessonFlowScreen({
       }
     }
     await runStepGates(items, idx, item);
-    await advanceAfterStep();
+    await advanceAfterStep(true);
   }, [
     advanceAfterStep,
-    completedIds,
+    canSkip,
     continueBusy,
     currentIndex,
     currentItem,
@@ -1031,16 +1104,12 @@ export default function LessonFlowScreen({
         ) : (
           <Text style={styles.completeSubtitle}>
             {typeof pts === "number"
-              ? `You have ${pts} total XP.`
+              ? t("courses.flow.totalXp", { xp: pts })
               : t("courses.flow.courseCompleteSubtitle")}
           </Text>
         )}
         <View style={styles.completeActions}>
-          {showPostLessonPaywallCta ? (
-            <Button onPress={routeToPostLessonPaywall}>
-              {t("courses.flow.firstLessonUnlockCta")}
-            </Button>
-          ) : nextPathCourse?.id ? (
+          {nextPathCourse?.id ? (
             <Button onPress={() => void goToNextPathCourse()}>
               {t("courses.flow.nextCourse")}
             </Button>
@@ -1064,8 +1133,7 @@ export default function LessonFlowScreen({
                 onPress={() => router.push(href(toolUrl))}
               >
                 {cta?.ctaText ||
-                  courseToolPracticeCta?.ctaText ||
-                  "Put it to practice"}
+                  t(`tools.practiceCta.${courseToolPracticeCta?.toolSlug}`)}
               </Button>
             );
           })()}
@@ -1074,9 +1142,7 @@ export default function LessonFlowScreen({
               variant="secondary"
               onPress={() => router.push(href(coursePracticeRoute))}
             >
-              {t("courses.flow.testWhatYouLearned", {
-                defaultValue: "Test what you learned",
-              })}
+              {t("courses.flow.testWhatYouLearned")}
             </Button>
           ) : null}
           {hasCourseQuiz ? (
@@ -1188,7 +1254,7 @@ export default function LessonFlowScreen({
                 fontSize: typography.base,
               }}
             >
-              Focus
+              {t("courses.flow.focusMode")}
             </Text>
           </Pressable>
         </View>
@@ -1261,7 +1327,11 @@ export default function LessonFlowScreen({
               <HeartBar
                 hearts={hearts}
                 maxHearts={maxHearts}
-                countdownLabel={heartCountdown}
+                countdownLabel={
+                  heartCountdown
+                    ? t("courses.flow.nextIn", { time: heartCountdown })
+                    : null
+                }
               />
             ) : (
               <View />
@@ -1315,7 +1385,7 @@ export default function LessonFlowScreen({
           }}
         >
           <Text style={{ color: themeColors.accent, fontWeight: "700" }}>
-            Show controls
+            {t("courses.flow.showControls")}
           </Text>
         </Pressable>
       ) : null}
@@ -1359,7 +1429,7 @@ export default function LessonFlowScreen({
             aiHelpVisible
           }
           style={[
-            styles.continueBtn,
+            canSkip ? styles.bottomBarBack : styles.continueBtn,
             (continueBusy ||
               !currentItem ||
               checkpointVisible ||
@@ -1368,9 +1438,17 @@ export default function LessonFlowScreen({
               styles.continueBtnDisabled,
           ]}
         >
-          <View style={styles.continueBtnHighlight} pointerEvents="none" />
-          <Text style={styles.continueBtnText}>
-            {isLast ? t("shared.finish") : t("shared.continue")}
+          {canSkip ? null : (
+            <View style={styles.continueBtnHighlight} pointerEvents="none" />
+          )}
+          <Text
+            style={canSkip ? styles.bottomBarBackText : styles.continueBtnText}
+          >
+            {canSkip
+              ? t("courses.flow.skipQuestion")
+              : isLast
+                ? t("shared.finish")
+                : t("shared.continue")}
           </Text>
         </AppPressable>
       </View>
@@ -1393,23 +1471,27 @@ export default function LessonFlowScreen({
             accessible={false}
             onPress={(e) => e.stopPropagation()}
           >
-            <Text style={styles.modalTitle}>Reading</Text>
-            <Text style={styles.modalMessage}>Text size</Text>
+            <Text style={styles.modalTitle}>
+              {t("courses.flow.readingTitle")}
+            </Text>
+            <Text style={styles.modalMessage}>
+              {t("courses.flow.textSize")}
+            </Text>
             <View style={styles.modalActions}>
               <Button
                 variant="secondary"
                 onPress={() => persistFontScale(0.95)}
               >
-                Small
+                {t("courses.flow.textSmall")}
               </Button>
               <Button variant="secondary" onPress={() => persistFontScale(1)}>
-                Default
+                {t("courses.flow.textDefault")}
               </Button>
               <Button variant="secondary" onPress={() => persistFontScale(1.2)}>
-                Large
+                {t("courses.flow.textLarge")}
               </Button>
               <Button onPress={() => setReadingSettingsOpen(false)}>
-                Done
+                {t("courses.flow.readingDone")}
               </Button>
             </View>
           </Pressable>
@@ -1435,7 +1517,7 @@ export default function LessonFlowScreen({
             </Text>
             <Text style={styles.modalMessage}>
               {heartCountdown
-                ? `${t("courses.flow.nextHeartIn")} ${heartCountdown.replace("Next in ", "")}.`
+                ? `${t("courses.flow.nextHeartIn")} ${heartCountdown}.`
                 : t("courses.flow.outOfHeartsModalSubtitle")}
             </Text>
             {refillCapReached ? (
@@ -1518,7 +1600,7 @@ export default function LessonFlowScreen({
                   setOutOfHeartsVisible(false);
                 }}
               >
-                Wait
+                {t("courses.flow.waitForHeart")}
               </Button>
             </View>
             {/* Upgrade path — Plus refills hearts 2× faster (server-side truth). */}

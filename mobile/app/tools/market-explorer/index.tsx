@@ -17,6 +17,7 @@ import {
 } from "react-native";
 import { Stack } from "expo-router";
 import * as Haptics from "expo-haptics";
+import { useTranslation } from "react-i18next";
 import {
   apiClient,
   fetchEntitlements,
@@ -51,10 +52,10 @@ import { getMarketQuoteQueryOptions } from "../../../src/hooks/useMarketQuote";
 import { useFormKeyboardPadding } from "../../../src/hooks/useFormKeyboardPadding";
 import WhyThisMattersMobile from "../../../src/components/tools/WhyThisMattersMobile";
 
-const PLACEHOLDER: Record<MarketTab, string> = {
-  stocks: "Search stocks (e.g. AAPL)",
-  crypto: "Search crypto (e.g. bitcoin)",
-  forex: "Search forex (e.g. EUR/USD)",
+const PLACEHOLDER_KEYS: Record<MarketTab, string> = {
+  stocks: "mobileMarkets.search.stocks",
+  crypto: "mobileMarkets.search.crypto",
+  forex: "mobileMarkets.search.forex",
 };
 
 function buildCryptoMapParam(rows: Asset[]): string | undefined {
@@ -73,6 +74,7 @@ function buildCryptoMapParam(rows: Asset[]): string | undefined {
 
 export default function MarketExplorerScreen() {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const gutter = useScreenGutter();
   const keyboardPad = useFormKeyboardPadding();
   const queryClient = useQueryClient();
@@ -187,8 +189,8 @@ export default function MarketExplorerScreen() {
       (a) => !Number.isFinite(a.price) || (a.price ?? 0) <= 0,
     );
     if (missing.length === 0) return null;
-    return `Live price unavailable for ${missing.length} result(s). Try again in a moment or open the asset for a fresh quote.`;
-  }, [results]);
+    return t("mobileMarkets.missingPrices", { count: missing.length });
+  }, [results, t]);
 
   const handleQueryChange = useCallback((text: string) => {
     setQuery(text);
@@ -234,21 +236,17 @@ export default function MarketExplorerScreen() {
         setSelectedAsset(merged);
         const px = Number(merged.price);
         if (!Number.isFinite(px) || px <= 0) {
-          setQuoteWarning(
-            "Live price unavailable. Pull to refresh or try again shortly.",
-          );
+          setQuoteWarning(t("mobileMarkets.quote.unavailable"));
         }
       } catch (e) {
         logDevError("tools/market-explorer/quote", e);
-        setQuoteWarning(
-          "Could not load quote. Check your connection and try again.",
-        );
+        setQuoteWarning(t("mobileMarkets.quote.loadError"));
         setSelectedAsset({ ...asset });
       } finally {
         setQuoteLoading(false);
       }
     },
-    [queryClient],
+    [queryClient, t],
   );
 
   const handleConfirmBuy = useCallback(
@@ -265,8 +263,12 @@ export default function MarketExplorerScreen() {
         const res = await (apiClient as any).post("/paper-trade/buy/", body);
         const remaining = Number(res.data?.remaining_balance ?? 0).toFixed(2);
         Alert.alert(
-          "Trade executed!",
-          `Bought $${amount} of ${selectedAsset.ticker.toUpperCase()} with virtual cash.\nRemaining balance: $${remaining}`,
+          t("mobileMarkets.buy.successTitle"),
+          t("mobileMarkets.buy.successBody", {
+            amount,
+            symbol: selectedAsset.ticker.toUpperCase(),
+            remaining,
+          }),
         );
         await invalidatePortfolioTools();
         void marketSearchQuery.refetch();
@@ -274,13 +276,12 @@ export default function MarketExplorerScreen() {
         logDevError("tools/market-explorer/paper-buy", e);
         const err = e as { response?: { data?: { error?: string } } };
         Alert.alert(
-          "Trade failed",
-          err?.response?.data?.error ??
-            "Could not complete purchase. Try again.",
+          t("mobileMarkets.buy.failedTitle"),
+          err?.response?.data?.error ?? t("mobileMarkets.buy.failedBody"),
         );
       }
     },
-    [invalidatePortfolioTools, marketSearchQuery, selectedAsset],
+    [invalidatePortfolioTools, marketSearchQuery, selectedAsset, t],
   );
 
   const handleTrackReal = useCallback(
@@ -298,8 +299,11 @@ export default function MarketExplorerScreen() {
           is_paper_trade: false,
         });
         Alert.alert(
-          "Added to your portfolio",
-          `${input.quantity} ${selectedAsset.ticker.toUpperCase()} tracked as a real holding.`,
+          t("tools.marketExplorer.trackReal.success"),
+          t("mobileMarkets.track.successBody", {
+            quantity: input.quantity,
+            symbol: selectedAsset.ticker.toUpperCase(),
+          }),
         );
         await invalidatePortfolioTools();
       } catch (e: unknown) {
@@ -308,19 +312,21 @@ export default function MarketExplorerScreen() {
           response?: { data?: { error?: string; detail?: string } };
         };
         Alert.alert(
-          "Could not add holding",
+          t("mobileMarkets.track.failedTitle"),
           err?.response?.data?.error ??
             err?.response?.data?.detail ??
-            "Please check the values and try again.",
+            t("mobileMarkets.track.failedBody"),
         );
       }
     },
-    [invalidatePortfolioTools, selectedAsset, tab],
+    [invalidatePortfolioTools, selectedAsset, tab, t],
   );
 
   return (
     <View style={{ flex: 1 }}>
-      <Stack.Screen options={{ title: "Market Explorer" }} />
+      <Stack.Screen
+        options={{ title: t("tools.entries.market-explorer.title") }}
+      />
       <View style={[styles.root, { backgroundColor: c.bg }]}>
         <WhyThisMattersMobile toolSlug="market-explorer" />
         <View style={styles.tabSection}>
@@ -337,7 +343,7 @@ export default function MarketExplorerScreen() {
           <Text style={[styles.searchIcon, { color: c.textFaint }]}>🔍</Text>
           <TextInput
             style={[styles.searchInput, { color: c.text }]}
-            placeholder={PLACEHOLDER[tab]}
+            placeholder={t(PLACEHOLDER_KEYS[tab])}
             placeholderTextColor={c.textFaint}
             value={query}
             onChangeText={handleQueryChange}
@@ -401,20 +407,20 @@ export default function MarketExplorerScreen() {
             <View style={styles.empty}>
               {searching ? (
                 <Text style={[styles.emptyText, { color: c.textMuted }]}>
-                  Searching…
+                  {t("mobilePortfolio.add.searching")}
                 </Text>
               ) : query.trim() ? (
                 <Text style={[styles.emptyText, { color: c.textMuted }]}>
-                  No results for "{query}"
+                  {t("mobileMarkets.noResults", { query })}
                 </Text>
               ) : (
                 <>
                   <Text style={styles.emptyIcon}>📈</Text>
                   <Text style={[styles.emptyTitle, { color: c.text }]}>
-                    Search markets
+                    {t("mobileMarkets.empty.title")}
                   </Text>
                   <Text style={[styles.emptyText, { color: c.textMuted }]}>
-                    Search for stocks, crypto, or forex pairs above.
+                    {t("mobileMarkets.empty.body")}
                   </Text>
                 </>
               )}

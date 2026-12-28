@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../theme/ThemeContext";
 import GlassCard from "../ui/GlassCard";
 import { radius, spacing, typography } from "../../theme/tokens";
@@ -39,8 +40,9 @@ export default function RewardCard({
   isDonate = false,
   onPress,
 }: Props) {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
-  const title = item.title || item.name || "Reward";
+  const title = item.title || item.name || t("duels.challenge.rewardLabel");
   const cost = item.cost ?? 0;
   const canAfford = balance >= cost;
   const uri = item.image
@@ -74,9 +76,13 @@ export default function RewardCard({
           {item.description ?? ""}
         </Text>
         <Text
-          style={[styles.cost, { color: canAfford ? c.primary : c.textMuted }]}
+          style={[
+            styles.cost,
+            { color: canAfford ? c.primaryText : c.textMuted },
+          ]}
         >
-          {cost} coins · {isDonate ? "Donate" : "Buy"}
+          {t("mobileUi.rewards.coins", { count: cost })} ·{" "}
+          {isDonate ? t("rewards.tabs.donate") : t("mobileUi.rewards.buy")}
         </Text>
       </GlassCard>
     </Pressable>

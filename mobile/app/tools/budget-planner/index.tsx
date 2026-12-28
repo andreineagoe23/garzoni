@@ -166,7 +166,9 @@ export default function BudgetPlannerScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Budget & Spending" }} />
+      <Stack.Screen
+        options={{ title: t("tools.entries.budget-planner.title") }}
+      />
       <ScrollView
         style={[styles.root, { backgroundColor: c.bg }]}
         contentContainerStyle={[
@@ -197,11 +199,14 @@ export default function BudgetPlannerScreen() {
           >
             <View style={styles.profileTextBlock}>
               <Text style={[styles.profileTitle, { color: c.textMuted }]}>
-                From your Reality Check
+                {t("mobileTools.budget.fromRealityCheck")}
               </Text>
               <Text style={[styles.profileBody, { color: c.text }]}>
-                Income ~{Math.round(profileIncomeMid)} {currency} · Expenses ~
-                {Math.round(profileExpenseMid)} {currency}
+                {t("mobileTools.budget.profileRange", {
+                  income: Math.round(profileIncomeMid),
+                  expenses: Math.round(profileExpenseMid),
+                  currency,
+                })}
               </Text>
             </View>
             <Pressable
@@ -212,8 +217,8 @@ export default function BudgetPlannerScreen() {
               ]}
               accessibilityRole="button"
             >
-              <Text style={[styles.profileLinkText, { color: c.primary }]}>
-                Update your goal →
+              <Text style={[styles.profileLinkText, { color: c.primaryText }]}>
+                {t("mobileTools.budget.updateGoal")}
               </Text>
             </Pressable>
           </View>
@@ -279,7 +284,9 @@ export default function BudgetPlannerScreen() {
               styles.netFlow,
               {
                 color:
-                  (summary?.net_cash_flow ?? 0) >= 0 ? c.primary : "#dc2626",
+                  (summary?.net_cash_flow ?? 0) >= 0
+                    ? c.primaryText
+                    : "#dc2626",
               },
             ]}
           >
@@ -379,7 +386,7 @@ export default function BudgetPlannerScreen() {
                     style={[
                       styles.catChipText,
                       {
-                        color: category === cat ? c.primary : c.textMuted,
+                        color: category === cat ? c.primaryText : c.textMuted,
                       },
                     ]}
                   >

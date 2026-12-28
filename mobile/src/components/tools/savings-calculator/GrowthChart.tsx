@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet, Dimensions } from "react-native";
+import { useTranslation } from "react-i18next";
 import Svg, {
   Path,
   Polyline,
@@ -23,6 +24,7 @@ const PAD = { top: 16, right: 16, bottom: 24, left: 52 };
 
 export function GrowthChart({ data, goalAmount }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const screenWidth = Dimensions.get("window").width;
   const chartWidth = screenWidth - spacing.xl * 2 - spacing.lg * 2;
   const innerW = chartWidth - PAD.left - PAD.right;
@@ -75,7 +77,7 @@ export function GrowthChart({ data, goalAmount }: Props) {
       ]}
     >
       <Text style={[styles.title, { color: c.textMuted }]}>
-        Growth Projection
+        {t("mobileTools.savings.growthTitle")}
       </Text>
       <Svg width={chartWidth} height={CHART_HEIGHT}>
         <Defs>
@@ -128,7 +130,7 @@ export function GrowthChart({ data, goalAmount }: Props) {
               fill={c.accent}
               textAnchor="end"
             >
-              Goal
+              {t("tools.savingsCalc.activityPrefix")}
             </SvgText>
           </>
         )}
@@ -153,8 +155,10 @@ export function GrowthChart({ data, goalAmount }: Props) {
             textAnchor="middle"
           >
             {d.month >= 12
-              ? `yr ${(d.month / 12).toFixed(0)}`
-              : `mo ${d.month}`}
+              ? t("mobileTools.units.yearTick", {
+                  year: (d.month / 12).toFixed(0),
+                })
+              : t("mobileTools.units.monthTick", { month: d.month })}
           </SvgText>
         ))}
       </Svg>

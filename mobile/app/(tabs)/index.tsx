@@ -171,7 +171,6 @@ function DashboardInner() {
   );
   const [freezeModalVisible, setFreezeModalVisible] = useState(false);
   const [loadTimedOut, setLoadTimedOut] = useState(false);
-  const freezeModalShownRef = useRef(false);
   const { t, i18n } = useTranslation("common");
   const { hydrated, accessToken } = useAuthSession();
   const authReady = hydrated;
@@ -466,24 +465,16 @@ function DashboardInner() {
     router.replace(href("/onboarding"));
   }, [authReady, accessToken, hasPlusAccess, questionnaireProgress?.status]);
 
-  const STREAK_STORAGE_KEY = "garzoni:last_known_streak";
+  const restorableStreak = profile?.streak_meta?.restorable_streak ?? 0;
   useEffect(() => {
-    if (!profileQuery.isFetched || freezeModalShownRef.current) return;
-    const current = Number(profile?.streak ?? 0);
-
-    AsyncStorage.getItem(STREAK_STORAGE_KEY).then((stored) => {
-      const previous = stored !== null ? parseInt(stored, 10) : current;
-
-      // Only show if streak meaningfully broke: was >3 last session, now 0.
-      if (previous > 3 && current === 0 && !freezeModalShownRef.current) {
-        freezeModalShownRef.current = true;
-        setFreezeModalVisible(true);
-      }
-
-      // Persist latest streak so next session can compare.
-      void AsyncStorage.setItem(STREAK_STORAGE_KEY, String(current));
+    if (restorableStreak <= 3) return;
+    const today = new Date().toDateString();
+    void AsyncStorage.getItem(STREAK_RESTORE_SHOWN_KEY).then((shown) => {
+      if (shown === today) return;
+      void AsyncStorage.setItem(STREAK_RESTORE_SHOWN_KEY, today);
+      setFreezeModalVisible(true);
     });
-  }, [profileQuery.isFetched, profile?.streak]);
+  }, [restorableStreak]);
 
   const summary = useDashboardSummary({
     progressResponse: progressQuery.data
@@ -626,7 +617,7 @@ function DashboardInner() {
 
   const headerBar = (
     <TabScreenHeader
-      title="Home"
+      title={t("dashboard.homeTitle")}
       left={<HeaderAvatarButton />}
       right={<HeaderRightButtons />}
     />
@@ -883,6 +874,7 @@ function DashboardInner() {
       </ScreenScroll>
       <StreakFreezeModal
         visible={freezeModalVisible}
+        lostStreak={restorableStreak}
         coinBalance={Number(profile?.earned_money ?? 0)}
         onDismiss={() => setFreezeModalVisible(false)}
         onStreakRestored={() => setFreezeModalVisible(false)}
@@ -890,6 +882,9 @@ function DashboardInner() {
     </View>
   );
 }
+
+/** The restore sheet opens by itself once a day at most. */
+const STREAK_RESTORE_SHOWN_KEY = "garzoni:streak_restore_shown";
 
 /**
  * One onboarding redirect per app launch, not per mount of this screen.

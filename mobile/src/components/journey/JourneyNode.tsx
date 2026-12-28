@@ -210,7 +210,7 @@ export default function JourneyNode({
       accessibilityLabel={node.course.title}
     >
       {node.state === "current" && !motionSimplify ? (
-        <PulseRing size={outer + 8} color={c.primary} />
+        <PulseRing size={outer + 8} color={c.primaryText} />
       ) : null}
 
       {/* Ground shadow anchoring the node to the trail */}

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useTheme, useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import type { InsightCard as InsightCardType } from "../../../types/portfolio";
@@ -10,6 +11,7 @@ type Props = {
 
 export function InsightCard({ card }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const { resolved } = useTheme();
   const dark = resolved === "dark";
   const [expanded, setExpanded] = useState(false);
@@ -17,7 +19,7 @@ export function InsightCard({ card }: Props) {
   const CONFIDENCE_COLORS: Record<string, { bg: string; text: string }> = {
     high: {
       bg: dark ? "rgba(42,115,71,0.18)" : "rgba(42,115,71,0.10)",
-      text: dark ? "#2a7347" : "#1d5330",
+      text: c.primaryText,
     },
     medium: {
       bg: dark ? "rgba(251,191,36,0.14)" : "rgba(245,158,11,0.12)",
@@ -39,7 +41,12 @@ export function InsightCard({ card }: Props) {
         { backgroundColor: c.surfaceElevated, borderColor: c.border },
       ]}
       accessibilityRole="button"
-      accessibilityLabel={`${card.title} insight. Tap to ${expanded ? "collapse" : "expand"}.`}
+      accessibilityLabel={t(
+        expanded
+          ? "mobilePortfolio.insight.a11yCollapse"
+          : "mobilePortfolio.insight.a11yExpand",
+        { title: card.title },
+      )}
     >
       {/* Header */}
       <View style={styles.header}>
@@ -48,14 +55,14 @@ export function InsightCard({ card }: Props) {
         </Text>
         <View style={[styles.confBadge, { backgroundColor: conf.bg }]}>
           <Text style={[styles.confText, { color: conf.text }]}>
-            {card.confidence} confidence
+            {t(`mobilePortfolio.confidence.${card.confidence}`)}
           </Text>
         </View>
       </View>
 
       {/* Always visible: meaning */}
       <Text style={[styles.sectionLabel, { color: c.textMuted }]}>
-        What it means
+        {t("mobilePortfolio.insight.whatItMeans")}
       </Text>
       <Text style={[styles.body, { color: c.text }]}>{card.meaning}</Text>
 
@@ -64,7 +71,7 @@ export function InsightCard({ card }: Props) {
         <>
           <View style={[styles.divider, { backgroundColor: c.border }]} />
           <Text style={[styles.sectionLabel, { color: c.textMuted }]}>
-            Why it matters
+            {t("mobilePortfolio.insight.whyItMatters")}
           </Text>
           <Text style={[styles.body, { color: c.text }]}>{card.why}</Text>
 
@@ -74,7 +81,7 @@ export function InsightCard({ card }: Props) {
               { color: c.textMuted, marginTop: spacing.sm },
             ]}
           >
-            Next steps
+            {t("mobilePortfolio.insight.nextSteps")}
           </Text>
           <View style={styles.stepsList}>
             {card.nextSteps.map((step, i) => (
@@ -93,7 +100,9 @@ export function InsightCard({ card }: Props) {
 
       {/* Expand/collapse chevron */}
       <Text style={[styles.chevron, { color: c.textFaint }]}>
-        {expanded ? "▲ Less" : "▼ More"}
+        {expanded
+          ? `▲ ${t("mobilePortfolio.insight.less")}`
+          : `▼ ${t("mobilePortfolio.insight.more")}`}
       </Text>
     </Pressable>
   );

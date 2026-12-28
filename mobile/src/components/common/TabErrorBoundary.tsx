@@ -1,6 +1,7 @@
 import React, { Component, type ErrorInfo, type ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import * as Sentry from "@sentry/react-native";
+import { useTranslation } from "react-i18next";
 import { Button } from "../ui";
 import { useThemeColors } from "../../theme/ThemeContext";
 import { spacing, typography } from "../../theme/tokens";
@@ -9,6 +10,7 @@ type Props = { children: ReactNode };
 type State = { err: Error | null };
 
 function TabErrorFallback({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
   return (
     <View
@@ -18,12 +20,12 @@ function TabErrorFallback({ onRetry }: { onRetry: () => void }) {
       ]}
     >
       <Text style={[styles.title, { color: c.text }]}>
-        Something went wrong
+        {t("onboarding.somethingWentWrong")}
       </Text>
       <Text style={[styles.msg, { color: c.textMuted }]}>
-        This screen hit an unexpected error. You can try again.
+        {t("mobileUi.errors.screen")}
       </Text>
-      <Button onPress={onRetry}>Try again</Button>
+      <Button onPress={onRetry}>{t("screenErrors.tryAgain")}</Button>
     </View>
   );
 }

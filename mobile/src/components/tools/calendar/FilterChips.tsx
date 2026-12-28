@@ -1,6 +1,7 @@
 import React from "react";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import * as Haptics from "expo-haptics";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import type { FilterOption } from "../../../types/economic-calendar";
@@ -11,15 +12,16 @@ type Props = {
   onChange: (f: FilterOption) => void;
 };
 
-const OPTIONS: { value: FilterOption; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "high", label: "High" },
-  { value: "medium", label: "Medium" },
-  { value: "low", label: "Low" },
+const OPTIONS: { value: FilterOption; labelKey: string }[] = [
+  { value: "all", labelKey: "tools.hub.filterAll" },
+  { value: "high", labelKey: "mobileMarkets.calendar.filter.high" },
+  { value: "medium", labelKey: "mobileMarkets.calendar.filter.medium" },
+  { value: "low", labelKey: "mobileMarkets.calendar.filter.low" },
 ];
 
 export function FilterChips({ active, onChange }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
 
   return (
     <ScrollView
@@ -32,9 +34,9 @@ export function FilterChips({ active, onChange }: Props) {
         const isActive = active === opt.value;
         const accentColor =
           opt.value === "all"
-            ? c.primary
+            ? c.primaryText
             : (IMPACT_COLORS[opt.value as keyof typeof IMPACT_COLORS] ??
-              c.primary);
+              c.primaryText);
 
         return (
           <Pressable
@@ -59,7 +61,7 @@ export function FilterChips({ active, onChange }: Props) {
                 { color: isActive ? accentColor : c.textMuted },
               ]}
             >
-              {opt.label}
+              {t(opt.labelKey)}
             </Text>
           </Pressable>
         );

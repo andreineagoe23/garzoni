@@ -357,7 +357,7 @@ export default function SettingsScreen() {
             c={c}
           />
           <Row
-            label="Push notifications"
+            label={t("profile.pushNotifications")}
             value={pushOn}
             onValueChange={(v) => void onPushToggle(v)}
             disabled={pushBusy}
@@ -417,7 +417,7 @@ export default function SettingsScreen() {
         </GlassCard>
 
         <Text style={[styles.section, { color: c.textFaint }]}>
-          Subscription
+          {t("subscriptions.mobilePaywall.eyebrow")}
         </Text>
         <GlassCard padding="md" style={{ marginBottom: spacing.lg }}>
           <Pressable
@@ -425,16 +425,16 @@ export default function SettingsScreen() {
             onPress={() => router.push("/subscriptions")}
             accessibilityRole="button"
           >
-            <Ionicons name="star-outline" size={20} color={c.primary} />
+            <Ionicons name="star-outline" size={20} color={c.primaryText} />
             <Text style={[styles.linkLabel, { color: c.text }]}>
-              Manage Plan
+              {t("mobileUi.settings.managePlan")}
             </Text>
             <Ionicons name="chevron-forward" size={16} color={c.textFaint} />
           </Pressable>
         </GlassCard>
 
         <Text style={[styles.section, { color: c.textFaint }]}>
-          Help & Feedback
+          {t("mobileUi.settings.help")}
         </Text>
         <GlassCard padding="md" style={{ marginBottom: spacing.lg }}>
           <Pressable
@@ -442,8 +442,14 @@ export default function SettingsScreen() {
             onPress={() => router.push(href("/support"))}
             accessibilityRole="button"
           >
-            <Ionicons name="help-circle-outline" size={20} color={c.primary} />
-            <Text style={[styles.linkLabel, { color: c.text }]}>Support</Text>
+            <Ionicons
+              name="help-circle-outline"
+              size={20}
+              color={c.primaryText}
+            />
+            <Text style={[styles.linkLabel, { color: c.text }]}>
+              {t("nav.support")}
+            </Text>
             <Ionicons name="chevron-forward" size={16} color={c.textFaint} />
           </Pressable>
           <Pressable
@@ -457,9 +463,13 @@ export default function SettingsScreen() {
             onPress={() => router.push(href("/feedback"))}
             accessibilityRole="button"
           >
-            <Ionicons name="chatbubble-outline" size={20} color={c.primary} />
+            <Ionicons
+              name="chatbubble-outline"
+              size={20}
+              color={c.primaryText}
+            />
             <Text style={[styles.linkLabel, { color: c.text }]}>
-              Send Feedback
+              {t("mobileUi.common.sendFeedback")}
             </Text>
             <Ionicons name="chevron-forward" size={16} color={c.textFaint} />
           </Pressable>
@@ -474,7 +484,7 @@ export default function SettingsScreen() {
             onPress={() => void openStoreReview()}
             accessibilityRole="button"
           >
-            <Ionicons name="star-outline" size={20} color={c.primary} />
+            <Ionicons name="star-outline" size={20} color={c.primaryText} />
             <Text style={[styles.linkLabel, { color: c.text }]}>
               {t("settings.mobile.rateApp")}
             </Text>

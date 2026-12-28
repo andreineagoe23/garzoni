@@ -1788,8 +1788,7 @@ function CourseFlowPage() {
                       onClick={() => navigate(toolUrl)}
                     >
                       {cta?.ctaText ||
-                        fallbackCta?.ctaText ||
-                        "Put it to practice"}
+                        t(`tools.practiceCta.${fallbackCta?.toolSlug}`)}
                     </GlassButton>
                   </div>
                 );

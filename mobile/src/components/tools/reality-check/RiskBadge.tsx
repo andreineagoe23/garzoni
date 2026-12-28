@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import { spacing, typography, radius } from "../../../theme/tokens";
 
 type Props = {
@@ -8,17 +9,26 @@ type Props = {
 };
 
 export function RiskBadge({ feasible, warnings }: Props) {
+  const { t } = useTranslation("common");
   const level =
     warnings.length === 0 ? "low" : warnings.length === 1 ? "medium" : "high";
 
   const config = {
-    low: { label: "Low Risk", bg: "rgba(42,115,71,0.12)", color: "#2a7347" },
+    low: {
+      label: t("mobileTools.realityCheck.risk.low"),
+      bg: "rgba(42,115,71,0.12)",
+      color: "#2a7347",
+    },
     medium: {
-      label: "Medium Risk",
+      label: t("mobileTools.realityCheck.risk.medium"),
       bg: "rgba(245,158,11,0.12)",
       color: "#b45309",
     },
-    high: { label: "High Risk", bg: "rgba(239,68,68,0.12)", color: "#dc2626" },
+    high: {
+      label: t("mobileTools.realityCheck.risk.high"),
+      bg: "rgba(239,68,68,0.12)",
+      color: "#dc2626",
+    },
   }[level];
 
   return (

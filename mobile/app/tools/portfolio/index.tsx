@@ -29,6 +29,7 @@ import {
 } from "@garzoni/core";
 import { leavePlusTool } from "../../../src/components/tools/leavePlusTool";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useTheme, useThemeColors } from "../../../src/theme/ThemeContext";
 import {
   spacing,
@@ -145,6 +146,7 @@ function RealEmptyState({
   onTryCrypto: () => void;
 }) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   return (
     <View
       style={[
@@ -155,11 +157,10 @@ function RealEmptyState({
     >
       <Text style={emptyStyles.emoji}>📊</Text>
       <Text style={[emptyStyles.title, { color: c.text }]}>
-        No holdings yet
+        {t("mobilePortfolio.empty.title")}
       </Text>
       <Text style={[emptyStyles.sub, { color: c.textMuted }]}>
-        Add your first investment to track your portfolio's performance and get
-        personalised insights.
+        {t("mobilePortfolio.empty.body")}
       </Text>
       <View style={emptyStyles.demoRow}>
         <Pressable
@@ -170,7 +171,7 @@ function RealEmptyState({
           ]}
         >
           <Text style={[emptyStyles.demoBtnText, { color: c.text }]}>
-            Try AAPL Stock
+            {t("mobilePortfolio.empty.tryStock")}
           </Text>
         </Pressable>
         <Pressable
@@ -181,7 +182,7 @@ function RealEmptyState({
           ]}
         >
           <Text style={[emptyStyles.demoBtnText, { color: c.text }]}>
-            Try Bitcoin
+            {t("mobilePortfolio.empty.tryCrypto")}
           </Text>
         </Pressable>
       </View>
@@ -195,6 +196,7 @@ function VirtualEmptyState({
   onExploreMarket: () => void;
 }) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   return (
     <View
       style={[
@@ -208,15 +210,14 @@ function VirtualEmptyState({
         style={[emptyStyles.missionBadge, { backgroundColor: c.accentMuted }]}
       >
         <Text style={[emptyStyles.missionBadgeText, { color: c.accent }]}>
-          MISSION AVAILABLE
+          {t("mobilePortfolio.virtualEmpty.badge")}
         </Text>
       </View>
       <Text style={[emptyStyles.title, { color: c.text }]}>
-        Make your first virtual trade
+        {t("mobilePortfolio.virtualEmpty.title")}
       </Text>
       <Text style={[emptyStyles.sub, { color: c.textMuted }]}>
-        Buy any stock or crypto with your $10,000 virtual cash. No real money —
-        just learn how markets work.
+        {t("mobilePortfolio.virtualEmpty.body")}
       </Text>
       <View
         style={[
@@ -229,7 +230,7 @@ function VirtualEmptyState({
         <Text style={[emptyStyles.rewardSep, { color: c.textFaint }]}>·</Text>
         <Text style={emptyStyles.rewardEmoji}>🥉</Text>
         <Text style={[emptyStyles.rewardText, { color: c.text }]}>
-          First Investor Badge
+          {t("mobilePortfolio.virtualEmpty.rewardBadge")}
         </Text>
       </View>
       <Pressable
@@ -240,7 +241,7 @@ function VirtualEmptyState({
         ]}
       >
         <Text style={[emptyStyles.ctaBtnText, { color: c.textOnPrimary }]}>
-          Explore the Market →
+          {t("mobilePortfolio.virtualEmpty.cta")}
         </Text>
       </Pressable>
     </View>
@@ -310,34 +311,34 @@ function useStatusConfigs() {
   return {
     risk: {
       low: {
-        label: "Low Risk",
+        labelKey: "mobilePortfolio.risk.low",
         bg: dark ? "rgba(74,222,128,0.14)" : "rgba(46,125,50,0.12)",
         text: dark ? "#4ade80" : "#2e7d32",
       },
       moderate: {
-        label: "Moderate Risk",
+        labelKey: "mobilePortfolio.risk.moderate",
         bg: dark ? "rgba(251,191,36,0.14)" : "rgba(245,158,11,0.12)",
         text: dark ? "#fbbf24" : "#b45309",
       },
       high: {
-        label: "High Risk",
+        labelKey: "mobilePortfolio.risk.high",
         bg: dark ? "rgba(248,113,113,0.14)" : "rgba(211,47,47,0.12)",
         text: dark ? "#f87171" : "#d32f2f",
       },
     },
     alignment: {
       good_fit: {
-        label: "Good Fit",
+        labelKey: "mobilePortfolio.goodFit",
         bg: dark ? "rgba(74,222,128,0.14)" : "rgba(46,125,50,0.12)",
         text: dark ? "#4ade80" : "#2e7d32",
       },
       risky: {
-        label: "Risky",
+        labelKey: "tools.portfolio.risky",
         bg: dark ? "rgba(251,191,36,0.14)" : "rgba(245,158,11,0.12)",
         text: dark ? "#fbbf24" : "#b45309",
       },
       misaligned: {
-        label: "Misaligned",
+        labelKey: "tools.portfolio.misaligned",
         bg: dark ? "rgba(248,113,113,0.14)" : "rgba(211,47,47,0.12)",
         text: dark ? "#f87171" : "#d32f2f",
       },
@@ -436,7 +437,10 @@ function applyQuotesToEntries(
   });
 }
 
-function formatPortfolioStartDate(entries: PortfolioEntry[]): string | null {
+function formatPortfolioStartDate(
+  entries: PortfolioEntry[],
+  locale: string,
+): string | null {
   const purchaseDates = entries
     .map((e) => e.purchase_date?.trim())
     .filter((value): value is string => Boolean(value))
@@ -445,7 +449,7 @@ function formatPortfolioStartDate(entries: PortfolioEntry[]): string | null {
   if (!earliest) return null;
   const parsed = new Date(`${earliest}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return earliest;
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -454,6 +458,7 @@ function formatPortfolioStartDate(entries: PortfolioEntry[]): string | null {
 
 export default function PortfolioScreen() {
   const c = useThemeColors();
+  const { t, i18n } = useTranslation("common");
   const gutter = useScreenGutter();
   const router = useRouter();
   const invalidatePortfolioTools = useInvalidatePortfolioTools();
@@ -515,9 +520,7 @@ export default function PortfolioScreen() {
       : null;
   const loading = portfolioQuery.isPending;
   const refreshing = portfolioQuery.isRefetching;
-  const error = portfolioQuery.isError
-    ? "Failed to load portfolio. Pull down to retry."
-    : null;
+  const error = portfolioQuery.isError ? t("mobilePortfolio.loadError") : null;
 
   // Mode toggle
   const [mode, setMode] = useState<"real" | "virtual">("real");
@@ -556,11 +559,11 @@ export default function PortfolioScreen() {
           await invalidatePortfolioTools();
         } catch (e) {
           logDevError("tools/portfolio/delete", e);
-          Alert.alert("Error", "Could not delete holding. Please try again.");
+          Alert.alert(t("shared.error"), t("mobilePortfolio.deleteError"));
         }
       })();
     },
-    [invalidatePortfolioTools],
+    [invalidatePortfolioTools, t],
   );
 
   // ── Demo prefill ─────────────────────────────────────────────────────────
@@ -637,8 +640,8 @@ export default function PortfolioScreen() {
   );
 
   const performanceStartLabel = useMemo(
-    () => formatPortfolioStartDate(filteredEntries),
-    [filteredEntries],
+    () => formatPortfolioStartDate(filteredEntries, i18n.language),
+    [filteredEntries, i18n.language],
   );
 
   const insight = useMemo((): PortfolioInsight | null => {
@@ -662,52 +665,66 @@ export default function PortfolioScreen() {
     );
 
     if (filteredEntries.length === 1) {
-      problems.push(
-        "You only have one investment — this concentrates all your risk.",
-      );
+      problems.push(t("mobilePortfolio.problems.single"));
       riskLevel = "high";
     } else if (maxSinglePct >= 60) {
       problems.push(
-        `Your largest holding is ${Math.round(maxSinglePct)}% of your portfolio — highly concentrated.`,
+        t("mobilePortfolio.problems.highConcentration", {
+          pct: Math.round(maxSinglePct),
+        }),
       );
       riskLevel = "high";
     } else if (maxSinglePct >= 40) {
       problems.push(
-        `Your largest holding is ${Math.round(maxSinglePct)}% of your portfolio.`,
+        t("mobilePortfolio.problems.concentration", {
+          pct: Math.round(maxSinglePct),
+        }),
       );
       riskLevel = "moderate";
     }
 
     if (cryptoPct >= 50 && total > 0) {
-      problems.push("Over half your portfolio is in crypto — high volatility.");
+      problems.push(t("mobilePortfolio.problems.crypto"));
       if (riskLevel === "low") riskLevel = "moderate";
     }
 
     if (totalCost > 0 && totalGainLossPercentage < -10) {
-      bullets.push(
-        "Your portfolio is down on paper — consider reviewing your positions.",
-      );
+      bullets.push(t("mobilePortfolio.bullets.down"));
     }
     if (
       filteredEntries.length >= 2 &&
       Object.keys(filteredSummary.allocation || {}).length >= 2
     ) {
       bullets.push(
-        `You're spread across ${Object.keys(filteredSummary.allocation).length} asset classes.`,
+        t("mobilePortfolio.bullets.assetClasses", {
+          count: Object.keys(filteredSummary.allocation).length,
+        }),
       );
     }
     if (total > 0 && stockValue > 0) {
       bullets.push(
-        `Stocks make up ${Math.round((stockValue / total) * 100)}% of your portfolio.`,
+        t("mobilePortfolio.bullets.stocks", {
+          pct: Math.round((stockValue / total) * 100),
+        }),
       );
     }
     if (total > 0 && cryptoValue > 0) {
       bullets.push(
-        `Crypto makes up ${Math.round((cryptoValue / total) * 100)}% of your portfolio.`,
+        t("mobilePortfolio.bullets.crypto", {
+          pct: Math.round((cryptoValue / total) * 100),
+        }),
       );
     }
     bullets.push(
-      `Total portfolio value: ${formatCurrency(total)} (${totalGainLossPercentage >= 0 ? "gain" : "loss"} of ${formatPercent(Math.abs(totalGainLossPercentage), 1)})`,
+      t(
+        totalGainLossPercentage >= 0
+          ? "mobilePortfolio.bullets.totalGain"
+          : "mobilePortfolio.bullets.totalLoss",
+        {
+          value: formatCurrency(total),
+          pct: formatPercent(Math.abs(totalGainLossPercentage), 1),
+        },
+      ),
     );
 
     let goalAlignment: "good_fit" | "risky" | "misaligned" =
@@ -722,12 +739,14 @@ export default function PortfolioScreen() {
     if (maxSinglePct >= 40) {
       insightCards.push({
         id: "concentration",
-        title: "High Concentration Risk",
-        meaning: `${Math.round(maxSinglePct)}% of your portfolio is in one asset.`,
-        why: "A single holding dominating your portfolio means one bad event can wipe out significant value.",
+        title: t("mobilePortfolio.insights.concentration.title"),
+        meaning: t("mobilePortfolio.insights.concentration.meaning", {
+          pct: Math.round(maxSinglePct),
+        }),
+        why: t("mobilePortfolio.insights.concentration.why"),
         nextSteps: [
-          "Consider adding 2–3 more positions",
-          "Target no single holding above 25–30%",
+          t("mobilePortfolio.insights.concentration.step1"),
+          t("mobilePortfolio.insights.concentration.step2"),
         ],
         confidence: "high",
       });
@@ -736,12 +755,14 @@ export default function PortfolioScreen() {
     if (filteredEntries.length < 3) {
       insightCards.push({
         id: "diversification",
-        title: "Limited Diversification",
-        meaning: `You have ${filteredEntries.length} holding${filteredEntries.length === 1 ? "" : "s"} — portfolios typically benefit from more variety.`,
-        why: "Diversification reduces the impact of any single asset performing poorly.",
+        title: t("mobilePortfolio.insights.diversification.title"),
+        meaning: t("mobilePortfolio.insights.diversification.meaning", {
+          count: filteredEntries.length,
+        }),
+        why: t("mobilePortfolio.insights.diversification.why"),
         nextSteps: [
-          "Explore ETFs for instant diversification",
-          "Consider adding a different asset class",
+          t("mobilePortfolio.insights.diversification.step1"),
+          t("mobilePortfolio.insights.diversification.step2"),
         ],
         confidence: "medium",
       });
@@ -750,12 +771,14 @@ export default function PortfolioScreen() {
     if (cryptoPct >= 30 && total > 0) {
       insightCards.push({
         id: "volatility",
-        title: "Crypto Volatility Exposure",
-        meaning: `${Math.round(cryptoPct)}% of your portfolio is in crypto assets.`,
-        why: "Crypto can drop 50%+ in short periods — your portfolio will see larger swings.",
+        title: t("mobilePortfolio.insights.volatility.title"),
+        meaning: t("mobilePortfolio.insights.volatility.meaning", {
+          pct: Math.round(cryptoPct),
+        }),
+        why: t("mobilePortfolio.insights.volatility.why"),
         nextSteps: [
-          "Review your risk tolerance",
-          "Consider balancing with more stable assets",
+          t("mobilePortfolio.insights.volatility.step1"),
+          t("mobilePortfolio.insights.volatility.step2"),
         ],
         confidence: "high",
       });
@@ -764,12 +787,12 @@ export default function PortfolioScreen() {
     if (totalGainLossPercentage < -10) {
       insightCards.push({
         id: "drawdown",
-        title: "Portfolio in Drawdown",
-        meaning: "Your portfolio is currently down more than 10% from cost.",
-        why: "Drawdowns are normal, but reviewing fundamentals helps decide whether to hold or cut.",
+        title: t("mobilePortfolio.insights.drawdown.title"),
+        meaning: t("mobilePortfolio.insights.drawdown.meaning"),
+        why: t("mobilePortfolio.insights.drawdown.why"),
         nextSteps: [
-          "Revisit the thesis for your biggest losers",
-          "Avoid emotional selling — stick to your plan",
+          t("mobilePortfolio.insights.drawdown.step1"),
+          t("mobilePortfolio.insights.drawdown.step2"),
         ],
         confidence: "medium",
       });
@@ -778,12 +801,12 @@ export default function PortfolioScreen() {
     if (insightCards.length === 0) {
       insightCards.push({
         id: "healthy",
-        title: "Portfolio Looks Balanced",
-        meaning: "No major red flags detected in your current allocation.",
-        why: "A diversified, low-concentration portfolio weathers market swings better.",
+        title: t("mobilePortfolio.insights.healthy.title"),
+        meaning: t("mobilePortfolio.insights.healthy.meaning"),
+        why: t("mobilePortfolio.insights.healthy.why"),
         nextSteps: [
-          "Keep adding to your positions regularly",
-          "Review allocation every 3–6 months",
+          t("mobilePortfolio.insights.healthy.step1"),
+          t("mobilePortfolio.insights.healthy.step2"),
         ],
         confidence: "medium",
       });
@@ -791,11 +814,20 @@ export default function PortfolioScreen() {
 
     let nextAction: { type: "learn" | "adjust" | "explore"; label: string };
     if (riskLevel === "high" || filteredEntries.length === 1) {
-      nextAction = { type: "learn", label: "Learn about diversification →" };
+      nextAction = {
+        type: "learn",
+        label: t("mobilePortfolio.nextAction.learn"),
+      };
     } else if (riskLevel === "moderate" || maxSinglePct >= 40) {
-      nextAction = { type: "adjust", label: "Consider rebalancing →" };
+      nextAction = {
+        type: "adjust",
+        label: t("mobilePortfolio.nextAction.adjust"),
+      };
     } else {
-      nextAction = { type: "explore", label: "Explore more assets →" };
+      nextAction = {
+        type: "explore",
+        label: t("mobilePortfolio.nextAction.explore"),
+      };
     }
 
     return {
@@ -807,7 +839,7 @@ export default function PortfolioScreen() {
       insightCards: insightCards.slice(0, 5),
       confidence: "medium",
     };
-  }, [filteredSummary, filteredEntries, totalGainLossPercentage]);
+  }, [filteredSummary, filteredEntries, totalGainLossPercentage, t]);
 
   // ── AI explanation ────────────────────────────────────────────────────────
 
@@ -860,31 +892,37 @@ export default function PortfolioScreen() {
       setAiText(response);
     } catch (e) {
       logDevError("tools/portfolio/ai-tutor", e);
-      setAiError(
-        "Could not generate AI explanation right now. Please try again.",
-      );
+      setAiError(t("mobilePortfolio.ai.error"));
     } finally {
       setAiLoading(false);
     }
-  }, [filteredEntries, filteredSummary, totalGainLossPercentage]);
+  }, [filteredEntries, filteredSummary, totalGainLossPercentage, t]);
 
   // ── Share / Export ────────────────────────────────────────────────────────
 
   const handleShare = useCallback(async () => {
     if (!filteredSummary || filteredEntries.length === 0) return;
     const lines = [
-      "📊 My Portfolio Summary",
-      `Total Value: ${formatCurrency(filteredSummary.total_value)}`,
-      `Total Gain/Loss: ${filteredSummary.total_gain_loss >= 0 ? "+" : ""}${formatCurrency(filteredSummary.total_gain_loss)} (${formatPercent(totalGainLossPercentage, 1)})`,
+      `📊 ${t("mobilePortfolio.share.heading")}`,
+      t("mobilePortfolio.share.totalValue", {
+        value: formatCurrency(filteredSummary.total_value),
+      }),
+      t("mobilePortfolio.share.totalGainLoss", {
+        value: `${filteredSummary.total_gain_loss >= 0 ? "+" : ""}${formatCurrency(filteredSummary.total_gain_loss)}`,
+        pct: formatPercent(totalGainLossPercentage, 1),
+      }),
       "",
-      "Holdings:",
+      t("mobilePortfolio.share.holdings"),
       ...filteredEntries.map(
         (e) =>
-          `• ${e.symbol.toUpperCase()} (${e.asset_type}) — ${e.quantity} × ${formatCurrency(e.purchase_price)}${e.current_value ? ` → ${formatCurrency(e.current_value)}` : ""}`,
+          `• ${e.symbol.toUpperCase()} (${t(`mobilePortfolio.assetType.${e.asset_type}`, { defaultValue: e.asset_type }).toLowerCase()}) — ${e.quantity} × ${formatCurrency(e.purchase_price)}${e.current_value ? ` → ${formatCurrency(e.current_value)}` : ""}`,
       ),
     ];
-    await Share.share({ message: lines.join("\n"), title: "My Portfolio" });
-  }, [filteredSummary, filteredEntries, totalGainLossPercentage]);
+    await Share.share({
+      message: lines.join("\n"),
+      title: t("mobilePortfolio.share.title"),
+    });
+  }, [filteredSummary, filteredEntries, totalGainLossPercentage, t]);
 
   // ── Render ────────────────────────────────────────────────────────────────
 
@@ -901,7 +939,7 @@ export default function PortfolioScreen() {
       <>
         <Stack.Screen
           options={{
-            title: "Portfolio Analyzer",
+            title: t("tools.entries.portfolio.title"),
             headerStyle: { backgroundColor: c.bg },
             headerTintColor: c.text,
             headerTitleStyle: {
@@ -922,7 +960,7 @@ export default function PortfolioScreen() {
       <Stack.Screen
         options={
           {
-            title: "Portfolio Analyzer",
+            title: t("tools.entries.portfolio.title"),
             headerStyle: { backgroundColor: c.bg },
             headerTintColor: c.text,
             headerTitleStyle: {
@@ -949,7 +987,7 @@ export default function PortfolioScreen() {
                   void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                   setAddSheetOpen(true);
                 }}
-                accessibilityLabel="Add holding"
+                accessibilityLabel={t("mobilePortfolio.add.a11y")}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 style={({ pressed }) => ({
                   padding: 4,
@@ -1028,14 +1066,14 @@ export default function PortfolioScreen() {
                       { color: mode === m ? "#fff" : c.textMuted },
                     ]}
                   >
-                    {m === "real" ? "Real" : "Virtual"}
+                    {t(`mobilePortfolio.mode.${m}`)}
                   </Text>
                 </Pressable>
               ))}
             </View>
             {mode === "virtual" && virtualBalance !== null && (
               <Text style={[styles.balanceText, { color: c.textMuted }]}>
-                Virtual cash:{" "}
+                {t("mobilePortfolio.virtualCash")}{" "}
                 <Text style={{ color: c.text, fontWeight: "700" }}>
                   {formatCurrency(virtualBalance)}
                 </Text>
@@ -1081,7 +1119,7 @@ export default function PortfolioScreen() {
                   ]}
                 >
                   <Text style={[styles.sectionTitle, { color: c.text }]}>
-                    Asset Allocation
+                    {t("mobilePortfolio.assetAllocation")}
                   </Text>
                   {filteredSummary && (
                     <PortfolioPieChart summary={filteredSummary} size={220} />
@@ -1093,10 +1131,11 @@ export default function PortfolioScreen() {
                     {allocationEntries.map(([type, value], i) => (
                       <AllocationBar
                         key={type}
-                        label={
-                          type.charAt(0).toUpperCase() +
-                          type.slice(1).replace("_", " ")
-                        }
+                        label={t(`mobilePortfolio.allocationType.${type}`, {
+                          defaultValue:
+                            type.charAt(0).toUpperCase() +
+                            type.slice(1).replace("_", " "),
+                        })}
                         value={Number(value)}
                         total={filteredSummary?.total_value ?? 0}
                         color={PIE_COLORS[i % PIE_COLORS.length]}
@@ -1120,7 +1159,7 @@ export default function PortfolioScreen() {
                 ]}
               >
                 <Text style={[styles.sectionTitle, { color: c.text }]}>
-                  Portfolio Insight
+                  {t("mobilePortfolio.insight.title")}
                 </Text>
 
                 {/* Badges row */}
@@ -1130,7 +1169,7 @@ export default function PortfolioScreen() {
                       style={[styles.badge, { backgroundColor: riskCfg.bg }]}
                     >
                       <Text style={[styles.badgeText, { color: riskCfg.text }]}>
-                        {riskCfg.label}
+                        {t(riskCfg.labelKey)}
                       </Text>
                     </View>
                   )}
@@ -1141,7 +1180,7 @@ export default function PortfolioScreen() {
                       <Text
                         style={[styles.badgeText, { color: alignCfg.text }]}
                       >
-                        {alignCfg.label}
+                        {t(alignCfg.labelKey)}
                       </Text>
                     </View>
                   )}
@@ -1149,7 +1188,7 @@ export default function PortfolioScreen() {
                     style={[styles.badge, { backgroundColor: c.surfaceOffset }]}
                   >
                     <Text style={[styles.badgeText, { color: c.textMuted }]}>
-                      {insight.confidence} confidence
+                      {t(`mobilePortfolio.confidence.${insight.confidence}`)}
                     </Text>
                   </View>
                 </View>
@@ -1158,29 +1197,30 @@ export default function PortfolioScreen() {
                 <View style={styles.insightGrid}>
                   <View style={styles.insightCell}>
                     <Text style={[styles.insightLabel, { color: c.textMuted }]}>
-                      Is it risky?
+                      {t("mobilePortfolio.insight.isRisky")}
                     </Text>
                     <Text style={[styles.insightValue, { color: c.text }]}>
                       {insight.riskLevel === "low"
-                        ? "Risk looks reasonable"
+                        ? t("mobilePortfolio.insight.riskLow")
                         : insight.riskLevel === "moderate"
-                          ? "Some concentration risk"
-                          : "High risk — diversify"}
+                          ? t("mobilePortfolio.insight.riskModerate")
+                          : t("mobilePortfolio.insight.riskHigh")}
                     </Text>
                   </View>
                   <View style={styles.insightCell}>
                     <Text style={[styles.insightLabel, { color: c.textMuted }]}>
-                      Biggest issue
+                      {t("mobilePortfolio.insight.biggestIssue")}
                     </Text>
                     <Text style={[styles.insightValue, { color: c.text }]}>
-                      {insight.biggestProblem ?? "Nothing major detected"}
+                      {insight.biggestProblem ??
+                        t("mobilePortfolio.insight.nothingMajor")}
                     </Text>
                   </View>
                 </View>
 
                 {/* Summary bullets */}
                 <Text style={[styles.insightLabel, { color: c.textMuted }]}>
-                  In plain English
+                  {t("tools.portfolio.inPlainEnglish")}
                 </Text>
                 <View style={styles.bulletList}>
                   {insight.summaryBullets.map((b, i) => (
@@ -1205,7 +1245,7 @@ export default function PortfolioScreen() {
                     { color: c.textMuted, marginTop: spacing.sm },
                   ]}
                 >
-                  Insights you can act on
+                  {t("mobilePortfolio.insight.actOn")}
                 </Text>
                 <ScrollView
                   horizontal
@@ -1229,7 +1269,7 @@ export default function PortfolioScreen() {
                     ]}
                   >
                     <Text style={[styles.aiBtnText, { color: c.text }]}>
-                      What does this mean for me?
+                      {t("mobilePortfolio.ai.cta")}
                     </Text>
                   </Pressable>
 
@@ -1256,12 +1296,13 @@ export default function PortfolioScreen() {
             {filteredEntries.length > 0 && (
               <View style={styles.holdingsHeader}>
                 <Text style={[styles.sectionTitle, { color: c.text }]}>
-                  Holdings
+                  {t("mobilePortfolio.holdings")}
                 </Text>
                 <View style={styles.holdingsActions}>
                   <Text style={[styles.holdingsCount, { color: c.textMuted }]}>
-                    {filteredEntries.length}{" "}
-                    {filteredEntries.length === 1 ? "entry" : "entries"}
+                    {t("mobilePortfolio.entries", {
+                      count: filteredEntries.length,
+                    })}
                   </Text>
                   <Pressable
                     onPress={() => {
@@ -1271,10 +1312,12 @@ export default function PortfolioScreen() {
                       styles.shareBtn,
                       { opacity: pressed ? 0.6 : 1 },
                     ]}
-                    accessibilityLabel="Share portfolio summary"
+                    accessibilityLabel={t("mobilePortfolio.share.a11y")}
                   >
-                    <Text style={[styles.shareBtnText, { color: c.primary }]}>
-                      Share
+                    <Text
+                      style={[styles.shareBtnText, { color: c.primaryText }]}
+                    >
+                      {t("mobilePortfolio.share.button")}
                     </Text>
                   </Pressable>
                 </View>
@@ -1323,7 +1366,7 @@ export default function PortfolioScreen() {
         >
           <Text style={xpBannerStyles.emoji}>⚡</Text>
           <Text style={[xpBannerStyles.text, { color: c.text }]}>
-            +{xpBanner} XP — First Investor!
+            {t("mobilePortfolio.firstInvestorBanner", { xp: xpBanner })}
           </Text>
           <Text style={xpBannerStyles.badge}>🥉</Text>
         </View>

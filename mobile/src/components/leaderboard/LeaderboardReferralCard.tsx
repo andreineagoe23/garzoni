@@ -96,7 +96,7 @@ export default function LeaderboardReferralCard({ referralCode }: Props) {
             {earnedCode}
           </Text>
           <Pressable onPress={openWebCheckout}>
-            <Text style={[styles.redeemLink, { color: c.primary }]}>
+            <Text style={[styles.redeemLink, { color: c.primaryText }]}>
               {t("profile.referral.redeemAtCheckout")}
             </Text>
           </Pressable>

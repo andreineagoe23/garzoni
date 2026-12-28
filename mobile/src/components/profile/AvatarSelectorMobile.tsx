@@ -295,7 +295,8 @@ export default function AvatarSelectorMobile({
                         style={[
                           styles.styleChipText,
                           {
-                            color: selectedStyle === s.id ? c.primary : c.text,
+                            color:
+                              selectedStyle === s.id ? c.primaryText : c.text,
                           },
                         ]}
                       >
@@ -310,7 +311,7 @@ export default function AvatarSelectorMobile({
                     {t("profile.avatarSelector.quickOptions")}
                   </Text>
                   <Pressable onPress={() => setSeed(randomSeed())}>
-                    <Text style={[styles.randomize, { color: c.primary }]}>
+                    <Text style={[styles.randomize, { color: c.primaryText }]}>
                       {t("profile.avatarSelector.randomize")}
                     </Text>
                   </Pressable>

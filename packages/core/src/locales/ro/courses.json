@@ -13,7 +13,6 @@
     "courseCompleteMascot": "Ai reușit! Ești gata pentru quiz?",
     "nextCourse": "Următorul curs",
     "continueJourney": "Continuă parcursul",
-    "firstLessonUnlockCta": "Păstrează-ți seria — deblochează tot",
     "takeQuiz": "Fă quiz-ul cursului",
     "draftHidden": "Ciornă - ascuns de la elevi",
     "addSection": "Adaugă secțiune",
@@ -95,7 +94,26 @@
     "aiHelpHintLabel": "Indiciu",
     "aiHelpGenericHint": "Mai citește o dată cerința — un detaliu contează.",
     "aiHelpContinue": "Am înțeles, continuă",
-    "aiHelpDismissAria": "Închide acest ajutor și continuă exercițiul"
+    "aiHelpDismissAria": "Închide acest ajutor și continuă exercițiul",
+    "skipQuestion": "Omite",
+    "openQuestionsLessonTitle": "Înainte să mergi mai departe",
+    "openQuestionsCourseTitle": "Aproape gata",
+    "openQuestionsBody_one": "Ai sărit peste {{count}} întrebare. Răspunde la ea ca să termini.",
+    "openQuestionsBody_few": "Ai sărit peste {{count}} întrebări. Răspunde la ele ca să termini.",
+    "openQuestionsBody_other": "Ai sărit peste {{count}} de întrebări. Răspunde la ele ca să termini.",
+    "openQuestionsAnswer": "Răspunde acum",
+    "openQuestionsLeave": "Las pe mai târziu",
+    "totalXp": "Ai {{xp}} XP în total.",
+    "readingTitle": "Citire",
+    "textSize": "Mărimea textului",
+    "focusMode": "Focus",
+    "showControls": "Arată butoanele",
+    "textSmall": "Mic",
+    "textDefault": "Normal",
+    "textLarge": "Mare",
+    "readingDone": "Gata",
+    "waitForHeart": "Aștept",
+    "videoFailed": "Videoclipul nu a putut fi redat."
   },
   "quiz": {
     "loading": "Se încarcă quiz-ul...",
@@ -138,9 +156,10 @@
     "customPath": "Traseu personalizat",
     "noCoursesInPath": "Nu există încă cursuri în acest traseu.",
     "lesson_one": "{{count}} lecție",
-    "lesson_other": "{{count}} lecții",
+    "lesson_other": "{{count}} de lecții",
     "viewDetails": "Vezi detalii →",
-    "lesson": "Lecție"
+    "lesson": "Lecție",
+    "lesson_few": "{{count}} lecții"
   },
   "editor": {
     "loadFailed": "Nu s-a putut încărca editorul.",

@@ -214,13 +214,15 @@ export default function PersonalizedPathContentMobile({
   if (!isAuthenticated) {
     return (
       <GlassCard padding="md" style={{ gap: spacing.md }}>
-        <Text style={{ color: c.textMuted }}>Sign in to view your path.</Text>
+        <Text style={{ color: c.textMuted }}>
+          {t("mobileUi.path.signInPrompt")}
+        </Text>
         <GlassButton
           variant="primary"
           size="sm"
           onPress={() => router.push(href("/(auth)/login"))}
         >
-          Sign in
+          {t("mobileUi.path.signIn")}
         </GlassButton>
       </GlassCard>
     );
@@ -294,7 +296,7 @@ export default function PersonalizedPathContentMobile({
     <View style={{ gap: spacing.lg }}>
       {coachBriefQuery.data?.brief ? (
         <GlassCard padding="md" style={{ gap: spacing.xs }}>
-          <Text style={[styles.kicker, { color: c.primary }]}>
+          <Text style={[styles.kicker, { color: c.primaryText }]}>
             {t("coachBrief.title", "Your Weekly Coach Brief")}
           </Text>
           <Text style={[styles.reason, { color: c.text }]}>
@@ -356,9 +358,9 @@ export default function PersonalizedPathContentMobile({
                     <MaterialCommunityIcons
                       name={courseIconName(heroCourse.path_title)}
                       size={14}
-                      color={c.primary}
+                      color={c.primaryText}
                     />
-                    <Text style={[styles.pillText, { color: c.primary }]}>
+                    <Text style={[styles.pillText, { color: c.primaryText }]}>
                       {heroCourse.path_title || t("personalizedPath.pathLabel")}
                     </Text>
                   </View>
@@ -407,7 +409,9 @@ export default function PersonalizedPathContentMobile({
                       { backgroundColor: `${c.bg}99` },
                     ]}
                   >
-                    <Text style={[styles.lockedLabel, { color: c.primary }]}>
+                    <Text
+                      style={[styles.lockedLabel, { color: c.primaryText }]}
+                    >
                       {t("personalizedPath.locked")}
                     </Text>
                   </View>
@@ -437,10 +441,10 @@ export default function PersonalizedPathContentMobile({
         const percent = metrics.percent;
         const focusHint =
           percent < 30
-            ? "Focus on first two sections to build momentum."
+            ? t("mobileUi.path.focusStart")
             : percent < 70
-              ? "You are midway - complete remaining sections to unlock mastery."
-              : "Almost done - finish the last section and review queue.";
+              ? t("mobileUi.path.focusMid")
+              : t("mobileUi.path.focusEnd");
         const starterTasks = Array.isArray(course.starter_tasks)
           ? course.starter_tasks.slice(0, 2)
           : [];
@@ -458,7 +462,7 @@ export default function PersonalizedPathContentMobile({
                 <MaterialCommunityIcons
                   name={courseIconName(course.path_title)}
                   size={14}
-                  color={c.primary}
+                  color={c.primaryText}
                 />
               </View>
             </View>
@@ -496,7 +500,7 @@ export default function PersonalizedPathContentMobile({
                         })}
                   </Text>
                   {course.next_lesson_title ? (
-                    <Text style={[styles.nextLesson, { color: c.primary }]}>
+                    <Text style={[styles.nextLesson, { color: c.primaryText }]}>
                       {t("personalizedPath.nextLesson", {
                         title: course.next_lesson_title,
                       })}
@@ -584,7 +588,7 @@ export default function PersonalizedPathContentMobile({
               not_started: c.textMuted,
               attempted: c.accent,
               familiar: "#3b82f6",
-              proficient: c.primary,
+              proficient: c.primaryText,
               mastered: c.success,
             };
             const bandBg: Record<string, string> = {
@@ -697,7 +701,7 @@ export default function PersonalizedPathContentMobile({
             onPress={() =>
               router.push(href("/onboarding?reason=personalized_path"))
             }
-            style={{ color: c.primary, fontWeight: "700" }}
+            style={{ color: c.primaryText, fontWeight: "700" }}
           >
             {t("personalizedPath.updatePreferences")}
           </Text>

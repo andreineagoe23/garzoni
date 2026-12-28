@@ -1,4 +1,5 @@
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { href } from "../../navigation/href";
 import { useThemeColors } from "../../theme/ThemeContext";
@@ -11,6 +12,7 @@ type Props = {
 
 export default function PlusBottomSheet({ visible, onClose }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const router = useRouter();
 
   function goToSubscription() {
@@ -35,20 +37,21 @@ export default function PlusBottomSheet({ visible, onClose }: Props) {
         ]}
       >
         <View style={styles.handle} />
-        <Text style={[styles.title, { color: c.text }]}>Plus Feature</Text>
+        <Text style={[styles.title, { color: c.text }]}>
+          {t("mobileTools.plusSheet.title")}
+        </Text>
         <Text style={[styles.body, { color: c.textMuted }]}>
-          This tool is included in the Plus and Pro plans.{"\n"}
-          Manage your subscription in your account settings.
+          {t("mobileTools.plusSheet.body")}
         </Text>
         <Pressable
           style={[styles.btnPrimary, { backgroundColor: c.primary }]}
           onPress={goToSubscription}
         >
-          <Text style={styles.btnPrimaryText}>View Plans</Text>
+          <Text style={styles.btnPrimaryText}>{t("onboarding.viewPlans")}</Text>
         </Pressable>
         <Pressable style={styles.btnSecondary} onPress={onClose}>
           <Text style={[styles.btnSecondaryText, { color: c.textMuted }]}>
-            Got it
+            {t("mobileTools.plusSheet.dismiss")}
           </Text>
         </Pressable>
       </View>

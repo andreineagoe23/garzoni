@@ -12,6 +12,7 @@ import Animated, { SlideInDown, SlideOutDown } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import Constants from "expo-constants";
 import Toast from "react-native-toast-message";
+import { useTranslation } from "react-i18next";
 import { useMutation } from "@tanstack/react-query";
 import { submitFeedback } from "@garzoni/core";
 import GlassButton from "../ui/GlassButton";
@@ -39,6 +40,7 @@ export default function ShakeFeedbackModal({
   userEmail,
   onDismiss,
 }: Props) {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
   const [message, setMessage] = useState("");
 
@@ -55,8 +57,8 @@ export default function ShakeFeedbackModal({
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       Toast.show({
         type: "success",
-        text1: "Feedback sent!",
-        text2: "Thanks — we'll look into it.",
+        text1: t("mobileUi.shake.sentTitle"),
+        text2: t("mobileUi.shake.sentBody"),
       });
       setMessage("");
       onDismiss();
@@ -65,8 +67,8 @@ export default function ShakeFeedbackModal({
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       Toast.show({
         type: "error",
-        text1: "Couldn't send",
-        text2: "Try again in a moment.",
+        text1: t("mobileUi.shake.failedTitle"),
+        text2: t("mobileUi.shake.failedBody"),
       });
     },
   });
@@ -108,10 +110,10 @@ export default function ShakeFeedbackModal({
                 showsVerticalScrollIndicator={false}
               >
                 <Text style={[styles.title, { color: c.text }]}>
-                  🐛 Found a bug?
+                  {t("mobileUi.shake.title")}
                 </Text>
                 <Text style={[styles.body, { color: c.textMuted }]}>
-                  Tell us what happened. Device info is attached automatically.
+                  {t("mobileUi.shake.body")}
                 </Text>
 
                 <TextInput
@@ -123,7 +125,7 @@ export default function ShakeFeedbackModal({
                       backgroundColor: c.surfaceOffset,
                     },
                   ]}
-                  placeholder="Describe the bug or idea…"
+                  placeholder={t("mobileUi.shake.placeholder")}
                   placeholderTextColor={c.textMuted}
                   value={message}
                   onChangeText={setMessage}
@@ -138,7 +140,9 @@ export default function ShakeFeedbackModal({
                   style={{ marginTop: spacing.md }}
                   disabled={!canSubmit}
                 >
-                  {mutation.isPending ? "Sending…" : "Send Report"}
+                  {mutation.isPending
+                    ? t("mobileUi.shake.sending")
+                    : t("mobileUi.shake.send")}
                 </GlassButton>
 
                 <Pressable
@@ -146,7 +150,7 @@ export default function ShakeFeedbackModal({
                   style={{ marginTop: spacing.md }}
                 >
                   <Text style={[styles.dismiss, { color: c.textMuted }]}>
-                    Cancel
+                    {t("common.cancel")}
                   </Text>
                 </Pressable>
               </KeyboardAwareScrollView>

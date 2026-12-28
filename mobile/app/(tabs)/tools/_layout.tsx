@@ -35,18 +35,21 @@ export default function ToolsStackLayout() {
             title: t("nav.tools"),
           }}
         />
-        <Stack.Screen name="personal-cfo" options={{ title: "Personal CFO" }} />
+        <Stack.Screen
+          name="personal-cfo"
+          options={{ title: t("tools.entries.personal-cfo.title") }}
+        />
         <Stack.Screen
           name="personal-cfo-coach"
           options={{ headerShown: false, presentation: "modal" }}
         />
         <Stack.Screen
           name="budget-planner"
-          options={{ title: "Budget & Spending" }}
+          options={{ title: t("tools.entries.budget-planner.title") }}
         />
         <Stack.Screen
           name="statement-import"
-          options={{ title: "Statement Import" }}
+          options={{ title: t("tools.entries.statement-import.title") }}
         />
         <Stack.Screen
           name="receipt-scan"
@@ -55,22 +58,28 @@ export default function ToolsStackLayout() {
         />
         <Stack.Screen
           name="portfolio"
-          options={{ title: "Portfolio Analyzer" }}
+          options={{ title: t("tools.entries.portfolio.title") }}
         />
         <Stack.Screen
           name="reality-check"
-          options={{ title: "Goals Reality Check" }}
+          options={{ title: t("mobileTools.titles.realityCheck") }}
         />
         <Stack.Screen
           name="calendar"
-          options={{ title: "Economic Calendar" }}
+          options={{ title: t("tools.entries.calendar.title") }}
         />
-        <Stack.Screen name="next-steps" options={{ title: "Next Steps" }} />
+        <Stack.Screen
+          name="next-steps"
+          options={{ title: t("mobileTools.titles.nextSteps") }}
+        />
         <Stack.Screen
           name="market-explorer"
-          options={{ title: "Market Explorer" }}
+          options={{ title: t("tools.entries.market-explorer.title") }}
         />
-        <Stack.Screen name="[tool]" options={{ title: "Tool" }} />
+        <Stack.Screen
+          name="[tool]"
+          options={{ title: t("mobileTools.titles.tool") }}
+        />
       </Stack>
 
       {switcher}

@@ -14,6 +14,7 @@ import {
   ActionSheetIOS,
 } from "react-native";
 import * as Haptics from "expo-haptics";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import {
@@ -85,6 +86,7 @@ export function AddEntrySheet({
   prefill = null,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const queryClient = useQueryClient();
   const translateY = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
   const scrollRef = useRef<ScrollView>(null);
@@ -245,22 +247,25 @@ export function AddEntrySheet({
               : { ...prev, purchase_price: String(price) },
           );
         } else {
-          setLookupError("Price not found for that symbol");
+          setLookupError(t("mobilePortfolio.add.errors.priceNotFound"));
         }
       } catch {
-        setLookupError("Could not fetch price");
+        setLookupError(t("mobilePortfolio.add.errors.priceFetch"));
       } finally {
         setLookupLoading(false);
       }
     },
-    [queryClient],
+    [queryClient, t],
   );
 
   const handleAssetTypePicker = useCallback(() => {
-    const options = ASSET_TYPES.map((t) => t.label);
+    const options = ASSET_TYPES.map((a) => t(a.labelKey));
     if (Platform.OS === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
-        { options: [...options, "Cancel"], cancelButtonIndex: options.length },
+        {
+          options: [...options, t("common.cancel")],
+          cancelButtonIndex: options.length,
+        },
         (idx) => {
           if (idx < options.length) {
             setForm((prev) => ({
@@ -272,12 +277,12 @@ export function AddEntrySheet({
       );
     }
     // Android: inline buttons used (see picker row below)
-  }, []);
+  }, [t]);
 
   const handleLookupPrice = useCallback(async () => {
     const symbol = form.symbol.trim();
     if (!symbol) {
-      setLookupError("Enter a symbol first");
+      setLookupError(t("mobilePortfolio.add.errors.enterSymbol"));
       return;
     }
     setLookupLoading(true);
@@ -311,19 +316,19 @@ export function AddEntrySheet({
           setSelectedCoingeckoId(inferredCryptoId);
         }
       } else {
-        setLookupError("Price not found for that symbol");
+        setLookupError(t("mobilePortfolio.add.errors.priceNotFound"));
       }
     } catch {
-      setLookupError("Could not fetch price");
+      setLookupError(t("mobilePortfolio.add.errors.priceFetch"));
     } finally {
       setLookupLoading(false);
     }
-  }, [form.symbol, form.asset_type, selectedCoingeckoId, queryClient]);
+  }, [form.symbol, form.asset_type, selectedCoingeckoId, queryClient, t]);
 
   const handleLookupPriceFresh = useCallback(async () => {
     const symbol = form.symbol.trim();
     if (!symbol) {
-      setLookupError("Enter a symbol first");
+      setLookupError(t("mobilePortfolio.add.errors.enterSymbol"));
       return;
     }
     setLookupLoading(true);
@@ -351,27 +356,27 @@ export function AddEntrySheet({
         }));
         if (inferredCryptoId) setSelectedCoingeckoId(inferredCryptoId);
       } else {
-        setLookupError("Price not found for that symbol");
+        setLookupError(t("mobilePortfolio.add.errors.priceNotFound"));
       }
     } catch {
-      setLookupError("Could not fetch price");
+      setLookupError(t("mobilePortfolio.add.errors.priceFetch"));
     } finally {
       setLookupLoading(false);
     }
-  }, [form.symbol, form.asset_type, selectedCoingeckoId, queryClient]);
+  }, [form.symbol, form.asset_type, selectedCoingeckoId, queryClient, t]);
 
   const handleSubmit = useCallback(async () => {
     if (!form.symbol.trim() || !form.quantity || !form.purchase_price) {
-      setSubmitError("Symbol, quantity, and purchase price are required");
+      setSubmitError(t("mobilePortfolio.add.errors.required"));
       return;
     }
     const dateInput = form.purchase_date.trim();
     if (!isValidIsoDate(dateInput)) {
-      setSubmitError("Purchase date must be valid and use YYYY-MM-DD format");
+      setSubmitError(t("mobilePortfolio.add.errors.dateFormat"));
       return;
     }
     if (isFutureIsoDate(dateInput)) {
-      setSubmitError("Purchase date cannot be in the future");
+      setSubmitError(t("mobilePortfolio.add.errors.dateFuture"));
       return;
     }
     setSubmitting(true);
@@ -412,14 +417,24 @@ export function AddEntrySheet({
       if (xpGained > 0) onFirstTrade?.(xpGained);
     } catch (err: any) {
       const msg = err?.response?.data?.message || err?.response?.data?.error;
-      setSubmitError(msg || "Failed to add entry");
+      setSubmitError(msg || t("mobilePortfolio.add.errors.failed"));
     } finally {
       setSubmitting(false);
     }
-  }, [form, isPaperTrade, onAdded, onClose, onFirstTrade, selectedCoingeckoId]);
+  }, [
+    form,
+    isPaperTrade,
+    onAdded,
+    onClose,
+    onFirstTrade,
+    selectedCoingeckoId,
+    t,
+  ]);
 
-  const currentAssetLabel =
-    ASSET_TYPES.find((t) => t.value === form.asset_type)?.label ?? "Stock";
+  const currentAssetLabel = t(
+    ASSET_TYPES.find((a) => a.value === form.asset_type)?.labelKey ??
+      "mobilePortfolio.assetType.stock",
+  );
 
   return (
     <Modal
@@ -446,7 +461,7 @@ export function AddEntrySheet({
         <View
           style={styles.handleArea}
           {...sheetPanHandlers}
-          accessibilityLabel="Resize sheet"
+          accessibilityLabel={t("mobilePortfolio.add.resize")}
         >
           <View style={[styles.handle, { backgroundColor: c.border }]} />
         </View>
@@ -461,11 +476,11 @@ export function AddEntrySheet({
             showsVerticalScrollIndicator={false}
           >
             <Text style={[styles.sheetTitle, { color: c.text }]}>
-              Add Holding
+              {t("mobilePortfolio.add.title")}
             </Text>
 
             {/* Asset type — iOS ActionSheet / Android inline */}
-            <FieldLabel label="Asset Type">
+            <FieldLabel label={t("mobilePortfolio.add.assetType")}>
               {Platform.OS === "ios" ? (
                 <Pressable
                   onPress={handleAssetTypePicker}
@@ -488,21 +503,21 @@ export function AddEntrySheet({
                   showsHorizontalScrollIndicator={false}
                   style={styles.chipScroll}
                 >
-                  {ASSET_TYPES.map((t) => (
+                  {ASSET_TYPES.map((a) => (
                     <Pressable
-                      key={t.value}
+                      key={a.value}
                       onPress={() =>
-                        setForm((prev) => ({ ...prev, asset_type: t.value }))
+                        setForm((prev) => ({ ...prev, asset_type: a.value }))
                       }
                       style={[
                         styles.chip,
                         {
                           backgroundColor:
-                            form.asset_type === t.value
+                            form.asset_type === a.value
                               ? c.primary
                               : c.surfaceOffset,
                           borderColor:
-                            form.asset_type === t.value ? c.primary : c.border,
+                            form.asset_type === a.value ? c.primary : c.border,
                         },
                       ]}
                     >
@@ -511,13 +526,13 @@ export function AddEntrySheet({
                           styles.chipText,
                           {
                             color:
-                              form.asset_type === t.value
+                              form.asset_type === a.value
                                 ? c.textOnPrimary
                                 : c.textMuted,
                           },
                         ]}
                       >
-                        {t.label}
+                        {t(a.labelKey)}
                       </Text>
                     </Pressable>
                   ))}
@@ -526,7 +541,7 @@ export function AddEntrySheet({
             </FieldLabel>
 
             {/* Symbol + autocomplete */}
-            <FieldLabel label="Symbol">
+            <FieldLabel label={t("mobilePortfolio.add.symbol")}>
               <View style={styles.symbolRow}>
                 <TextInput
                   style={[
@@ -538,7 +553,7 @@ export function AddEntrySheet({
                       color: c.text,
                     },
                   ]}
-                  placeholder="Search Apple, BTC, TSLA…"
+                  placeholder={t("mobilePortfolio.add.symbolPlaceholder")}
                   placeholderTextColor={c.textFaint}
                   value={symbolQuery}
                   onChangeText={handleSymbolQueryChange}
@@ -567,7 +582,7 @@ export function AddEntrySheet({
                   <Text
                     style={[styles.lookupBtnText, { color: c.textOnPrimary }]}
                   >
-                    {lookupLoading ? "…" : "Get Price"}
+                    {lookupLoading ? "…" : t("mobilePortfolio.add.getPrice")}
                   </Text>
                 </Pressable>
               </View>
@@ -580,7 +595,7 @@ export function AddEntrySheet({
                 >
                   {symbolSearchLoading && (
                     <Text style={[styles.dropdownHint, { color: c.textMuted }]}>
-                      Searching…
+                      {t("mobilePortfolio.add.searching")}
                     </Text>
                   )}
                   {symbolResults.map((asset, idx) => (
@@ -616,9 +631,14 @@ export function AddEntrySheet({
                         ]}
                       >
                         <Text
-                          style={[styles.typeBadgeText, { color: c.primary }]}
+                          style={[
+                            styles.typeBadgeText,
+                            { color: c.primaryText },
+                          ]}
                         >
-                          {asset.type.toUpperCase()}
+                          {t(`mobilePortfolio.assetType.${asset.type}`, {
+                            defaultValue: asset.type,
+                          }).toUpperCase()}
                         </Text>
                       </View>
                     </Pressable>
@@ -648,22 +668,27 @@ export function AddEntrySheet({
                     ]}
                   >
                     <Text
-                      style={[styles.freshQuoteLinkText, { color: c.primary }]}
+                      style={[
+                        styles.freshQuoteLinkText,
+                        { color: c.primaryText },
+                      ]}
                     >
-                      Fetch fresh quote
+                      {t("mobilePortfolio.add.freshQuote")}
                     </Text>
                   </Pressable>
                 </View>
               )}
               {lookupPrice != null && !lookupError && (
                 <Text style={[styles.fieldHint, { color: c.textMuted }]}>
-                  Live price: {formatCurrency(lookupPrice)}
+                  {t("mobilePortfolio.add.livePrice", {
+                    price: formatCurrency(lookupPrice),
+                  })}
                 </Text>
               )}
             </FieldLabel>
 
             {/* Quantity */}
-            <FieldLabel label="Quantity">
+            <FieldLabel label={t("mobilePortfolio.add.quantity")}>
               <TextInput
                 style={[
                   styles.input,
@@ -673,7 +698,7 @@ export function AddEntrySheet({
                     color: c.text,
                   },
                 ]}
-                placeholder="e.g. 10"
+                placeholder={t("mobilePortfolio.add.quantityPlaceholder")}
                 placeholderTextColor={c.textFaint}
                 value={form.quantity}
                 onChangeText={(v) =>
@@ -689,7 +714,7 @@ export function AddEntrySheet({
             </FieldLabel>
 
             {/* Purchase Price */}
-            <FieldLabel label="Purchase Price (USD)">
+            <FieldLabel label={t("mobilePortfolio.add.price")}>
               <TextInput
                 style={[
                   styles.input,
@@ -699,7 +724,7 @@ export function AddEntrySheet({
                     color: c.text,
                   },
                 ]}
-                placeholder="e.g. 185.00"
+                placeholder={t("mobilePortfolio.add.pricePlaceholder")}
                 placeholderTextColor={c.textFaint}
                 value={form.purchase_price}
                 onChangeText={(v) =>
@@ -713,13 +738,12 @@ export function AddEntrySheet({
                 onFocus={scrollFocusedFieldIntoView}
               />
               <Text style={[styles.fieldHint, { color: c.textMuted }]}>
-                This is your buy price (cost basis). "Get Price" does not
-                overwrite it once you edit it.
+                {t("mobilePortfolio.add.priceHint")}
               </Text>
             </FieldLabel>
 
             {/* Purchase Date */}
-            <FieldLabel label="Purchase Date (YYYY-MM-DD)">
+            <FieldLabel label={t("mobilePortfolio.add.date")}>
               <TextInput
                 style={[
                   styles.input,
@@ -741,7 +765,7 @@ export function AddEntrySheet({
                 onFocus={scrollFocusedFieldIntoView}
               />
               <Text style={[styles.fieldHint, { color: c.textMuted }]}>
-                Profit/Loss is computed from your buy price until now.
+                {t("mobilePortfolio.add.dateHint")}
               </Text>
             </FieldLabel>
 
@@ -771,10 +795,12 @@ export function AddEntrySheet({
                 },
               ]}
               accessibilityRole="button"
-              accessibilityLabel="Add holding"
+              accessibilityLabel={t("mobilePortfolio.add.a11y")}
             >
               <Text style={[styles.submitText, { color: c.textOnPrimary }]}>
-                {submitting ? "Adding…" : "Add Holding"}
+                {submitting
+                  ? t("mobilePortfolio.add.adding")
+                  : t("mobilePortfolio.add.title")}
               </Text>
             </Pressable>
           </KeyboardAwareScrollView>

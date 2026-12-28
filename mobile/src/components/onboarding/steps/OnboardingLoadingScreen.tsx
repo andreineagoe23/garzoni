@@ -28,6 +28,7 @@ const C = {
   surfaceRaised: darkPalette.surfaceElevated,
   primary: brand.green,
   primaryBright: brand.greenBright,
+  primaryText: brand.greenText,
   primarySoft: brand.greenSoft,
   goldWarm: brand.goldWarm,
   gold: brand.gold,
@@ -272,6 +273,7 @@ function StepRow({
 // LOADING SCREEN
 // ══════════════════════════════════════════════
 function LoadingScreen({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation("common");
   const steps = useLoadingSteps();
   const [states, setStates] = useState<(0 | 1 | 2)[]>([0, 0, 0]);
   const progressAnim = useRef(new Animated.Value(0)).current;
@@ -403,11 +405,11 @@ function LoadingScreen({ onDone }: { onDone: () => void }) {
         {/* Progress bar */}
         <View style={s.progressSection}>
           <View style={s.progressMeta}>
-            <Text style={s.progressLabel}>Building your path</Text>
+            <Text style={s.progressLabel}>{t("onboarding.building")}</Text>
             <Text
               style={[
                 s.progressPct,
-                displayPct === 100 && { color: C.primaryBright },
+                displayPct === 100 && { color: C.primaryText },
               ]}
             >
               {displayPct}%
@@ -434,6 +436,7 @@ function ReadyScreen({
   coins: number;
   onStart: () => void;
 }) {
+  const { t } = useTranslation("common");
   const steps = useLoadingSteps();
   const fadeVals = [
     useRef(new Animated.Value(0)).current,
@@ -486,32 +489,29 @@ function ReadyScreen({
         {/* Headline */}
         <Animated.View style={[s.headlineWrap, makeAnim(0)]}>
           <Text style={s.headline}>
-            Your path is <Text style={s.headlineEm}>ready</Text>
+            {t("onboarding.readyLead")}{" "}
+            <Text style={s.headlineEm}>{t("onboarding.readyEm")}</Text>
           </Text>
-          <Text style={s.headlineSub}>
-            We built it around what you actually want to learn.
-          </Text>
+          <Text style={s.headlineSub}>{t("onboarding.readySub")}</Text>
         </Animated.View>
 
         {/* Reward cards */}
         <Animated.View style={[s.cardsRow, makeAnim(1)]}>
           <View style={s.rewardCard}>
-            <Text style={[s.rewardValue, { color: C.primaryBright }]}>
-              +{xp}
-            </Text>
+            <Text style={[s.rewardValue, { color: C.primaryText }]}>+{xp}</Text>
             <Text style={s.rewardLabel}>XP</Text>
           </View>
           <View style={[s.rewardCard, s.rewardCardGold]}>
             <Text style={[s.rewardValue, { color: C.goldWarm }]}>+{coins}</Text>
             <Text style={[s.rewardLabel, { color: "rgba(230,200,122,0.5)" }]}>
-              Coins
+              {t("onboarding.coins")}
             </Text>
           </View>
         </Animated.View>
 
         {/* Steps summary — what we prepared */}
         <Animated.View style={[s.stepsSummary, makeAnim(2)]}>
-          <Text style={s.summaryCaption}>What we prepared</Text>
+          <Text style={s.summaryCaption}>{t("onboarding.prepared")}</Text>
           {steps.map((step, i) => (
             <View key={i} style={s.summaryRow}>
               <Check size={18} />
@@ -528,7 +528,7 @@ function ReadyScreen({
           style={({ pressed }) => [s.cta, pressed && { opacity: 0.88 }]}
         >
           <View style={s.ctaHighlight} pointerEvents="none" />
-          <Text style={s.ctaLabel}>Start learning</Text>
+          <Text style={s.ctaLabel}>{t("onboarding.startLearning")}</Text>
         </Pressable>
       </Animated.View>
     </View>

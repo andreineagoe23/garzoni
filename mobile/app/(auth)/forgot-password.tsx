@@ -62,7 +62,7 @@ export default function ForgotPasswordScreen() {
               })}
             </Text>
             <Link href="/login" style={styles.backLink}>
-              <Text style={[styles.backLinkText, { color: c.primary }]}>
+              <Text style={[styles.backLinkText, { color: c.primaryText }]}>
                 {t("auth.forgotPassword.backToLogin")}
               </Text>
             </Link>
@@ -85,7 +85,7 @@ export default function ForgotPasswordScreen() {
           <GlassAuthCard>
             <AuthLogoMark />
 
-            <Text style={[styles.titleAccent, { color: c.primary }]}>
+            <Text style={[styles.titleAccent, { color: c.primaryText }]}>
               {t("auth.forgotPassword.title")}
             </Text>
             <Text style={[styles.subtitle, { color: c.textMuted }]}>
@@ -142,7 +142,7 @@ export default function ForgotPasswordScreen() {
             </GlassButton>
 
             <Link href="/login" style={styles.backWrap}>
-              <Text style={[styles.backLinkText, { color: c.primary }]}>
+              <Text style={[styles.backLinkText, { color: c.primaryText }]}>
                 {t("auth.forgotPassword.backToLogin")}
               </Text>
             </Link>

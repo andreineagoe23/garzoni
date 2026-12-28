@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
   Image,
@@ -27,7 +27,7 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import {
   authLogoWhiteRectangularUrl,
   garzoniDemoVideoUrl,
@@ -49,6 +49,7 @@ const C = {
   surfaceRaised: darkPalette.surfaceElevated,
   primary: brand.green,
   primaryBright: brand.greenBright,
+  primaryText: brand.greenText,
   primarySoft: brand.greenSoft,
   gold: brand.gold,
   goldWarm: brand.goldWarm,
@@ -63,39 +64,37 @@ const C = {
 // ─── Slide copy ─────────────────────────────────────────────────────────────
 type SlideCopy = {
   id: "streak" | "tools" | "plans";
-  eyebrow: string;
-  headline: ReactNode;
-  sub: string;
-  cta: string;
+  eyebrowKey: string;
+  headlineKey: string;
+  subKey: string;
+  ctaKey: string;
 };
 
-const EM = (w: string) => (
-  <Text style={{ fontStyle: "italic", color: C.goldWarm, fontWeight: "400" }}>
-    {w}
-  </Text>
+const EM = (
+  <Text style={{ fontStyle: "italic", color: C.goldWarm, fontWeight: "400" }} />
 );
 
 const SLIDES: SlideCopy[] = [
   {
     id: "streak",
-    eyebrow: "Daily practice",
-    headline: <Text>Learn finance that {EM("actually sticks")}</Text>,
-    sub: "Build streaks, earn XP, and progress through guided lessons designed for daily momentum.",
-    cta: "Continue",
+    eyebrowKey: "mobileWelcome.streak.eyebrow",
+    headlineKey: "mobileWelcome.streak.headline",
+    subKey: "mobileWelcome.streak.sub",
+    ctaKey: "demoLesson.continue",
   },
   {
     id: "tools",
-    eyebrow: "Your toolkit",
-    headline: <Text>AI-powered tools {EM("for your money")}</Text>,
-    sub: "Use calculators, simulations, and guided insights to practice smarter decisions with confidence.",
-    cta: "Continue",
+    eyebrowKey: "mobileWelcome.tools.eyebrow",
+    headlineKey: "mobileWelcome.tools.headline",
+    subKey: "mobileWelcome.tools.sub",
+    ctaKey: "demoLesson.continue",
   },
   {
     id: "plans",
-    eyebrow: "Start anywhere",
-    headline: <Text>{EM("Start free.")} Upgrade when it fits.</Text>,
-    sub: "Tap a plan to see what you unlock. Starter is free forever.",
-    cta: "Get started",
+    eyebrowKey: "mobileWelcome.plans.eyebrow",
+    headlineKey: "mobileWelcome.plans.headline",
+    subKey: "mobileWelcome.plans.sub",
+    ctaKey: "onboarding.introButtonStart",
   },
 ];
 
@@ -158,7 +157,10 @@ function Glow({
 
 // ─── Slide 1: streak card stack ─────────────────────────────────────────────
 function SlideStreak() {
-  const days = ["M", "T", "W", "T", "F", "S", "S"];
+  const { t } = useTranslation("common");
+  const days = t("mobileWelcome.mock.days", {
+    returnObjects: true,
+  }) as unknown as string[];
   const streakIdx = 2;
   return (
     <View style={s.streakWrap}>
@@ -176,17 +178,23 @@ function SlideStreak() {
           <Text style={s.lessonBadgeText}>02</Text>
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={s.eyebrowMini}>LESSON 2 · 4 MIN</Text>
-          <Text style={s.lessonTitle}>Interest that compounds</Text>
+          <Text style={s.eyebrowMini}>
+            {t("mobileWelcome.mock.lessonMeta")}
+          </Text>
+          <Text style={s.lessonTitle}>
+            {t("mobileWelcome.mock.lessonTitle")}
+          </Text>
         </View>
       </View>
       <View style={s.heroCard}>
         <View style={s.heroRowTop}>
           <View style={s.inlineRow}>
             <View style={s.goldDot} />
-            <Text style={s.heroLabel}>CURRENT STREAK</Text>
+            <Text style={s.heroLabel}>
+              {t("mobileWelcome.mock.currentStreak")}
+            </Text>
           </View>
-          <Text style={s.dayCount}>Day 3</Text>
+          <Text style={s.dayCount}>{t("mobileWelcome.mock.dayCount")}</Text>
         </View>
         <View style={s.xpRow}>
           <Text style={s.xpValue}>120</Text>
@@ -253,6 +261,7 @@ function SlideStreak() {
 
 // ─── Slide 2: layered tool cards ────────────────────────────────────────────
 function SlideTools() {
+  const { t } = useTranslation("common");
   return (
     <View style={s.toolsWrap}>
       <View style={s.glowAbsCenter} pointerEvents="none">
@@ -265,8 +274,8 @@ function SlideTools() {
         />
       </View>
       <View style={s.toolBackLeft}>
-        <Text style={s.eyebrowMini}>SIMULATOR</Text>
-        <Text style={s.toolSubTitle}>Debt payoff</Text>
+        <Text style={s.eyebrowMini}>{t("mobileWelcome.mock.simulator")}</Text>
+        <Text style={s.toolSubTitle}>{t("mobileWelcome.mock.debtPayoff")}</Text>
         <View style={s.barsRow}>
           {[14, 22, 18, 26, 20, 14, 8, 4].map((h, i) => (
             <View
@@ -283,8 +292,8 @@ function SlideTools() {
         </View>
       </View>
       <View style={s.toolBackRight}>
-        <Text style={s.eyebrowMini}>PROJECTION</Text>
-        <Text style={s.toolSubTitle}>10-year savings</Text>
+        <Text style={s.eyebrowMini}>{t("mobileWelcome.mock.projection")}</Text>
+        <Text style={s.toolSubTitle}>{t("mobileWelcome.mock.savings")}</Text>
         <Svg width={88} height={24} viewBox="0 0 88 24">
           <Path
             d="M0 18 Q12 16 20 12 T40 8 T60 6 T88 2"
@@ -302,7 +311,9 @@ function SlideTools() {
       </View>
       <View style={s.toolFront}>
         <View style={s.heroRowTop}>
-          <Text style={s.eyebrowMini}>CALCULATOR</Text>
+          <Text style={s.eyebrowMini}>
+            {t("mobileWelcome.mock.calculator")}
+          </Text>
           <View style={s.aiChip}>
             <Svg width={10} height={10} viewBox="0 0 10 10">
               <Path
@@ -313,8 +324,10 @@ function SlideTools() {
             <Text style={s.aiChipText}>AI</Text>
           </View>
         </View>
-        <Text style={s.italicMuted}>Monthly budget</Text>
-        <Text style={s.bigNumber}>£2,840</Text>
+        <Text style={s.italicMuted}>
+          {t("mobileWelcome.mock.monthlyBudget")}
+        </Text>
+        <Text style={s.bigNumber}>{t("mobileWelcome.mock.budgetAmount")}</Text>
         <View style={s.segRow}>
           <View
             style={{ flex: 42, backgroundColor: C.primaryBright, height: 6 }}
@@ -331,9 +344,9 @@ function SlideTools() {
           <View style={{ flex: 30, backgroundColor: C.ghost, height: 6 }} />
         </View>
         <View style={s.segLabels}>
-          <Text style={s.segLabel}>Needs 42%</Text>
-          <Text style={s.segLabel}>Wants 28%</Text>
-          <Text style={s.segLabel}>Save 30%</Text>
+          <Text style={s.segLabel}>{t("mobileWelcome.mock.needs")}</Text>
+          <Text style={s.segLabel}>{t("mobileWelcome.mock.wants")}</Text>
+          <Text style={s.segLabel}>{t("mobileWelcome.mock.save")}</Text>
         </View>
       </View>
     </View>
@@ -345,46 +358,47 @@ type TierId = "starter" | "plus" | "pro";
 const TIERS: {
   id: TierId;
   name: string;
-  tag: string;
+  tagKey: string;
   gold: boolean;
-  perks: string[];
+  perkKeys: string[];
 }[] = [
   {
     id: "starter",
     name: "Starter",
-    tag: "Free forever",
+    tagKey: "mobileWelcome.tiers.starter.tag",
     gold: false,
-    perks: [
-      "Core lessons & daily streaks",
-      "Basic XP, coins, and badges",
-      "Leaderboards and missions",
+    perkKeys: [
+      "mobileWelcome.tiers.starter.perk1",
+      "mobileWelcome.tiers.starter.perk2",
+      "mobileWelcome.tiers.starter.perk3",
     ],
   },
   {
     id: "plus",
     name: "Plus",
-    tag: "Personalised path",
+    tagKey: "mobileWelcome.tiers.plus.tag",
     gold: false,
-    perks: [
-      "Tailored learning path",
-      "Expanded lesson library",
-      "Priority AI tutor chats",
+    perkKeys: [
+      "mobileWelcome.tiers.plus.perk1",
+      "mobileWelcome.tiers.plus.perk2",
+      "mobileWelcome.tiers.plus.perk3",
     ],
   },
   {
     id: "pro",
     name: "Pro",
-    tag: "Full toolkit",
+    tagKey: "mobileWelcome.tiers.pro.tag",
     gold: true,
-    perks: [
-      "Full financial toolkit",
-      "Advanced simulations & analytics",
-      "Early access to new tools",
+    perkKeys: [
+      "mobileWelcome.tiers.pro.perk1",
+      "mobileWelcome.tiers.pro.perk2",
+      "mobileWelcome.tiers.pro.perk3",
     ],
   },
 ];
 
 function SlidePlans() {
+  const { t } = useTranslation("common");
   const [selected, setSelected] = useState<TierId>("pro");
   const active = TIERS.find((t) => t.id === selected) ?? TIERS[2];
   return (
@@ -400,15 +414,17 @@ function SlidePlans() {
         />
       </View>
       <View style={s.tiersCol}>
-        {TIERS.map((t) => {
-          const isSel = t.id === selected;
-          const isPro = t.gold;
+        {TIERS.map((tier) => {
+          const isSel = tier.id === selected;
+          const isPro = tier.gold;
           return (
             <Pressable
-              key={t.id}
-              onPress={() => setSelected(t.id)}
+              key={tier.id}
+              onPress={() => setSelected(tier.id)}
               accessibilityRole="button"
-              accessibilityLabel={`${t.name} plan`}
+              accessibilityLabel={t("mobileWelcome.tiers.planLabel", {
+                name: tier.name,
+              })}
               style={[
                 s.tierRow,
                 {
@@ -437,10 +453,12 @@ function SlidePlans() {
                   <Text
                     style={[s.tierName, { color: isPro ? C.goldWarm : C.text }]}
                   >
-                    {t.name}
+                    {tier.name}
                   </Text>
                   {isPro ? (
-                    <Text style={s.tierRecommended}>RECOMMENDED</Text>
+                    <Text style={s.tierRecommended}>
+                      {t("mobileWelcome.tiers.recommended")}
+                    </Text>
                   ) : null}
                 </View>
               </View>
@@ -450,14 +468,14 @@ function SlidePlans() {
                   isPro && { fontStyle: "italic", color: C.goldWarm },
                 ]}
               >
-                {t.tag}
+                {t(tier.tagKey)}
               </Text>
             </Pressable>
           );
         })}
       </View>
       <View style={s.perksCol}>
-        {active.perks.map((perk) => (
+        {active.perkKeys.map((perk) => (
           <View key={perk} style={s.perkRow}>
             <Svg width={14} height={14} viewBox="0 0 14 14">
               <Circle cx={7} cy={7} r={7} fill={C.primarySoft} />
@@ -470,7 +488,7 @@ function SlidePlans() {
                 strokeLinejoin="round"
               />
             </Svg>
-            <Text style={s.perkText}>{perk}</Text>
+            <Text style={s.perkText}>{t(perk)}</Text>
           </View>
         ))}
       </View>
@@ -667,7 +685,7 @@ export default function WelcomeScreen() {
             style={s.watchDemoBtn}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="Watch the Garzoni demo video"
+            accessibilityLabel={t("mobileWelcome.watchDemoLabel")}
           >
             <Svg width={11} height={11} viewBox="0 0 16 16">
               <Path
@@ -675,14 +693,14 @@ export default function WelcomeScreen() {
                 fill={C.primaryBright}
               />
             </Svg>
-            <Text style={s.watchDemoLabel}>Watch demo</Text>
+            <Text style={s.watchDemoLabel}>{t("mobileWelcome.watchDemo")}</Text>
           </Pressable>
           <Pressable
             onPress={() => void markSeenAndGo("/login")}
             style={s.skipBtn}
             hitSlop={10}
           >
-            <Text style={s.skip}>Skip</Text>
+            <Text style={s.skip}>{t("onboarding.introSkip")}</Text>
           </Pressable>
         </View>
       </View>
@@ -730,16 +748,22 @@ export default function WelcomeScreen() {
                 </View>
               </View>
               <View style={s.copyBlock}>
-                <Text style={s.eyebrow}>{item.eyebrow.toUpperCase()}</Text>
+                <Text style={s.eyebrow}>
+                  {t(item.eyebrowKey).toUpperCase()}
+                </Text>
                 <Text
                   style={[
                     s.headline,
                     compact && { fontSize: 28, lineHeight: 32 },
                   ]}
                 >
-                  {item.headline}
+                  <Trans
+                    t={t}
+                    i18nKey={item.headlineKey}
+                    components={{ em: EM }}
+                  />
                 </Text>
-                <Text style={s.sub}>{item.sub}</Text>
+                <Text style={s.sub}>{t(item.subKey)}</Text>
               </View>
             </View>
           </View>
@@ -789,7 +813,7 @@ export default function WelcomeScreen() {
             <Rect x={0} y={0} width="100%" height="100%" fill="url(#ctaGrad)" />
           </Svg>
           <View style={s.ctaHighlight} pointerEvents="none" />
-          <Text style={s.ctaLabel}>{slide.cta}</Text>
+          <Text style={s.ctaLabel}>{t(slide.ctaKey)}</Text>
         </AppPressable>
         {/* Reciprocity before signup (3.1): a free bundled demo lesson, offered
             prominently on the first slide. router.push keeps the carousel on the
@@ -806,9 +830,9 @@ export default function WelcomeScreen() {
         ) : null}
         <Pressable onPress={() => void markSeenAndGo("/login")} hitSlop={10}>
           <Text style={s.loginLink}>
-            Already have an account?{" "}
-            <Text style={{ color: C.primaryBright, fontWeight: "600" }}>
-              Log in
+            {t("auth.register.hasAccount")}{" "}
+            <Text style={{ color: C.primaryText, fontWeight: "600" }}>
+              {t("demoLesson.done.login")}
             </Text>
           </Text>
         </Pressable>
@@ -834,7 +858,7 @@ export default function WelcomeScreen() {
             style={s.demoClose}
             hitSlop={12}
             accessibilityRole="button"
-            accessibilityLabel="Close demo video"
+            accessibilityLabel={t("mobileWelcome.closeDemo")}
           >
             <Text style={s.demoCloseLabel}>✕</Text>
           </Pressable>
@@ -948,6 +972,9 @@ const s = StyleSheet.create({
     marginBottom: 12,
   },
   headline: {
+    // iOS clips glyphs at the text box; the italic "p" overhangs its left edge.
+    paddingHorizontal: 4,
+    marginHorizontal: -4,
     fontSize: 34,
     lineHeight: 38,
     color: C.text,
@@ -1074,7 +1101,7 @@ const s = StyleSheet.create({
     fontSize: 18,
     fontStyle: "italic",
     fontWeight: "600",
-    color: C.primaryBright,
+    color: C.primaryText,
   },
   eyebrowMini: {
     fontSize: 10,
@@ -1208,7 +1235,7 @@ const s = StyleSheet.create({
     elevation: 4,
   },
   toolFront: {
-    width: 224,
+    width: 248,
     borderRadius: 20,
     backgroundColor: C.surfaceRaised,
     borderWidth: 1,
@@ -1244,7 +1271,7 @@ const s = StyleSheet.create({
   },
   aiChipText: {
     fontSize: 10,
-    color: C.primaryBright,
+    color: C.primaryText,
     fontWeight: "600",
     letterSpacing: 0.5,
   },
@@ -1272,7 +1299,7 @@ const s = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
   },
-  segLabel: { fontSize: 10, color: C.muted, letterSpacing: 0.3 },
+  segLabel: { fontSize: 10, color: C.muted },
 
   // plans
   plansOuter: { width: "100%", alignItems: "center", paddingTop: 8 },

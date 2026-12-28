@@ -93,6 +93,7 @@ type DashboardPayload = {
     linked_accounts_available: boolean;
   };
   portfolio: {
+    currency?: string;
     total_value: number;
     total_cost: number;
     total_gain_loss: number;
@@ -117,6 +118,9 @@ type DashboardPayload = {
     by_category: SpendingCategoryRow[];
   };
   projections: {
+    currency?: string;
+    /** Savings are in another currency, so they are not added here. */
+    contribution_excluded?: boolean;
     starting_balance: number;
     monthly_contribution: number;
     scenarios: Scenario[];
@@ -220,13 +224,18 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
     return () => window.clearInterval(timer);
   }, [narrativePending]);
 
-  const fmt = useCallback(
-    (value: number, fractionDigits = 0) =>
-      formatCurrency(value, data?.currency || DEFAULT_CURRENCY, locale, {
+  const fmtIn = useCallback(
+    (currency: string | undefined, value: number, fractionDigits = 0) =>
+      formatCurrency(value, currency || DEFAULT_CURRENCY, locale, {
         maximumFractionDigits: fractionDigits,
       }),
-    [data?.currency, locale]
+    [locale]
   );
+  const fmt: FmtFn = (value, digits) => fmtIn(data?.currency, value, digits);
+  const fmtHoldings: FmtFn = (value, digits) =>
+    fmtIn(data?.portfolio.currency, value, digits);
+  const fmtProjection: FmtFn = (value, digits) =>
+    fmtIn(data?.projections.currency, value, digits);
 
   const allocationData = useMemo(() => {
     if (!data) return [];
@@ -309,7 +318,7 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <KpiCard
             label={t("tools.cfoDashboard.kpis.netWorth")}
-            primary={fmt(netWorth)}
+            primary={fmtIn(data.net_worth.currency, netWorth)}
             secondary={t("tools.cfoDashboard.kpis.netWorthHint", {
               count: data.portfolio.holdings_count,
             })}
@@ -413,8 +422,8 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
           </h3>
           <p className="text-xs text-content-muted">
             {t("tools.cfoDashboard.portfolio.subtitle", {
-              total: fmt(data.portfolio.total_value),
-              gain: fmt(Math.abs(data.portfolio.total_gain_loss)),
+              total: fmtHoldings(data.portfolio.total_value),
+              gain: fmtHoldings(Math.abs(data.portfolio.total_gain_loss)),
               dir:
                 data.portfolio.total_gain_loss >= 0
                   ? t("tools.cfoDashboard.portfolio.up")
@@ -447,7 +456,7 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
                       />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(v) => fmt(Number(v || 0), 2)} />
+                  <Tooltip formatter={(v) => fmtHoldings(Number(v || 0), 2)} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
@@ -485,7 +494,9 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
                             {h.asset_type}
                           </span>
                         </td>
-                        <td className="py-2 text-right">{fmt(h.value)}</td>
+                        <td className="py-2 text-right">
+                          {fmtHoldings(h.value)}
+                        </td>
                         <td
                           className={`py-2 text-right ${
                             h.gain_loss >= 0
@@ -494,7 +505,7 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
                           }`}
                         >
                           {h.gain_loss >= 0 ? "+" : "-"}
-                          {fmt(Math.abs(h.gain_loss))}
+                          {fmtHoldings(Math.abs(h.gain_loss))}
                           <span className="ml-1 text-[10px] text-content-muted">
                             (
                             {formatNumber(h.gain_loss_pct, locale, {
@@ -576,10 +587,16 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
           {t("tools.cfoDashboard.projections.title")}
         </h3>
         <p className="text-xs text-content-muted">
-          {t("tools.cfoDashboard.projections.subtitle", {
-            start: fmt(data.projections.starting_balance),
-            monthly: fmt(data.projections.monthly_contribution),
-          })}
+          {t(
+            data.projections.contribution_excluded
+              ? "tools.cfoDashboard.projections.subtitleInvestmentsOnly"
+              : "tools.cfoDashboard.projections.subtitle",
+            {
+              start: fmtProjection(data.projections.starting_balance),
+              monthly: fmtProjection(data.projections.monthly_contribution),
+              currency: data.currency,
+            }
+          )}
         </p>
         <div className="mt-4 h-72">
           <ResponsiveContainer>
@@ -603,7 +620,7 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
                   })
                 }
               />
-              <Tooltip formatter={(v) => fmt(Number(v || 0))} />
+              <Tooltip formatter={(v) => fmtProjection(Number(v || 0))} />
               <Legend />
               <Line
                 type="monotone"
@@ -634,7 +651,7 @@ const CFODashboard = ({ onReviewSteps }: Props) => {
         </div>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
           {data.projections.scenarios.map((s) => (
-            <ScenarioCard key={s.name} scenario={s} fmt={fmt} t={t} />
+            <ScenarioCard key={s.name} scenario={s} fmt={fmtProjection} t={t} />
           ))}
         </div>
       </section>

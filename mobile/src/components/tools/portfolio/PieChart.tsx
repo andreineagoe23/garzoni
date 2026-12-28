@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import Svg, { Path, Circle, G } from "react-native-svg";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography } from "../../../theme/tokens";
@@ -48,6 +49,7 @@ type Props = {
 
 export function PortfolioPieChart({ summary, size = 200 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const cx = size / 2;
   const cy = size / 2;
   const outerR = size / 2 - 8;
@@ -57,12 +59,15 @@ export function PortfolioPieChart({ summary, size = 200 }: Props) {
     const total = summary.total_value || 0;
     if (total === 0) return [];
     return Object.entries(summary.allocation).map(([type, value], i) => ({
-      label: type.charAt(0).toUpperCase() + type.slice(1).replace("_", " "),
+      label: t(`mobilePortfolio.allocationType.${type}`, {
+        defaultValue:
+          type.charAt(0).toUpperCase() + type.slice(1).replace("_", " "),
+      }),
       value: Number(value),
       percentage: (Number(value) / total) * 100,
       color: PIE_COLORS[i % PIE_COLORS.length],
     }));
-  }, [summary]);
+  }, [summary, t]);
 
   const paths = useMemo(() => {
     let currentAngle = 0;
@@ -86,10 +91,10 @@ export function PortfolioPieChart({ summary, size = 200 }: Props) {
       <View style={styles.wrapper}>
         <View style={[styles.emptyDonut, { borderColor: c.border }]}>
           <Text style={[styles.emptyLabel, { color: c.textMuted }]}>
-            Allocation
+            {t("mobilePortfolio.pie.allocation")}
           </Text>
           <Text style={[styles.emptyHint, { color: c.textFaint }]}>
-            Add holdings to see your split
+            {t("mobilePortfolio.pie.empty")}
           </Text>
         </View>
       </View>
@@ -102,7 +107,9 @@ export function PortfolioPieChart({ summary, size = 200 }: Props) {
       <View
         style={[styles.chartBox, { width: size, height: size }]}
         accessibilityRole="image"
-        accessibilityLabel={`Asset allocation total ${formatCurrency(summary.total_value || 0)}`}
+        accessibilityLabel={t("mobilePortfolio.pie.a11y", {
+          value: formatCurrency(summary.total_value || 0),
+        })}
       >
         <Svg width={size} height={size}>
           <G>
@@ -134,7 +141,7 @@ export function PortfolioPieChart({ summary, size = 200 }: Props) {
           {/* Column centers both lines as blocks; full-width lines + textAlign for currency clarity */}
           <View style={styles.centerTextColumn}>
             <Text style={[styles.centerLabel, { color: c.textMuted }]}>
-              Total
+              {t("mobilePortfolio.pie.total")}
             </Text>
             <Text
               style={[styles.centerValue, { color: c.text }]}

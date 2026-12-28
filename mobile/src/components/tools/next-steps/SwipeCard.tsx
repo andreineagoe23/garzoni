@@ -8,10 +8,14 @@ import {
   Text,
   View,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import * as Haptics from "expo-haptics";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius, shadows } from "../../../theme/tokens";
-import { CATEGORY_COLORS, CATEGORY_LABELS } from "../../../types/next-steps";
+import {
+  CATEGORY_COLORS,
+  CATEGORY_LABEL_KEYS,
+} from "../../../types/next-steps";
 import type { NextStep } from "../../../types/next-steps";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
@@ -27,6 +31,7 @@ type Props = {
 
 export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const translateX = useRef(new Animated.Value(0)).current;
   const rotate = translateX.interpolate({
     inputRange: [-SCREEN_WIDTH, 0, SCREEN_WIDTH],
@@ -101,12 +106,16 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
           { opacity: completeOpacity },
         ]}
       >
-        <Text style={styles.hintText}>✓ Done</Text>
+        <Text style={styles.hintText}>
+          {t("mobileTools.nextSteps.swipeDone")}
+        </Text>
       </Animated.View>
       <Animated.View
         style={[styles.swipeHint, styles.skipHint, { opacity: skipOpacity }]}
       >
-        <Text style={styles.hintText}>← Skip</Text>
+        <Text style={styles.hintText}>
+          {t("mobileTools.nextSteps.swipeSkip")}
+        </Text>
       </Animated.View>
 
       {/* Category badge */}
@@ -117,7 +126,7 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
         ]}
       >
         <Text style={[styles.categoryLabel, { color: categoryColor }]}>
-          {CATEGORY_LABELS[step.category]}
+          {t(CATEGORY_LABEL_KEYS[step.category])}
         </Text>
       </View>
 
@@ -133,7 +142,9 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
       <View style={styles.actionRow}>
         {onOpen ? (
           <Pressable
-            accessibilityLabel={`Open: ${step.title}`}
+            accessibilityLabel={t("mobileTools.nextSteps.openStep", {
+              title: step.title,
+            })}
             onPress={onOpen}
             style={({ pressed }) => [
               styles.openBtn,
@@ -145,7 +156,7 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
             ]}
           >
             <Text style={[styles.openBtnText, { color: categoryColor }]}>
-              Take me there
+              {t("mobileTools.nextSteps.takeMeThere")}
             </Text>
           </Pressable>
         ) : (
@@ -165,7 +176,9 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
           accessibilityRole="button"
           hitSlop={spacing.md}
         >
-          <Text style={[styles.guideText, { color: c.textMuted }]}>← Skip</Text>
+          <Text style={[styles.guideText, { color: c.textMuted }]}>
+            {t("mobileTools.nextSteps.swipeSkip")}
+          </Text>
         </Pressable>
         <Pressable
           onPress={() => leave("complete")}
@@ -173,7 +186,7 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
           hitSlop={spacing.md}
         >
           <Text style={[styles.guideText, { color: c.textMuted }]}>
-            Complete →
+            {t("mobileTools.nextSteps.complete")}
           </Text>
         </Pressable>
       </View>

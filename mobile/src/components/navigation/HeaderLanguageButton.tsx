@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
 import { Dimensions, Pressable, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { i18n, normalizeLanguage } from "@garzoni/core";
 import { useThemeColors } from "../../theme/ThemeContext";
 import { radius, spacing, typography } from "../../theme/tokens";
 import { LanguagePickerSheet } from "./LanguagePickerSheet";
 
 export function HeaderLanguageButton() {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
   const [open, setOpen] = useState(false);
   const [anchorTop, setAnchorTop] = useState<number | undefined>(undefined);
@@ -31,7 +33,7 @@ export function HeaderLanguageButton() {
         ref={buttonRef}
         onPress={openPicker}
         accessibilityRole="button"
-        accessibilityLabel="Change language"
+        accessibilityLabel={t("mobileUi.nav.changeLanguage")}
         style={[
           styles.button,
           { borderColor: c.border, backgroundColor: c.surface },

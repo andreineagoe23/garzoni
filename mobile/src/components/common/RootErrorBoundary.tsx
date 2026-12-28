@@ -1,6 +1,7 @@
 import React, { Component, type ErrorInfo, type ReactNode } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import * as Sentry from "@sentry/react-native";
+import { i18n } from "@garzoni/core";
 
 type Props = { children: ReactNode };
 type State = { err: Error | null };
@@ -29,16 +30,18 @@ export class RootErrorBoundary extends Component<Props, State> {
     if (this.state.err) {
       return (
         <View style={styles.container}>
-          <Text style={styles.title}>Something went wrong</Text>
-          <Text style={styles.message}>
-            The app ran into an unexpected error. Please restart it.
+          <Text style={styles.title}>
+            {i18n.t("onboarding.somethingWentWrong")}
           </Text>
+          <Text style={styles.message}>{i18n.t("mobileUi.errors.app")}</Text>
           <TouchableOpacity
             style={styles.button}
             onPress={() => this.setState({ err: null })}
             activeOpacity={0.8}
           >
-            <Text style={styles.buttonText}>Try again</Text>
+            <Text style={styles.buttonText}>
+              {i18n.t("screenErrors.tryAgain")}
+            </Text>
           </TouchableOpacity>
         </View>
       );

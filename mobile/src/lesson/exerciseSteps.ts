@@ -2,6 +2,7 @@
 type StepLike = {
   kind: "section" | "lesson-text";
   lessonId: number;
+  isCompleted?: boolean;
   section?: {
     content_type?: string;
     exercise_type?: string;
@@ -38,4 +39,32 @@ export function isReminderAskStep(
 export function hasExplanation(item: StepLike | null | undefined): boolean {
   const text = item?.section?.exercise_data?.explanation;
   return typeof text === "string" && text.trim().length > 0;
+}
+
+/** Whether `index` closes its lesson. */
+export function isLessonEnd(
+  items: readonly StepLike[],
+  index: number,
+): boolean {
+  return items[index + 1]?.lessonId !== items[index]?.lessonId;
+}
+
+/**
+ * Questions still unanswered when the learner reaches `endIndex`: the lesson's
+ * own, or the whole course's when that step is the course's last.
+ */
+export function openQuestions(
+  items: readonly StepLike[],
+  endIndex: number,
+): number[] {
+  const courseEnd = endIndex >= items.length - 1;
+  const lessonId = items[endIndex]?.lessonId;
+  return items.flatMap((item, i) =>
+    i <= endIndex &&
+    isExercise(item) &&
+    !item.isCompleted &&
+    (courseEnd || item.lessonId === lessonId)
+      ? [i]
+      : [],
+  );
 }

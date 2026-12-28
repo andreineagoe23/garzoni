@@ -63,7 +63,7 @@ export default function StreakWagerCard({
             {t("wagers.title")}
           </Text>
           <View style={[styles.badge, { backgroundColor: `${c.primary}22` }]}>
-            <Text style={[styles.badgeText, { color: c.primary }]}>
+            <Text style={[styles.badgeText, { color: c.primaryText }]}>
               {t("wagers.active.badge")}
             </Text>
           </View>
@@ -77,10 +77,10 @@ export default function StreakWagerCard({
           })}
         </Text>
 
-        <Text style={[styles.countdown, { color: c.primary }]}>
+        <Text style={[styles.countdown, { color: c.primaryText }]}>
           {daysLeft <= 0
             ? t("wagers.active.endsToday")
-            : t("wagers.active.daysLeft", { count: daysLeft })}
+            : t("mobileUi.wager.daysLeft", { count: daysLeft })}
         </Text>
 
         {active.can_cancel ? (
@@ -151,7 +151,7 @@ export default function StreakWagerCard({
                 <Pressable
                   key={row.target_days}
                   accessibilityRole="button"
-                  accessibilityLabel={t("wagers.open.days", {
+                  accessibilityLabel={t("mobileUi.common.days", {
                     count: row.target_days,
                   })}
                   onPress={() => setSelectedDays(row.target_days)}
@@ -168,10 +168,10 @@ export default function StreakWagerCard({
                   <Text
                     style={[
                       styles.chipDays,
-                      { color: isSelected ? c.primary : c.text },
+                      { color: isSelected ? c.primaryText : c.text },
                     ]}
                   >
-                    {t("wagers.open.days", { count: row.target_days })}
+                    {t("mobileUi.common.days", { count: row.target_days })}
                   </Text>
                   <Text style={[styles.chipStake, { color: c.textMuted }]}>
                     {t("wagers.open.stakeXp", { stake: row.stake_points })}

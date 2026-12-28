@@ -42,7 +42,7 @@ export default function CoinStack({
               <Text
                 style={[
                   styles.coinAmt,
-                  { color: unlocked ? c.primaryBright : c.textMuted },
+                  { color: unlocked ? c.primaryText : c.textMuted },
                 ]}
               >
                 £{amount}

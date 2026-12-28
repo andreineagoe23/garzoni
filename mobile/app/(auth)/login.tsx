@@ -84,7 +84,7 @@ export default function LoginScreen() {
         setError(t("auth.login.loginFailed"));
       }
     } catch (e: unknown) {
-      setError(formatAuthRequestError(e, t("auth.login.loginFailed")));
+      setError(formatAuthRequestError(e, t("auth.login.loginFailed"), t));
     } finally {
       setLoading(false);
     }
@@ -193,7 +193,7 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   forgotWrap: { alignSelf: "flex-end", marginTop: 2, marginBottom: 6 },
-  forgot: { fontSize: 13, color: DARK.primaryBright, fontWeight: "600" },
+  forgot: { fontSize: 13, color: DARK.primaryText, fontWeight: "600" },
   bottomRow: {
     flexDirection: "row",
     justifyContent: "center",
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   bottomText: { fontSize: 13, color: DARK.muted },
-  bottomLink: { fontSize: 13, color: DARK.primaryBright, fontWeight: "600" },
+  bottomLink: { fontSize: 13, color: DARK.primaryText, fontWeight: "600" },
   socialTerms: {
     fontSize: 12,
     lineHeight: 17,
@@ -209,5 +209,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 12,
   },
-  socialTermsLink: { color: DARK.primaryBright, fontWeight: "600" },
+  socialTermsLink: { color: DARK.primaryText, fontWeight: "600" },
 });

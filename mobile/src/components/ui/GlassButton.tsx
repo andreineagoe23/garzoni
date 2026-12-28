@@ -157,7 +157,7 @@ function resolveVariant(c: ThemeColors, variant: GlassButtonVariant) {
       return {
         bg: c.glassFill,
         border: c.border,
-        text: c.primary,
+        text: c.primaryText,
       };
   }
 }

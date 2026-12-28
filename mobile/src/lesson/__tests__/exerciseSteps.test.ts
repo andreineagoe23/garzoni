@@ -1,4 +1,9 @@
-import { hasExplanation, isReminderAskStep } from "../exerciseSteps";
+import {
+  hasExplanation,
+  isLessonEnd,
+  isReminderAskStep,
+  openQuestions,
+} from "../exerciseSteps";
 
 const text = (lessonId: number) => ({
   kind: "section" as const,
@@ -42,5 +47,33 @@ describe("hasExplanation", () => {
     expect(hasExplanation(exercise(1))).toBe(false);
     expect(hasExplanation(text(1))).toBe(false);
     expect(hasExplanation(null)).toBe(false);
+  });
+});
+
+describe("openQuestions", () => {
+  const done = (lessonId: number) => ({
+    ...exercise(lessonId),
+    isCompleted: true,
+  });
+  const items = [text(1), exercise(1), done(1), text(2), exercise(2), text(2)];
+
+  it("finds where lessons end", () => {
+    expect(items.map((_, i) => isLessonEnd(items, i))).toEqual([
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+    ]);
+  });
+
+  it("covers one lesson mid-course and every lesson at the course end", () => {
+    expect(openQuestions(items, 2)).toEqual([1]);
+    expect(openQuestions(items, 5)).toEqual([1, 4]);
+  });
+
+  it("ignores unread text and answered questions", () => {
+    expect(openQuestions([text(1), done(1), text(1)], 2)).toEqual([]);
   });
 });

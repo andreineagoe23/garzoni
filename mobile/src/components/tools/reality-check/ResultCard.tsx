@@ -1,10 +1,20 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius, shadows } from "../../../theme/tokens";
 import { RiskBadge } from "./RiskBadge";
 import type { RealityCheckResult } from "../../../types/reality-check";
 import { formatCurrency } from "../../../types/reality-check";
+
+const WARNING_KEYS: Record<string, string> = {
+  "Your maximum surplus may not cover the required monthly saving.":
+    "mobileTools.realityCheck.warnings.maxSurplus",
+  "Your surplus may be tight — consider reducing expenses.":
+    "mobileTools.realityCheck.warnings.tightSurplus",
+  "Expenses may exceed income in a bad month.":
+    "mobileTools.realityCheck.warnings.badMonth",
+};
 
 type Props = {
   result: RealityCheckResult;
@@ -13,6 +23,7 @@ type Props = {
 
 export function ResultCard({ result, goalName }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
 
   return (
     <View
@@ -24,7 +35,7 @@ export function ResultCard({ result, goalName }: Props) {
     >
       <View style={styles.header}>
         <Text style={[styles.goalName, { color: c.text }]} numberOfLines={1}>
-          {goalName || "Your Goal"}
+          {goalName || t("mobileTools.realityCheck.yourGoal")}
         </Text>
         <RiskBadge feasible={result.feasible} warnings={result.warnings} />
       </View>
@@ -33,7 +44,7 @@ export function ResultCard({ result, goalName }: Props) {
       <View style={styles.progressSection}>
         <View style={styles.progressLabelRow}>
           <Text style={[styles.progressLabel, { color: c.textMuted }]}>
-            Progress
+            {t("tools.goalsTracker.progress")}
           </Text>
           <Text style={[styles.progressPct, { color: c.text }]}>
             {result.progressPct.toFixed(1)}%
@@ -57,13 +68,13 @@ export function ResultCard({ result, goalName }: Props) {
       {/* Key numbers */}
       <View style={[styles.statsRow, { borderTopColor: c.border }]}>
         <StatItem
-          label="Required/mo"
+          label={t("mobileTools.realityCheck.requiredPerMonth")}
           value={formatCurrency(result.requiredMonthly)}
           color={c.text}
           muted={c.textMuted}
         />
         <StatItem
-          label="Surplus (low)"
+          label={t("mobileTools.realityCheck.surplusLow")}
           value={formatCurrency(result.lowSurplus)}
           color={
             result.lowSurplus >= result.requiredMonthly ? c.success : c.error
@@ -71,7 +82,7 @@ export function ResultCard({ result, goalName }: Props) {
           muted={c.textMuted}
         />
         <StatItem
-          label="Surplus (high)"
+          label={t("mobileTools.realityCheck.surplusHigh")}
           value={formatCurrency(result.highSurplus)}
           color={
             result.highSurplus >= result.requiredMonthly ? c.success : c.error
@@ -89,19 +100,19 @@ export function ResultCard({ result, goalName }: Props) {
           ]}
         >
           <TimelineItem
-            label="Best case"
+            label={t("mobileTools.realityCheck.bestCase")}
             value={result.bestMonths}
             color={c.success}
             muted={c.textMuted}
           />
           <TimelineItem
-            label="Expected"
+            label={t("mobileTools.realityCheck.expected")}
             value={result.expectedMonths}
             color={c.text}
             muted={c.textMuted}
           />
           <TimelineItem
-            label="Worst case"
+            label={t("mobileTools.realityCheck.worstCase")}
             value={result.worstMonths}
             color={c.error}
             muted={c.textMuted}
@@ -118,7 +129,9 @@ export function ResultCard({ result, goalName }: Props) {
             { backgroundColor: c.errorBg, borderColor: c.error },
           ]}
         >
-          <Text style={[styles.warningText, { color: c.error }]}>⚠ {w}</Text>
+          <Text style={[styles.warningText, { color: c.error }]}>
+            ⚠ {WARNING_KEYS[w] ? t(WARNING_KEYS[w]) : w}
+          </Text>
         </View>
       ))}
     </View>
@@ -155,10 +168,11 @@ function TimelineItem({
   color: string;
   muted: string;
 }) {
+  const { t } = useTranslation("common");
   return (
     <View style={styles.timelineItem}>
       <Text style={[styles.timelineMonths, { color }]}>
-        {value != null ? `${value}mo` : "—"}
+        {value != null ? t("mobileTools.units.months", { count: value }) : "—"}
       </Text>
       <Text style={[styles.timelineLabel, { color: muted }]}>{label}</Text>
     </View>

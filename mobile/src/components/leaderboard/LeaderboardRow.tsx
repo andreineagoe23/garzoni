@@ -85,7 +85,7 @@ export default function LeaderboardRow({
                 <View
                   style={[styles.youPill, { backgroundColor: `${c.accent}28` }]}
                 >
-                  <Text style={[styles.youPillText, { color: c.primary }]}>
+                  <Text style={[styles.youPillText, { color: c.primaryText }]}>
                     {t("leaderboard.youBadge")}
                   </Text>
                 </View>
@@ -106,7 +106,8 @@ export default function LeaderboardRow({
                     style={[
                       styles.duelPillText,
                       {
-                        color: duelStatus === "active" ? c.primary : c.accent,
+                        color:
+                          duelStatus === "active" ? c.primaryText : c.accent,
                       },
                     ]}
                   >

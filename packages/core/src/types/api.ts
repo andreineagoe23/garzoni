@@ -19,6 +19,8 @@ export type UserProfile = {
   is_staff?: boolean;
   is_superuser?: boolean;
   subscription_plan_id?: string | null;
+  /** When the first lesson ever was finished; null until then. */
+  first_lesson_at?: string | null;
   user_data?: Record<string, unknown>;
   financial_profile?: FinancialProfile;
   profile_avatar?: string;
@@ -34,6 +36,8 @@ export type UserProfile = {
     streak_at_risk?: boolean;
     /** Today already counts toward the streak, in the user's own timezone. */
     completed_today?: boolean;
+    /** The streak a freeze or coins would bring back today; 0 when none. */
+    restorable_streak?: number;
   };
   daily_goal?: {
     target_xp?: number;

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import {
   fetchProfile,
@@ -14,6 +15,7 @@ import { href } from "../../navigation/href";
 import { radius, spacing } from "../../theme/tokens";
 
 export function HeaderAvatarButton() {
+  const { t } = useTranslation("common");
   const router = useRouter();
   const c = useThemeColors();
 
@@ -51,7 +53,7 @@ export function HeaderAvatarButton() {
     <Pressable
       onPress={() => router.push(href("/(tabs)/profile"))}
       accessibilityRole="button"
-      accessibilityLabel="Open profile"
+      accessibilityLabel={t("mobileUi.nav.openProfile")}
       style={styles.button}
     >
       <View

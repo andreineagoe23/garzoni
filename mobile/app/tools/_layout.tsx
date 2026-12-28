@@ -33,7 +33,7 @@ export default function ToolsLayout() {
         />
         <Stack.Screen
           name="personal-cfo/index"
-          options={{ title: "Personal CFO" }}
+          options={{ title: t("tools.entries.personal-cfo.title") }}
         />
         <Stack.Screen
           name="personal-cfo-coach/index"
@@ -41,33 +41,36 @@ export default function ToolsLayout() {
         />
         <Stack.Screen
           name="budget-planner/index"
-          options={{ title: "Budget & Spending" }}
+          options={{ title: t("tools.entries.budget-planner.title") }}
         />
         <Stack.Screen
           name="statement-import/index"
-          options={{ title: "Statement Import" }}
+          options={{ title: t("tools.entries.statement-import.title") }}
         />
         <Stack.Screen
           name="portfolio/index"
-          options={{ title: "Portfolio Analyzer" }}
+          options={{ title: t("tools.entries.portfolio.title") }}
         />
         <Stack.Screen
           name="reality-check/index"
-          options={{ title: "Goals Reality Check" }}
+          options={{ title: t("mobileTools.titles.realityCheck") }}
         />
         <Stack.Screen
           name="calendar/index"
-          options={{ title: "Economic Calendar" }}
+          options={{ title: t("tools.entries.calendar.title") }}
         />
         <Stack.Screen
           name="next-steps/index"
-          options={{ title: "Next Steps" }}
+          options={{ title: t("mobileTools.titles.nextSteps") }}
         />
         <Stack.Screen
           name="market-explorer/index"
-          options={{ title: "Market Explorer" }}
+          options={{ title: t("tools.entries.market-explorer.title") }}
         />
-        <Stack.Screen name="[tool]" options={{ title: "Tool" }} />
+        <Stack.Screen
+          name="[tool]"
+          options={{ title: t("mobileTools.titles.tool") }}
+        />
       </Stack>
 
       {switcher}

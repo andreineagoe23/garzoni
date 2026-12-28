@@ -109,7 +109,7 @@ export default function FeedbackScreen() {
             >
               <Text
                 style={{
-                  color: feedbackType === ft.key ? c.primary : c.textMuted,
+                  color: feedbackType === ft.key ? c.primaryText : c.textMuted,
                   fontWeight: feedbackType === ft.key ? "700" : "500",
                   fontSize: typography.sm,
                 }}

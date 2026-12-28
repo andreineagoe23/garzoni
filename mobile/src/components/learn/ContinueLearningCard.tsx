@@ -35,7 +35,7 @@ export default function ContinueLearningCard({ resume }: Props) {
         <MaterialCommunityIcons
           name="play-circle"
           size={28}
-          color={c.primary}
+          color={c.primaryText}
         />
         <View style={styles.copy}>
           <Text style={[styles.label, { color: c.textMuted }]}>

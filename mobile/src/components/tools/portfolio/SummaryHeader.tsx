@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, Text, Animated, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius, shadows } from "../../../theme/tokens";
 import { formatCurrency, formatPercent } from "../../../types/portfolio";
@@ -15,6 +16,7 @@ type Props = {
 };
 
 function usePriceAge(updatedAt: number | null | undefined): string | null {
+  const { t } = useTranslation("common");
   const [label, setLabel] = useState<string | null>(null);
   useEffect(() => {
     if (!updatedAt) {
@@ -23,12 +25,16 @@ function usePriceAge(updatedAt: number | null | undefined): string | null {
     }
     const update = () => {
       const mins = Math.floor((Date.now() - updatedAt) / 60_000);
-      setLabel(mins <= 0 ? "just now" : `${mins}m ago`);
+      setLabel(
+        mins <= 0
+          ? t("mobilePortfolio.summary.justNow")
+          : t("mobilePortfolio.summary.minsAgo", { mins }),
+      );
     };
     update();
     const id = setInterval(update, 30_000);
     return () => clearInterval(id);
-  }, [updatedAt]);
+  }, [updatedAt, t]);
   return label;
 }
 
@@ -41,6 +47,7 @@ export function SummaryHeader({
   quotesUpdatedAt,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const isGain = (summary.total_gain_loss ?? 0) >= 0;
   const gainColor = isGain ? c.success : c.error;
   const priceAge = usePriceAge(quotesUpdatedAt);
@@ -69,12 +76,14 @@ export function SummaryHeader({
       >
         <View style={styles.labelRow}>
           <Text style={[styles.label, { color: c.textMuted }]}>
-            Portfolio Value
+            {t("mobilePortfolio.summary.value")}
           </Text>
           {priceAge != null && (
             <View style={styles.livePill}>
               <View style={styles.liveDot} />
-              <Text style={styles.liveText}>LIVE</Text>
+              <Text style={styles.liveText}>
+                {t("mobilePortfolio.summary.live")}
+              </Text>
             </View>
           )}
         </View>
@@ -86,7 +95,9 @@ export function SummaryHeader({
           {formatCurrency(summary.total_value || 0)}
         </Text>
         <Text style={[styles.sub, { color: c.textFaint }]}>
-          {priceAge != null ? `updated ${priceAge}` : "current market value"}
+          {priceAge != null
+            ? t("mobilePortfolio.summary.updated", { age: priceAge })
+            : t("mobilePortfolio.summary.currentMarketValue")}
         </Text>
       </View>
 
@@ -99,7 +110,7 @@ export function SummaryHeader({
         ]}
       >
         <Text style={[styles.label, { color: c.textMuted }]}>
-          Total Gain / Loss
+          {t("mobilePortfolio.summary.gainLoss")}
         </Text>
         <Text
           style={[styles.bigValue, { color: gainColor }]}
@@ -113,11 +124,13 @@ export function SummaryHeader({
           {formatPercent(totalGainLossPercentage)}
         </Text>
         <Text style={[styles.sub, { color: c.textFaint }]}>
-          vs cost basis {formatCurrency(totalCostBasis)}
+          {t("mobilePortfolio.summary.vsCost", {
+            value: formatCurrency(totalCostBasis),
+          })}
         </Text>
         {periodLabel ? (
           <Text style={[styles.sub, { color: c.textFaint }]}>
-            since {periodLabel}
+            {t("mobilePortfolio.summary.since", { date: periodLabel })}
           </Text>
         ) : null}
         {/* Animated bar */}
@@ -145,12 +158,14 @@ export function SummaryHeader({
           shadows.md,
         ]}
       >
-        <Text style={[styles.label, { color: c.textMuted }]}>Holdings</Text>
+        <Text style={[styles.label, { color: c.textMuted }]}>
+          {t("mobilePortfolio.holdings")}
+        </Text>
         <Text style={[styles.bigValue, { color: c.text }]}>
           {holdingsCount}
         </Text>
         <Text style={[styles.sub, { color: c.textFaint }]}>
-          {holdingsCount === 1 ? "investment" : "investments"}
+          {t("mobilePortfolio.investments", { count: holdingsCount })}
         </Text>
       </View>
     </View>
@@ -171,6 +186,7 @@ const styles = StyleSheet.create({
   },
   labelRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     gap: spacing.xs,
   },

@@ -87,14 +87,36 @@
           "action": "VIEW",
           "autoVerify": true,
           "data": [
-            {
-              "scheme": "https",
-              "host": "garzoni.app"
-            },
-            {
-              "scheme": "https",
-              "host": "www.garzoni.app"
-            }
+            { "scheme": "https", "host": "garzoni.app", "path": "/welcome" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/login" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/register" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/forgot-password" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/missions" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/rewards" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/settings" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/subscriptions" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/support" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/feedback" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/personalized-path" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/payment-success" },
+            { "scheme": "https", "host": "garzoni.app", "path": "/exercises" },
+            { "scheme": "https", "host": "garzoni.app", "pathPrefix": "/password-reset/" },
+            { "scheme": "https", "host": "garzoni.app", "pathPrefix": "/tools" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/welcome" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/login" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/register" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/forgot-password" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/missions" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/rewards" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/settings" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/subscriptions" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/support" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/feedback" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/personalized-path" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/payment-success" },
+            { "scheme": "https", "host": "www.garzoni.app", "path": "/exercises" },
+            { "scheme": "https", "host": "www.garzoni.app", "pathPrefix": "/password-reset/" },
+            { "scheme": "https", "host": "www.garzoni.app", "pathPrefix": "/tools" }
           ],
           "category": [
             "BROWSABLE",

@@ -231,8 +231,8 @@ export default function NumericInput({
           {expected !== null && (
             <Text style={[styles.reveal, { color: c.textMuted }]}>
               {tolerance
-                ? `Expected ${expected} ± ${tolerance}`
-                : `Expected ${expected}`}
+                ? t("exercises.widgets.expectedRange", { expected, tolerance })
+                : t("exercises.widgets.expected", { expected })}
             </Text>
           )}
         </View>
@@ -263,8 +263,8 @@ export default function NumericInput({
           }}
           style={styles.retryBtn}
         >
-          <Text style={[styles.retryText, { color: c.primary }]}>
-            Try again
+          <Text style={[styles.retryText, { color: c.primaryText }]}>
+            {t("exercises.widgets.tryAgain")}
           </Text>
         </Pressable>
       ) : null}

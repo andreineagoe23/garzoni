@@ -59,25 +59,25 @@ export type PortfolioInsight = {
 };
 
 export const ASSET_TYPES = [
-  { value: "stock", label: "Stock" },
-  { value: "crypto", label: "Crypto" },
-  { value: "etf", label: "ETF" },
-  { value: "bond", label: "Bond" },
-  { value: "fund", label: "Fund" },
-  { value: "commodity", label: "Commodity" },
-  { value: "real_estate", label: "Real Estate" },
-  { value: "other", label: "Other" },
+  { value: "stock", labelKey: "mobilePortfolio.assetType.stock" },
+  { value: "crypto", labelKey: "mobilePortfolio.assetType.crypto" },
+  { value: "etf", labelKey: "mobilePortfolio.assetType.etf" },
+  { value: "bond", labelKey: "mobilePortfolio.assetType.bond" },
+  { value: "fund", labelKey: "mobilePortfolio.assetType.fund" },
+  { value: "commodity", labelKey: "mobilePortfolio.assetType.commodity" },
+  { value: "real_estate", labelKey: "mobilePortfolio.assetType.real_estate" },
+  { value: "other", labelKey: "mobilePortfolio.assetType.other" },
 ] as const;
 
-export const ASSET_TYPE_LABELS: Record<string, string> = {
-  stock: "Stock",
-  crypto: "Crypto",
-  etf: "ETF",
-  bond: "Bond",
-  fund: "Fund",
-  commodity: "Commodity",
-  real_estate: "Real Estate",
-  other: "Other",
+export const ASSET_TYPE_LABEL_KEYS: Record<string, string> = {
+  stock: "mobilePortfolio.assetType.stock",
+  crypto: "mobilePortfolio.assetType.crypto",
+  etf: "mobilePortfolio.assetType.etf",
+  bond: "mobilePortfolio.assetType.bond",
+  fund: "mobilePortfolio.assetType.fund",
+  commodity: "mobilePortfolio.assetType.commodity",
+  real_estate: "mobilePortfolio.assetType.real_estate",
+  other: "mobilePortfolio.assetType.other",
 };
 
 export const CRYPTO_SYMBOLS = new Set([

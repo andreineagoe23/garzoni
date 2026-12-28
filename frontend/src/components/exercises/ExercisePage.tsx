@@ -3067,7 +3067,7 @@ const ExercisePage = () => {
                     }}
                     className="inline-flex items-center justify-center rounded-full border border-[color:#2a7347]/50 bg-[color:#2a7347]/10 px-5 py-2 text-sm font-semibold text-[color:var(--color-brand-primary-hover)] shadow-sm shadow-[color:#2a7347]/20 transition hover:bg-[color:#2a7347] hover:text-white"
                   >
-                    {sessionToolCta.ctaText}
+                    {t(`tools.practiceCta.${sessionToolCta.toolSlug}`)}
                   </button>
                 )}
                 <button

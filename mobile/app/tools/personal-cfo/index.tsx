@@ -282,7 +282,9 @@ export default function PersonalCfoScreen() {
   if (!entQuery.isFetched) {
     return (
       <View style={[styles.root, { backgroundColor: c.bg }]}>
-        <Stack.Screen options={{ title: "Personal CFO" }} />
+        <Stack.Screen
+          options={{ title: t("tools.entries.personal-cfo.title") }}
+        />
       </View>
     );
   }
@@ -290,7 +292,9 @@ export default function PersonalCfoScreen() {
   if (showDashboard) {
     return (
       <>
-        <Stack.Screen options={{ title: "Personal CFO" }} />
+        <Stack.Screen
+          options={{ title: t("tools.entries.personal-cfo.title") }}
+        />
         <ScrollView
           style={[styles.root, { backgroundColor: c.bg }]}
           contentContainerStyle={[
@@ -311,7 +315,9 @@ export default function PersonalCfoScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Personal CFO" }} />
+      <Stack.Screen
+        options={{ title: t("tools.entries.personal-cfo.title") }}
+      />
       <ScrollView
         style={[styles.root, { backgroundColor: c.bg }]}
         contentContainerStyle={[
@@ -359,7 +365,7 @@ export default function PersonalCfoScreen() {
             <Text style={[styles.progressTitle, { color: c.text }]}>
               {t("tools.personalCfo.progressTitle")}
             </Text>
-            <Text style={[styles.progressPercent, { color: c.primary }]}>
+            <Text style={[styles.progressPercent, { color: c.primaryText }]}>
               {completionPercent}%
             </Text>
           </View>
@@ -391,16 +397,16 @@ export default function PersonalCfoScreen() {
           ]}
         >
           <Text style={[styles.snapshotTitle, { color: c.text }]}>
-            Your numbers
+            {t("mobileTools.personalCfo.yourNumbers")}
           </Text>
           <SnapshotRow
-            label="Required / month"
+            label={t("mobileTools.personalCfo.requiredMonthly")}
             value={
               profile.requiredMonthly && profile.requiredMonthly > 0
                 ? formatCurrency(profile.requiredMonthly)
                 : null
             }
-            empty="Set your goal"
+            empty={t("mobileTools.personalCfo.setGoal")}
             onPress={() => {
               void trackGarzoniEvent("personal_cfo_snapshot_tap", {
                 row: "required_monthly",
@@ -410,13 +416,13 @@ export default function PersonalCfoScreen() {
             }}
           />
           <SnapshotRow
-            label="Projected balance"
+            label={t("mobileTools.personalCfo.projectedBalance")}
             value={
               profile.projectedFutureValue && profile.projectedFutureValue > 0
                 ? formatCurrency(profile.projectedFutureValue)
                 : null
             }
-            empty="Run projection"
+            empty={t("mobileTools.personalCfo.runProjection")}
             onPress={() => {
               void trackGarzoniEvent("personal_cfo_snapshot_tap", {
                 row: "projected_balance",
@@ -426,13 +432,13 @@ export default function PersonalCfoScreen() {
             }}
           />
           <SnapshotRow
-            label="Monthly net cash flow"
+            label={t("mobileTools.personalCfo.netCashFlow")}
             value={
               profile.monthlyNetCashFlow !== undefined
                 ? formatCurrency(profile.monthlyNetCashFlow)
                 : null
             }
-            empty="Open budget"
+            empty={t("mobileTools.personalCfo.openBudget")}
             onPress={() => {
               void trackGarzoniEvent("personal_cfo_snapshot_tap", {
                 row: "monthly_net",
@@ -517,7 +523,7 @@ export default function PersonalCfoScreen() {
                       ]}
                     >
                       <Text
-                        style={[styles.stepIndexText, { color: c.primary }]}
+                        style={[styles.stepIndexText, { color: c.primaryText }]}
                       >
                         {index + 1}
                       </Text>
@@ -541,7 +547,9 @@ export default function PersonalCfoScreen() {
                           { backgroundColor: c.primary + "22" },
                         ]}
                       >
-                        <Text style={[styles.chipText, { color: c.primary }]}>
+                        <Text
+                          style={[styles.chipText, { color: c.primaryText }]}
+                        >
                           {t("tools.personalCfo.badges.done")}
                         </Text>
                       </View>

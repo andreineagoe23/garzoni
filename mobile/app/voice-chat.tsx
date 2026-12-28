@@ -185,7 +185,7 @@ export default function VoiceChat() {
   const c = useThemeColors();
   const gutter = useScreenGutter();
   const styles = createStyles(c);
-  useTranslation("common");
+  const { t } = useTranslation("common");
   const insets = useSafeAreaInsets();
 
   const { data: entitlementsRaw } = useQuery({
@@ -281,8 +281,8 @@ export default function VoiceChat() {
     const Audio = getAudio();
     if (!Audio) {
       Alert.alert(
-        "Not available",
-        "Voice requires a development build with expo-audio.",
+        t("mobileUi.voice.unavailableTitle"),
+        t("mobileUi.voice.unavailableBody"),
       );
       return;
     }
@@ -305,8 +305,8 @@ export default function VoiceChat() {
       const { granted } = await Audio.requestRecordingPermissionsAsync();
       if (!granted) {
         Alert.alert(
-          "Permission required",
-          "Microphone access is needed for the voice tutor.",
+          t("mobileUi.common.permissionRequired"),
+          t("mobileUi.voice.permissionBody"),
         );
         return;
       }
@@ -376,8 +376,8 @@ export default function VoiceChat() {
       if (isBackgroundAudioError(e)) {
         return;
       }
-      const msg = e?.response?.data?.error || "Could not process voice.";
-      Alert.alert("Error", msg);
+      const msg = e?.response?.data?.error || t("mobileUi.voice.failed");
+      Alert.alert(t("shared.error"), msg);
     } finally {
       releaseRecorder(rec);
       setStatus("idle");
@@ -389,22 +389,23 @@ export default function VoiceChat() {
     return (
       <View style={styles.container}>
         <View style={[styles.header, { paddingTop: insets.top + spacing.md }]}>
-          <Text style={styles.title}>Voice Tutor</Text>
+          <Text style={styles.title}>{t("mobileUi.voice.title")}</Text>
           <Pressable style={styles.closeBtn} onPress={() => router.back()}>
-            <Text style={styles.closeBtnText}>Done</Text>
+            <Text style={styles.closeBtnText}>{t("legalMobile.close")}</Text>
           </Pressable>
         </View>
         <View style={styles.proGate}>
-          <Text style={styles.proGateTitle}>Voice Tutor is Pro-only</Text>
-          <Text style={styles.proGateBody}>
-            Upgrade to Pro to speak directly with Garzoni and get instant spoken
-            answers.
+          <Text style={styles.proGateTitle}>
+            {t("mobileUi.voice.proTitle")}
           </Text>
+          <Text style={styles.proGateBody}>{t("mobileUi.voice.proBody")}</Text>
           <Pressable
             style={styles.upgradeBtn}
             onPress={() => router.push("/subscriptions")}
           >
-            <Text style={styles.upgradeBtnText}>Upgrade to Pro</Text>
+            <Text style={styles.upgradeBtnText}>
+              {t("mobileUi.common.upgradeToPro")}
+            </Text>
           </Pressable>
         </View>
       </View>
@@ -414,9 +415,9 @@ export default function VoiceChat() {
   return (
     <View style={styles.container}>
       <View style={[styles.header, { paddingTop: insets.top + spacing.md }]}>
-        <Text style={styles.title}>Voice Tutor</Text>
+        <Text style={styles.title}>{t("mobileUi.voice.title")}</Text>
         <Pressable style={styles.closeBtn} onPress={() => router.back()}>
-          <Text style={styles.closeBtnText}>Done</Text>
+          <Text style={styles.closeBtnText}>{t("legalMobile.close")}</Text>
         </Pressable>
       </View>
 
@@ -438,7 +439,7 @@ export default function VoiceChat() {
               { textAlign: "center", marginTop: spacing.xl },
             ]}
           >
-            Hold the button to ask Garzoni anything about finance.
+            {t("mobileUi.voice.empty")}
           </Text>
         )}
         {messages.map((m, i) => (
@@ -450,7 +451,7 @@ export default function VoiceChat() {
             ]}
           >
             <Text style={styles.roleLabel}>
-              {m.role === "user" ? "You" : "Garzoni"}
+              {m.role === "user" ? t("leaderboard.youBadge") : "Garzoni"}
             </Text>
             <Text style={styles.bubbleText}>{m.text}</Text>
           </View>
@@ -460,10 +461,10 @@ export default function VoiceChat() {
       <View style={styles.recordArea}>
         <Text style={styles.statusText}>
           {status === "idle"
-            ? "Hold to speak"
+            ? t("mobileUi.voice.hold")
             : status === "recording"
-              ? "Recording… release to send"
-              : "Processing…"}
+              ? t("mobileUi.voice.recording")
+              : t("mobileUi.voice.processing")}
         </Text>
         <Pressable
           style={[

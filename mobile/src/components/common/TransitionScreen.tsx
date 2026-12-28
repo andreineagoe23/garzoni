@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../theme/ThemeContext";
 import { spacing, typography, radius, shadows } from "../../theme/tokens";
 import { Button } from "../ui";
@@ -43,43 +44,43 @@ const COPY: Record<
 > = {
   onboarding: {
     steps: [
-      "Reading your answers",
-      "Mapping your weak spots",
-      "Curating your first lessons",
+      "mobileUi.transition.onboarding.step1",
+      "mobileUi.transition.onboarding.step2",
+      "mobileUi.transition.onboarding.step3",
     ],
-    headline: "Your path is ready",
-    sub: "We built it around what you actually want to learn.",
-    cta: "Start learning",
+    headline: "mobileUi.transition.onboarding.headline",
+    sub: "mobileUi.transition.onboarding.sub",
+    cta: "mobileUi.transition.onboarding.cta",
   },
   payment: {
     steps: [
-      "Confirming your plan",
-      "Unlocking premium content",
-      "Setting up your experience",
+      "mobileUi.transition.payment.step1",
+      "mobileUi.transition.payment.step2",
+      "mobileUi.transition.payment.step3",
     ],
-    headline: "You're all set",
-    sub: "Full access is now active. Let's get to work.",
-    cta: "Explore your path",
+    headline: "mobileUi.transition.payment.headline",
+    sub: "mobileUi.transition.payment.sub",
+    cta: "mobileUi.transition.payment.cta",
   },
   "path-refresh": {
     steps: [
-      "Analyzing your progress",
-      "Recalibrating your path",
-      "Updating your lessons",
+      "mobileUi.transition.pathRefresh.step1",
+      "mobileUi.transition.pathRefresh.step2",
+      "mobileUi.transition.pathRefresh.step3",
     ],
-    headline: "Your path is updated",
-    sub: "We refreshed it based on how far you've come.",
-    cta: "See what's new",
+    headline: "mobileUi.transition.pathRefresh.headline",
+    sub: "mobileUi.transition.pathRefresh.sub",
+    cta: "mobileUi.transition.pathRefresh.cta",
   },
   upgrade: {
     steps: [
-      "Confirming your upgrade",
-      "Unlocking new features",
-      "Setting up your account",
+      "mobileUi.transition.upgrade.step1",
+      "mobileUi.transition.upgrade.step2",
+      "mobileUi.transition.upgrade.step3",
     ],
-    headline: "Upgrade complete",
-    sub: "Your new plan is active and ready.",
-    cta: "Get started",
+    headline: "mobileUi.transition.upgrade.headline",
+    sub: "mobileUi.transition.upgrade.sub",
+    cta: "mobileUi.transition.upgrade.cta",
   },
 };
 
@@ -238,6 +239,7 @@ export default function TransitionScreen({
   onComplete,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const copy = COPY[variant];
 
   const [step1Visible, setStep1Visible] = useState(false);
@@ -320,17 +322,17 @@ export default function TransitionScreen({
         {/* Steps */}
         <View style={styles.stepsBlock}>
           <StepRow
-            label={copy.steps[0]}
+            label={t(copy.steps[0])}
             visible={step1Visible}
             done={step1Done}
           />
           <StepRow
-            label={copy.steps[1]}
+            label={t(copy.steps[1])}
             visible={step2Visible}
             done={step2Done}
           />
           <StepRow
-            label={copy.steps[2]}
+            label={t(copy.steps[2])}
             visible={step3Visible}
             done={step3Done}
           />
@@ -349,9 +351,9 @@ export default function TransitionScreen({
           >
             {/* Headline */}
             <Text style={[styles.headline, { color: c.text }]}>
-              {copy.headline}
+              {t(copy.headline)}
             </Text>
-            <Text style={[styles.sub, { color: c.text }]}>{copy.sub}</Text>
+            <Text style={[styles.sub, { color: c.text }]}>{t(copy.sub)}</Text>
 
             {/* Rewards row — onboarding only */}
             {variant === "onboarding" &&
@@ -361,14 +363,14 @@ export default function TransitionScreen({
                     <RewardBadge
                       value={`+${xp}`}
                       label="XP"
-                      color={c.primaryBright}
+                      color={c.primaryText}
                       delay={80}
                     />
                   )}
                   {(coins ?? 0) > 0 && (
                     <RewardBadge
                       value={`+${coins}`}
-                      label="Coins"
+                      label={t("onboarding.completionModal.coins")}
                       color={c.accent}
                       delay={200}
                     />
@@ -379,7 +381,7 @@ export default function TransitionScreen({
             {/* CTA — unlocks once all steps done + min 1200ms */}
             {ctaReady && (
               <Button onPress={onComplete} style={styles.cta}>
-                {copy.cta}
+                {t(copy.cta)}
               </Button>
             )}
           </Animated.View>

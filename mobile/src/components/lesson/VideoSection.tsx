@@ -86,8 +86,8 @@ export default function VideoSection({ url, title }: Props) {
   }, [trimmed]);
 
   const onPlaybackError = useMemo(
-    () => () => setErr("Could not play this video."),
-    [],
+    () => () => setErr(t("courses.flow.videoFailed")),
+    [t],
   );
 
   if (!trimmed) {

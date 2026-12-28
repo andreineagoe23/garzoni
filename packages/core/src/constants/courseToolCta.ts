@@ -11,10 +11,10 @@ export const COURSE_TO_TOOL_CTA: Record<
 };
 
 export type ToolPracticeCta = {
+  /** Button text is `tools.practiceCta.<toolSlug>`. */
   toolSlug: string;
   webToolUrl: string;
   mobileToolUrl: string;
-  ctaText: string;
 };
 
 const TOOL_CTA_BY_SKILL_KEY: Record<string, ToolPracticeCta> = {
@@ -22,49 +22,41 @@ const TOOL_CTA_BY_SKILL_KEY: Record<string, ToolPracticeCta> = {
     toolSlug: "budget-planner",
     webToolUrl: "/tools/budget-planner",
     mobileToolUrl: "/(tabs)/tools/budget-planner",
-    ctaText: "Put it to practice in the Budget Planner",
   },
   budget: {
     toolSlug: "budget-planner",
     webToolUrl: "/tools/budget-planner",
     mobileToolUrl: "/(tabs)/tools/budget-planner",
-    ctaText: "Put it to practice in the Budget Planner",
   },
   saving: {
     toolSlug: "savings-goals",
     webToolUrl: "/tools/savings-calculator",
     mobileToolUrl: "/(tabs)/tools/savings-goals",
-    ctaText: "Try this with a savings goal",
   },
   savings: {
     toolSlug: "savings-goals",
     webToolUrl: "/tools/savings-calculator",
     mobileToolUrl: "/(tabs)/tools/savings-goals",
-    ctaText: "Try this with a savings goal",
   },
   investing: {
     toolSlug: "portfolio",
     webToolUrl: "/tools/portfolio",
     mobileToolUrl: "/(tabs)/tools/portfolio",
-    ctaText: "Apply this in the Portfolio tool",
   },
   investment: {
     toolSlug: "portfolio",
     webToolUrl: "/tools/portfolio",
     mobileToolUrl: "/(tabs)/tools/portfolio",
-    ctaText: "Apply this in the Portfolio tool",
   },
   market: {
     toolSlug: "market-explorer",
     webToolUrl: "/tools/market-explorer",
     mobileToolUrl: "/(tabs)/tools/market-explorer",
-    ctaText: "Explore it in Market Explorer",
   },
   inflation: {
     toolSlug: "economic-map",
     webToolUrl: "/tools/economic-map",
     mobileToolUrl: "/(tabs)/tools/economic-map",
-    ctaText: "See the real-world context",
   },
 };
 

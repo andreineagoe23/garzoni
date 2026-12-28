@@ -1,5 +1,6 @@
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
+import { useTranslation } from "react-i18next";
 import { getMediaBaseUrl } from "@garzoni/core";
 import { useThemeColors } from "../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../theme/tokens";
@@ -23,12 +24,13 @@ export default function ConfirmRedeemSheet({
   onConfirm,
   onCancel,
 }: Props) {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
   if (!item) return null;
 
   const cost = item.cost ?? 0;
   const canAfford = balance >= cost;
-  const title = item.title || item.name || "Reward";
+  const title = item.title || item.name || t("duels.challenge.rewardLabel");
 
   const uri = item.image
     ? item.image.startsWith("http")
@@ -78,9 +80,11 @@ export default function ConfirmRedeemSheet({
               { backgroundColor: c.surfaceOffset, borderRadius: radius.full },
             ]}
           >
-            <Text style={[styles.costLabel, { color: c.textMuted }]}>Cost</Text>
+            <Text style={[styles.costLabel, { color: c.textMuted }]}>
+              {t("mobileUi.rewards.cost")}
+            </Text>
             <Text style={[styles.costValue, { color: c.accent }]}>
-              {cost} coins
+              {t("mobileUi.rewards.coins", { count: cost })}
             </Text>
           </View>
 
@@ -88,8 +92,10 @@ export default function ConfirmRedeemSheet({
           <Text
             style={[styles.balance, { color: canAfford ? c.success : c.error }]}
           >
-            Your balance: {balance} coins
-            {!canAfford ? "  (not enough)" : ""}
+            {t("mobileUi.rewards.yourBalance", {
+              coins: t("mobileUi.rewards.coins", { count: balance }),
+            })}
+            {!canAfford ? `  ${t("mobileUi.rewards.notEnough")}` : ""}
           </Text>
 
           {/* Confirm button */}
@@ -109,7 +115,9 @@ export default function ConfirmRedeemSheet({
               <LoadingSpinner size="sm" color={c.textOnPrimary} />
             ) : (
               <Text style={[styles.confirmText, { color: c.textOnPrimary }]}>
-                {isDonate ? "Donate" : "Buy Now"}
+                {isDonate
+                  ? t("rewards.tabs.donate")
+                  : t("mobileUi.rewards.buyNow")}
               </Text>
             )}
           </Pressable>
@@ -124,7 +132,7 @@ export default function ConfirmRedeemSheet({
             accessibilityRole="button"
           >
             <Text style={[styles.cancelText, { color: c.textMuted }]}>
-              Cancel
+              {t("common.cancel")}
             </Text>
           </Pressable>
         </Pressable>

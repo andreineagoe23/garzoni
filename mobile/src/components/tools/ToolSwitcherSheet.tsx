@@ -120,7 +120,7 @@ export default function ToolSwitcherSheet({ visible, onClose }: Props) {
                         <Text
                           style={[
                             styles.toolTitle,
-                            { color: isActive ? c.primary : c.text },
+                            { color: isActive ? c.primaryText : c.text },
                           ]}
                         >
                           {localizedToolTitle(t, tool)}

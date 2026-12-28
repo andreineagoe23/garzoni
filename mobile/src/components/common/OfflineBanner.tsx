@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { spacing, typography } from "../../theme/tokens";
 import { useThemeColors } from "../../theme/ThemeContext";
@@ -8,6 +9,7 @@ import { useThemeColors } from "../../theme/ThemeContext";
 export default function OfflineBanner() {
   const [offline, setOffline] = useState(false);
   const c = useThemeColors();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation("common");
 
   useEffect(() => {
@@ -22,7 +24,10 @@ export default function OfflineBanner() {
 
   return (
     <View
-      style={[styles.banner, { backgroundColor: c.error }]}
+      style={[
+        styles.banner,
+        { backgroundColor: c.error, paddingTop: insets.top + spacing.xs },
+      ]}
       accessibilityRole="alert"
     >
       <Text style={[styles.text, { color: c.white }]}>
@@ -34,7 +39,7 @@ export default function OfflineBanner() {
 
 const styles = StyleSheet.create({
   banner: {
-    paddingVertical: spacing.sm,
+    paddingBottom: spacing.sm,
     paddingHorizontal: spacing.lg,
   },
   text: {

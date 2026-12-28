@@ -96,7 +96,7 @@ export default function CourseDetailScreen() {
       >
         <Text
           style={{
-            color: c.primary,
+            color: c.primaryText,
             fontWeight: "700",
             fontSize: typography.sm,
           }}
@@ -105,7 +105,7 @@ export default function CourseDetailScreen() {
         </Text>
       </Pressable>
     ),
-    [c.primary, t],
+    [c.primaryText, t],
   );
 
   const courseQuery = useQuery({
@@ -325,7 +325,7 @@ function makeCourseStyles(colors: ThemeColors) {
       justifyContent: "center",
       marginRight: spacing.md,
     },
-    indexCircleDone: { backgroundColor: colors.success },
+    indexCircleDone: { backgroundColor: colors.primaryBright },
     indexText: {
       fontSize: typography.sm,
       fontWeight: "700",

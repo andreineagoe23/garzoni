@@ -73,6 +73,7 @@ export type CFODashboardPayload = {
     linked_accounts_available: boolean;
   };
   portfolio: {
+    currency?: string;
     total_value: number;
     total_cost: number;
     total_gain_loss: number;
@@ -97,6 +98,9 @@ export type CFODashboardPayload = {
     by_category: SpendingCat[];
   };
   projections: {
+    currency?: string;
+    /** Savings are in another currency, so they are not added here. */
+    contribution_excluded?: boolean;
     starting_balance: number;
     monthly_contribution: number;
     scenarios: Scenario[];
@@ -197,7 +201,7 @@ export default function CFODashboard({ onReviewSteps, onOpenCoach }: Props) {
   if (loading) {
     return (
       <View style={[styles.center, { padding: spacing.xl }]}>
-        <ActivityIndicator color={c.primary} />
+        <ActivityIndicator color={c.primaryText} />
         <Text
           style={[styles.muted, { color: c.textMuted, marginTop: spacing.sm }]}
         >
@@ -284,7 +288,10 @@ function DashboardHeader({
       <View style={styles.kpiRow}>
         <Kpi
           label={t("tools.cfoDashboard.kpis.netWorth")}
-          primary={formatCurrency(data.net_worth.total, data.currency)}
+          primary={formatCurrency(
+            data.net_worth.total,
+            data.net_worth.currency,
+          )}
           tone="neutral"
         />
         <Kpi
@@ -364,7 +371,12 @@ function Kpi({
   return (
     <View style={[styles.kpi, { borderColor: c.border }]}>
       <Text style={[styles.kpiLabel, { color: c.textMuted }]}>{label}</Text>
-      <Text style={[styles.kpiPrimary, { color }]} numberOfLines={1}>
+      <Text
+        style={[styles.kpiPrimary, { color }]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.6}
+      >
         {primary}
       </Text>
     </View>
@@ -405,7 +417,7 @@ function AICard({
             { borderColor: c.primary, opacity: pressed ? 0.7 : 1 },
           ]}
         >
-          <Text style={[styles.chipText, { color: c.primary }]}>
+          <Text style={[styles.chipText, { color: c.primaryText }]}>
             {t("tools.cfoDashboard.ai.chat").toUpperCase()}
           </Text>
         </Pressable>
@@ -529,10 +541,10 @@ function PortfolioSection({ data }: { data: CFODashboardPayload }) {
       </Text>
       <Text style={[styles.muted, { color: c.textMuted }]}>
         {t("tools.cfoDashboard.portfolio.subtitle", {
-          total: formatCurrency(total, data.currency),
+          total: formatCurrency(total, data.portfolio.currency),
           gain: formatCurrency(
             Math.abs(data.portfolio.total_gain_loss),
-            data.currency,
+            data.portfolio.currency,
           ),
           dir:
             data.portfolio.total_gain_loss >= 0
@@ -582,7 +594,7 @@ function PortfolioSection({ data }: { data: CFODashboardPayload }) {
               {h.symbol.toUpperCase()}
             </Text>
             <Text style={[styles.holdingValue, { color: c.text }]}>
-              {formatCurrencyPrecise(h.value, data.currency)}
+              {formatCurrencyPrecise(h.value, data.portfolio.currency)}
             </Text>
             <Text
               style={[
@@ -591,7 +603,7 @@ function PortfolioSection({ data }: { data: CFODashboardPayload }) {
               ]}
             >
               {h.gain_loss >= 0 ? "+" : "-"}
-              {formatCurrency(Math.abs(h.gain_loss), data.currency)}
+              {formatCurrency(Math.abs(h.gain_loss), data.portfolio.currency)}
             </Text>
           </View>
         ))}
@@ -800,7 +812,7 @@ function ProjectionsSection({ data }: { data: CFODashboardPayload }) {
   const colorMap: Record<"conservative" | "moderate" | "optimistic", string> = {
     conservative: "#9bd1ad",
     moderate: "#2a7347",
-    optimistic: "#1d5330",
+    optimistic: c.primaryText,
   };
   return (
     <View
@@ -813,16 +825,22 @@ function ProjectionsSection({ data }: { data: CFODashboardPayload }) {
         {t("tools.cfoDashboard.projections.title")}
       </Text>
       <Text style={[styles.muted, { color: c.textMuted }]}>
-        {t("tools.cfoDashboard.projections.subtitle", {
-          start: formatCurrency(
-            data.projections.starting_balance,
-            data.currency,
-          ),
-          monthly: formatCurrency(
-            data.projections.monthly_contribution,
-            data.currency,
-          ),
-        })}
+        {t(
+          data.projections.contribution_excluded
+            ? "tools.cfoDashboard.projections.subtitleInvestmentsOnly"
+            : "tools.cfoDashboard.projections.subtitle",
+          {
+            start: formatCurrency(
+              data.projections.starting_balance,
+              data.projections.currency,
+            ),
+            monthly: formatCurrency(
+              data.projections.monthly_contribution,
+              data.projections.currency,
+            ),
+            currency: data.currency,
+          },
+        )}
       </Text>
       <View style={{ marginTop: spacing.md, alignItems: "center" }}>
         <Svg width={W} height={H}>
@@ -868,7 +886,7 @@ function ProjectionsSection({ data }: { data: CFODashboardPayload }) {
               </Text>
               {ten && (
                 <Text style={[styles.scenarioValue, { color: c.text }]}>
-                  {formatCurrency(ten.value, data.currency)}
+                  {formatCurrency(ten.value, data.projections.currency)}
                 </Text>
               )}
               <Text

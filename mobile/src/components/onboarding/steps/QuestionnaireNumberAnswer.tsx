@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput } from "react-native";
 import { brand } from "../../../theme/brand";
 
@@ -14,13 +15,14 @@ const DARK = {
 };
 
 export default function QuestionnaireNumberAnswer({ value, onChange }: Props) {
+  const { t } = useTranslation("common");
   return (
     <TextInput
       style={styles.input}
       value={value}
       onChangeText={onChange}
       keyboardType="numeric"
-      placeholder="Enter a number"
+      placeholder={t("onboarding.enterNumber")}
       placeholderTextColor={DARK.faint}
       returnKeyType="done"
     />

@@ -11,6 +11,7 @@ import { router, Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import Toast from "react-native-toast-message";
+import { useTranslation } from "react-i18next";
 import {
   fetchBadges,
   fetchProfile,
@@ -33,6 +34,7 @@ import { safeImpactAsync } from "../src/utils/safeHaptics";
 import { useScreenGutter } from "../src/utils/platform";
 
 export default function RewardsScreen() {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
   const gutter = useScreenGutter();
   const queryClient = useQueryClient();
@@ -77,16 +79,23 @@ export default function RewardsScreen() {
       setConfirmItem(null);
       Toast.show({
         type: "success",
-        text1: tab === "donate" ? "Donation sent!" : "Reward redeemed!",
-        text2: "Your balance has been updated.",
+        text1:
+          tab === "donate"
+            ? t("mobileUi.rewards.donationSent")
+            : t("mobileUi.rewards.redeemed"),
+        text2: t("mobileUi.rewards.balanceUpdated"),
       });
     },
     onError: (err: unknown) => {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       const msg =
         (err as { response?: { data?: { error?: string } } })?.response?.data
-          ?.error || "Something went wrong. Please try again.";
-      Toast.show({ type: "error", text1: "Failed", text2: msg });
+          ?.error || t("shared.somethingWentWrong");
+      Toast.show({
+        type: "error",
+        text1: t("mobileUi.rewards.failed"),
+        text2: msg,
+      });
     },
   });
 
@@ -121,7 +130,7 @@ export default function RewardsScreen() {
   const listHeader = (
     <View style={{ marginBottom: spacing.md }}>
       <Text style={[styles.balance, { color: c.text }]}>
-        Coin balance:{" "}
+        {t("mobileUi.rewards.coinBalance")}{" "}
         <Text style={{ color: c.accent, fontWeight: "800" }}>{balance}</Text>
       </Text>
       <XPProgressCard points={points} />
@@ -141,12 +150,12 @@ export default function RewardsScreen() {
       >
         <Text
           style={{
-            color: c.primary,
+            color: c.primaryText,
             fontWeight: "800",
             fontSize: typography.sm,
           }}
         >
-          View leaderboard
+          {t("mobileUi.rewards.viewLeaderboard")}
         </Text>
       </Pressable>
       <View style={styles.tabs}>
@@ -168,11 +177,13 @@ export default function RewardsScreen() {
               style={{
                 textAlign: "center",
                 fontWeight: "700",
-                color: tab === tabId ? c.primary : c.textMuted,
+                color: tab === tabId ? c.primaryText : c.textMuted,
                 textTransform: "capitalize",
               }}
             >
-              {tabId === "shop" ? "Shop" : "Donate"}
+              {tabId === "shop"
+                ? t("rewards.tabs.shop")
+                : t("rewards.tabs.donate")}
             </Text>
           </Pressable>
         ))}
@@ -185,7 +196,7 @@ export default function RewardsScreen() {
             marginTop: spacing.lg,
           }}
         >
-          Loading…
+          {t("courseDetail.loading")}
         </Text>
       ) : null}
     </View>
@@ -195,7 +206,7 @@ export default function RewardsScreen() {
     <>
       <Stack.Screen
         options={{
-          title: "Rewards",
+          title: t("nav.rewards"),
           headerShown: true,
         }}
       />
@@ -245,7 +256,7 @@ export default function RewardsScreen() {
                   marginTop: spacing.md,
                 }}
               >
-                Nothing here yet.
+                {t("mobileUi.rewards.empty")}
               </Text>
             ) : null
           }

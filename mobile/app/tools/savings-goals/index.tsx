@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { Stack } from "expo-router";
 import { currencySymbol, normalizeDecimalInput } from "@garzoni/core";
 import { useThemeColors } from "../../../src/theme/ThemeContext";
@@ -21,9 +22,9 @@ import KeyboardAwareScrollView from "../../../src/components/ui/KeyboardAwareScr
 import { useCfoProfile, hasProfileInputs } from "../../../src/state/cfoProfile";
 import WhyThisMattersMobile from "../../../src/components/tools/WhyThisMattersMobile";
 
-const PRESETS: { label: string; form: Partial<SavingsForm> }[] = [
+const PRESETS: { labelKey: string; form: Partial<SavingsForm> }[] = [
   {
-    label: "Emergency fund",
+    labelKey: "tools.goalsTracker.presetEmergency",
     form: {
       savingsGoal: "10000",
       initialAmount: "500",
@@ -33,7 +34,7 @@ const PRESETS: { label: string; form: Partial<SavingsForm> }[] = [
     },
   },
   {
-    label: "House deposit",
+    labelKey: "mobileTools.savings.presetHouse",
     form: {
       savingsGoal: "40000",
       initialAmount: "5000",
@@ -43,7 +44,7 @@ const PRESETS: { label: string; form: Partial<SavingsForm> }[] = [
     },
   },
   {
-    label: "Retirement boost",
+    labelKey: "mobileTools.savings.presetRetirement",
     form: {
       savingsGoal: "250000",
       initialAmount: "10000",
@@ -64,6 +65,7 @@ const DEFAULT_FORM: SavingsForm = {
 
 export default function SavingsGoalsScreen() {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const gutter = useScreenGutter();
   const { profile, setProfile, hydrated } = useCfoProfile();
   const [form, setForm] = useState<SavingsForm>(DEFAULT_FORM);
@@ -119,7 +121,7 @@ export default function SavingsGoalsScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Savings Goals" }} />
+      <Stack.Screen options={{ title: t("mobileTools.titles.savingsGoals") }} />
       <View style={[styles.root, { backgroundColor: c.bg }]}>
         <KeyboardAwareScrollView
           basePaddingBottom={spacing.xxxxl}
@@ -132,14 +134,13 @@ export default function SavingsGoalsScreen() {
         >
           <WhyThisMattersMobile toolSlug="savings-goals" />
           <Text style={[styles.intro, { color: c.textMuted }]}>
-            Project how your savings grow with compound interest. Adjust the
-            inputs or start from a preset.
+            {t("mobileTools.savings.intro")}
           </Text>
 
           <View style={styles.presetRow}>
             {PRESETS.map((p) => (
               <Pressable
-                key={p.label}
+                key={p.labelKey}
                 onPress={() => applyPreset(p.form)}
                 style={[
                   styles.preset,
@@ -147,7 +148,7 @@ export default function SavingsGoalsScreen() {
                 ]}
               >
                 <Text style={[styles.presetText, { color: c.text }]}>
-                  {p.label}
+                  {t(p.labelKey)}
                 </Text>
               </Pressable>
             ))}
@@ -161,31 +162,37 @@ export default function SavingsGoalsScreen() {
             ]}
           >
             <Field
-              label={`Savings goal (${currencySymbol()})`}
+              label={t("mobileTools.savings.goalField", {
+                currency: currencySymbol(),
+              })}
               value={form.savingsGoal}
               onChange={set("savingsGoal")}
               c={c}
             />
             <Field
-              label={`Initial amount (${currencySymbol()})`}
+              label={t("mobileTools.savings.initialField", {
+                currency: currencySymbol(),
+              })}
               value={form.initialAmount}
               onChange={set("initialAmount")}
               c={c}
             />
             <Field
-              label={`Monthly contribution (${currencySymbol()})`}
+              label={t("mobileTools.savings.monthlyField", {
+                currency: currencySymbol(),
+              })}
               value={form.monthlyContribution}
               onChange={set("monthlyContribution")}
               c={c}
             />
             <Field
-              label="Annual interest rate (%)"
+              label={t("mobileTools.savings.rateField")}
               value={form.annualRate}
               onChange={set("annualRate")}
               c={c}
             />
             <Field
-              label="Time horizon (years)"
+              label={t("mobileTools.savings.yearsField")}
               value={form.years}
               onChange={set("years")}
               c={c}
@@ -205,7 +212,7 @@ export default function SavingsGoalsScreen() {
               ]}
             >
               <Text style={[styles.hint, { color: c.textMuted }]}>
-                Enter a time horizon greater than 0 to see your projection.
+                {t("mobileTools.savings.horizonHint")}
               </Text>
             </View>
           )}

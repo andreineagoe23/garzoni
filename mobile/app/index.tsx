@@ -168,6 +168,12 @@ export default function Index() {
                 { subscription_plan_id?: string | null } | undefined
             )?.subscription_plan_id,
           );
+        // The plans come after the first lesson. Not cached, so a later launch
+        // still shows them if the lesson screen never got to.
+        if (!chosen && profile.first_lesson_at === null) {
+          setPlanStatus("chosen");
+          return;
+        }
         setPlanStatus(chosen ? "chosen" : "not_chosen");
         await setPlanChosenCache();
       } catch {

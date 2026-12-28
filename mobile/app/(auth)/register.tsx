@@ -166,7 +166,9 @@ export default function RegisterScreen() {
         response?: { data?: { detail?: string; [k: string]: unknown } };
       };
       if (!err.response) {
-        setError(formatAuthRequestError(e, t("auth.register.registerFailed")));
+        setError(
+          formatAuthRequestError(e, t("auth.register.registerFailed"), t),
+        );
       } else {
         const detail = err.response?.data?.detail;
         if (typeof detail === "string") {
@@ -383,7 +385,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   bottomText: { fontSize: 13, color: DARK.muted },
-  bottomLink: { fontSize: 13, color: DARK.primaryBright, fontWeight: "600" },
+  bottomLink: { fontSize: 13, color: DARK.primaryText, fontWeight: "600" },
   // Back sits left of Skip on one row. Equal flex rather than a centred pair so
   // each keeps a full-height tap target instead of two small adjacent ones.
   secondaryRow: { flexDirection: "row", gap: 12 },
@@ -403,5 +405,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 12,
   },
-  consentNoticeLink: { color: DARK.primaryBright, fontWeight: "600" },
+  consentNoticeLink: { color: DARK.primaryText, fontWeight: "600" },
 });

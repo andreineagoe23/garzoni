@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput } from "react-native";
 import { brand } from "../../../theme/brand";
 
@@ -19,6 +20,7 @@ export default function QuestionnaireTextAnswer({
   onChange,
   multiline,
 }: Props) {
+  const { t } = useTranslation("common");
   return (
     <TextInput
       style={[styles.input, multiline && styles.multi]}
@@ -26,7 +28,7 @@ export default function QuestionnaireTextAnswer({
       onChangeText={onChange}
       multiline={multiline}
       numberOfLines={multiline ? 4 : 1}
-      placeholder="Type your answer…"
+      placeholder={t("onboarding.typeAnswer")}
       placeholderTextColor={DARK.faint}
       returnKeyType={multiline ? "default" : "done"}
     />

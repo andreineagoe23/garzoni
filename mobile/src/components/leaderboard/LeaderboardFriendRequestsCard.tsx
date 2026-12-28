@@ -146,7 +146,7 @@ export default function LeaderboardFriendRequestsCard() {
                     { backgroundColor: `${c.primary}18` },
                   ]}
                 >
-                  <Ionicons name="person" size={20} color={c.primary} />
+                  <Ionicons name="person" size={20} color={c.primaryText} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.reqName, { color: c.text }]}>

@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import { ImpactBadge } from "./ImpactBadge";
@@ -9,6 +10,7 @@ type Props = { event: CalendarEvent };
 
 export function EventCard({ event }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
 
   return (
     <View
@@ -40,14 +42,14 @@ export function EventCard({ event }: Props) {
         <View style={[styles.dataRow, { borderTopColor: c.border }]}>
           {event.forecast != null && (
             <DataItem
-              label="Forecast"
+              label={t("mobileMarkets.calendar.forecast")}
               value={event.forecast}
               color={c.textMuted}
             />
           )}
           {event.actual != null && (
             <DataItem
-              label="Actual"
+              label={t("mobileMarkets.calendar.actual")}
               value={event.actual}
               color={c.text}
               highlight

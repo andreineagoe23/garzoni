@@ -302,6 +302,12 @@ export function useLessonFlow(
     lessonJustCompletedRef.current = false;
     return v;
   }, []);
+  const firstLessonRef = useRef(false);
+  const takeFirstLessonCompleted = useCallback(() => {
+    const v = firstLessonRef.current;
+    firstLessonRef.current = false;
+    return v;
+  }, []);
 
   // Shared by both write paths. The flow finishes most lessons through
   // complete_section, which reports `lesson_completed` when its section was the
@@ -312,11 +318,13 @@ export function useLessonFlow(
         | {
             missions?: MissionDelta[];
             missions_completed_now?: MissionDelta[];
+            is_first_lesson?: boolean;
           }
         | undefined,
       lessonId: number | string,
     ) => {
       lessonJustCompletedRef.current = true;
+      if (payload?.is_first_lesson) firstLessonRef.current = true;
       // lesson_completed funnel event is emitted server-side; fire Amplitude +
       // Customer.io client-side only (recordFunnelEvent here would double-count).
       trackAnalyticsEvent("lesson_completed", {
@@ -363,8 +371,6 @@ export function useLessonFlow(
         section_id: Number(sectionId),
         course_id: courseId,
       });
-      // Deliberately not setting firstLessonCelebration here: it arms the
-      // post_first_lesson paywall CTA, which stays dormant for now.
       if (data?.data?.lesson_completed && data.data.lesson_id != null) {
         onLessonCompleted(data.data, data.data.lesson_id);
       }
@@ -407,14 +413,6 @@ export function useLessonFlow(
     }
   }, [currentItem, completeSectionMutation, completeLessonMutation]);
 
-  const goNext = useCallback(() => {
-    if (isLast) {
-      setCourseComplete(true);
-      return;
-    }
-    setCurrentIndex((i) => Math.min(i + 1, flowItems.length - 1));
-  }, [isLast, flowItems.length]);
-
   const goPrev = useCallback(() => {
     setCurrentIndex((i) => Math.max(i - 1, 0));
   }, []);
@@ -435,8 +433,9 @@ export function useLessonFlow(
     setMissionCompletedNow,
     firstLessonCelebration,
     takeLessonJustCompleted,
-    goNext,
+    takeFirstLessonCompleted,
     goPrev,
+    goTo: setCurrentIndex,
     handleCompleteCurrent,
     completeSectionMutation,
     completeLessonMutation,

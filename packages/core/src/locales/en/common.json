@@ -164,7 +164,8 @@
       "xpGained": "+{{count}} XP",
       "skillsImproved_one": "{{count}} skill improved",
       "skillsImproved_other": "{{count}} skills improved",
-      "skillsImproved": "Skills improved"
+      "skillsImproved": "Skills improved",
+      "skillsImproved_few": "{{count}} skills improved"
     },
     "cta": {
       "doReviews": "Do Reviews",
@@ -178,7 +179,9 @@
       "continueWhereLeftOff": "Continue where you left off",
       "continueLearningReason": "Continue your learning journey",
       "missionsAvailable": "Missions available",
-      "reviewsDue": "Reviews due"
+      "reviewsDue": "Reviews due",
+      "reviewsDue_few": "{{count}} reviews due",
+      "missionsAvailable_few": "{{count}} missions available"
     },
     "pathCard": {
       "continue": "Continue",
@@ -326,7 +329,9 @@
         "mission": "Missions can boost XP and keep your streak active.",
         "continue": "Continue where you left off to deepen this skill.",
         "start": "Start your first lesson to unlock personalized insights."
-      }
+      },
+      "reviewsDue_few": "{{count}} reviews due",
+      "missionsActive_few": "{{count}} active missions"
     },
     "entitlementUsage": {
       "dailyUsage": "Daily Usage",
@@ -353,7 +358,8 @@
       "loadingSubtitle": "Garzoni is checking your lessons, reviews, and practice.",
       "fallbackTitle": "Choose your next topic",
       "fallbackSubtitle": "Browse the course library and start learning."
-    }
+    },
+    "homeTitle": "Home"
   },
   "welcome": {
     "referral": {
@@ -1471,7 +1477,8 @@
         "afterYears": "after {{years}} years",
         "conservative": "Conservative",
         "moderate": "Moderate",
-        "optimistic": "Optimistic"
+        "optimistic": "Optimistic",
+        "subtitleInvestmentsOnly": "Investments only, starting {{start}}. Your savings are in {{currency}}, so they aren't added."
       }
     },
     "cfoCoach": {
@@ -1789,7 +1796,8 @@
         "totalValueBullet": "Total value is {{value}} with {{gainOrLoss}} of {{pct}}% overall.",
         "gain": "a gain",
         "loss": "a loss"
-      }
+      },
+      "investment_few": "investments"
     },
     "calendarEmbed": {
       "title": "Economic Calendar",
@@ -1888,7 +1896,8 @@
       "tip3": "Lower the return rate to stress-test projections",
       "projectedValue": "Projected Value in {{years}} year",
       "projectedValue_one": "Projected Value in {{years}} year",
-      "projectedValue_other": "Projected Value in {{years}} years"
+      "projectedValue_other": "Projected Value in {{years}} years",
+      "projectedValue_few": "Projected Value in {{years}} years"
     },
     "forex": {
       "title": "Forex Pip & Position Calculator",
@@ -1957,7 +1966,11 @@
         "done": "Saved {{count}} transactions",
         "done_one": "Saved {{count}} transaction",
         "doneHint": "They now feed your budget envelopes, alerts and Personal CFO.",
-        "openPlanner": "Open Budget Planner"
+        "openPlanner": "Open Budget Planner",
+        "hintFree_other": "You have {{count}} free saves left. Saving tracks this spending over time and feeds your Personal CFO.",
+        "hintFree_few": "You have {{count}} free saves left. Saving tracks this spending over time and feeds your Personal CFO.",
+        "done_other": "Saved {{count}} transactions",
+        "done_few": "Saved {{count}} transactions"
       },
       "history": {
         "title": "Saved imports",
@@ -1968,7 +1981,9 @@
         "empty": "Nothing saved yet. Analyse a statement, then save it to track it over time.",
         "freeUsed": "You've used your free save. Upgrade to keep adding months.",
         "meta_one": "{{count}} transaction · {{range}}",
-        "openHint": "Tap a saved import to see its analysis again."
+        "openHint": "Tap a saved import to see its analysis again.",
+        "meta_other": "{{count}} transactions · {{range}}",
+        "meta_few": "{{count}} transactions · {{range}}"
       },
       "errors": {
         "parseFailed": "We couldn't read that file. Make sure it's a CSV export from your bank.",
@@ -2006,6 +2021,13 @@
         "essential": "Essentials",
         "discretionary": "Everything else"
       }
+    },
+    "practiceCta": {
+      "budget-planner": "Put it to practice in the Budget Planner",
+      "savings-goals": "Try this with a savings goal",
+      "portfolio": "Apply this in the Portfolio tool",
+      "market-explorer": "Explore it in Market Explorer",
+      "economic-map": "See the real-world context"
     }
   },
   "missions": {
@@ -2730,11 +2752,12 @@
       "loadingUserInfo": "Loading user info...",
       "points": "Points",
       "streak_one": "Day Streak",
-      "streak_other": "Days Streak",
+      "streak_other": "Day Streak",
       "learningProgress": "Learning Progress",
       "overallCompletion": "Overall Completion",
       "pathProgress": "Path Progress",
-      "streak": "streak"
+      "streak": "streak",
+      "streak_few": "Day Streak"
     }
   },
   "chatbot": {
@@ -2920,6 +2943,8 @@
       "noAccount": "Don't have an account?",
       "signUpNow": "Sign up now",
       "sessionExpired": "Your session has expired. Please log in again.",
+      "invalidCredentials": "Invalid username or password.",
+      "connectionError": "Cannot connect to the server. Please check your internet connection and try again.",
       "loginFailed": "Login failed. Please try again.",
       "networkError": "Could not reach server. Check that the backend is running and CORS is configured.",
       "unexpectedError": "An unexpected error occurred. Please try again.",
@@ -3163,7 +3188,7 @@
     "free": "Free",
     "trialDays": "{{count}} day trial",
     "trialDays_one": "{{count}} day trial",
-    "trialDays_other": "{{count}} days trial",
+    "trialDays_other": "{{count}} day trial",
     "perMonth": "month",
     "perYear": "year",
     "billingYearly": "Yearly",
@@ -3251,7 +3276,8 @@
       "today": "Today — full access unlocked",
       "reminder": "Day {{day}} — we remind you before your trial ends",
       "charged": "Day {{day}} — subscription starts"
-    }
+    },
+    "trialDays_few": "{{count}} day trial"
   },
   "onboarding": {
     "changeLaterHint": "You can change this anytime in Settings",
@@ -3367,7 +3393,20 @@
     "welcomeTitle": "Welcome",
     "finish": "Finish",
     "continue": "Continue",
-    "skipQuestion": "Skip this question"
+    "skipQuestion": "Skip this question",
+    "building": "Building your path",
+    "readyLead": "Your path is",
+    "readyEm": "ready",
+    "readySub": "We built it around what you actually want to learn.",
+    "coins": "Coins",
+    "prepared": "What we prepared",
+    "startLearning": "Start learning",
+    "typeAnswer": "Type your answer…",
+    "enterNumber": "Enter a number",
+    "preparing": "Preparing your onboarding",
+    "preparingSub": "Loading your progress and personalizing what comes next.",
+    "nextQuestion": "Curating your next question",
+    "nextQuestionSub": "We are syncing your answers and preparing the next step."
   },
   "footer": {
     "tagline": "Learn money skills with lessons, missions, and practice.",
@@ -3445,7 +3484,11 @@
       "cellsWrong": "Some cells are incorrect. Try again.",
       "budgetTotalHint": "Total must equal {{total}}. Current: {{current}}",
       "notQuiteTryAgain": "Not quite. Try again.",
-      "alreadyAnswered": "You've already answered this one."
+      "alreadyAnswered": "You've already answered this one.",
+      "expectedRange": "Expected {{expected}} ± {{tolerance}}",
+      "expected": "Expected {{expected}}",
+      "tryAgain": "Try again",
+      "time": "Time"
     },
     "errors": {
       "loadFailed": "Failed to load exercises. Please try again later.",
@@ -3500,7 +3543,17 @@
       "allHintsShown": "All hints shown",
       "categoryPickerTitle": "Category",
       "typePickerTitle": "Exercise type",
-      "allCategories": "All categories"
+      "allCategories": "All categories",
+      "coachPromptMissed": "Garzoni wants to explain the exercises I missed. Start with: {{question}}",
+      "thisExercise": "this exercise",
+      "coachPromptHelp": "Help me understand this exercise: {{question}}",
+      "askGarzoni": "Ask Garzoni",
+      "readyTitle": "Ready?",
+      "readyBody": "Start a {{count}}-question practice session on {{topic}}. Estimated time: 3-5 minutes.",
+      "mixedPractice": "mixed practice",
+      "startSession": "Start session",
+      "explainMissed": "Garzoni wants to explain",
+      "reviewsDueTap_few": "{{count}} reviews due — tap to start"
     },
     "reviewQueue": {
       "title": "Review Queue",
@@ -4334,5 +4387,730 @@
     "tooltipContinue": "Continue",
     "tooltipReview": "Review",
     "tooltipUnlock": "Unlock with Plus"
+  },
+  "streakRestore": {
+    "title_one": "You lost a {{count}}-day streak",
+    "title_other": "You lost a {{count}}-day streak",
+    "bodyFreeze": "You missed yesterday. Use a streak freeze today to get it back.",
+    "bodyCoins": "You missed yesterday. Spend {{coins}} coins today to get it back.",
+    "needCoins": "You need {{coins}} coins or a streak freeze to get it back today.",
+    "balance": "Balance",
+    "useFreeze": "Use a streak freeze ({{left}} left)",
+    "useCoins": "Restore for {{coins}} 🪙",
+    "busy": "Restoring…",
+    "notNow": "Not now",
+    "doneTitle": "Streak restored!",
+    "doneCoins": "Used {{coins}} coins to restore your streak.",
+    "doneFreeze": "Your streak freeze saved the day!",
+    "failedTitle": "Couldn't restore streak",
+    "failedBody": "Something went wrong. Try again.",
+    "title_few": "You lost a {{count}}-day streak"
+  },
+  "mobilePortfolio": {
+    "assetType": {
+      "stock": "Stock",
+      "crypto": "Crypto",
+      "etf": "ETF",
+      "bond": "Bond",
+      "fund": "Fund",
+      "commodity": "Commodity",
+      "real_estate": "Real Estate",
+      "other": "Other"
+    },
+    "allocationType": {
+      "stock": "Stock",
+      "crypto": "Crypto",
+      "etf": "Etf",
+      "bond": "Bond",
+      "fund": "Fund",
+      "commodity": "Commodity",
+      "real_estate": "Real estate",
+      "other": "Other"
+    },
+    "empty": {
+      "title": "No holdings yet",
+      "body": "Add your first investment to track your portfolio's performance and get personalised insights.",
+      "tryStock": "Try AAPL Stock",
+      "tryCrypto": "Try Bitcoin"
+    },
+    "virtualEmpty": {
+      "badge": "MISSION AVAILABLE",
+      "title": "Make your first virtual trade",
+      "body": "Buy any stock or crypto with your $10,000 virtual cash. No real money — just learn how markets work.",
+      "rewardBadge": "First Investor Badge",
+      "cta": "Explore the Market →"
+    },
+    "risk": {
+      "low": "Low Risk",
+      "moderate": "Moderate Risk",
+      "high": "High Risk"
+    },
+    "goodFit": "Good Fit",
+    "loadError": "Failed to load portfolio. Pull down to retry.",
+    "deleteError": "Could not delete holding. Please try again.",
+    "problems": {
+      "single": "You only have one investment — this concentrates all your risk.",
+      "highConcentration": "Your largest holding is {{pct}}% of your portfolio — highly concentrated.",
+      "concentration": "Your largest holding is {{pct}}% of your portfolio.",
+      "crypto": "Over half your portfolio is in crypto — high volatility."
+    },
+    "bullets": {
+      "down": "Your portfolio is down on paper — consider reviewing your positions.",
+      "assetClasses": "You're spread across {{count}} asset classes.",
+      "assetClasses_one": "You're spread across {{count}} asset classes.",
+      "assetClasses_few": "You're spread across {{count}} asset classes.",
+      "assetClasses_other": "You're spread across {{count}} asset classes.",
+      "stocks": "Stocks make up {{pct}}% of your portfolio.",
+      "crypto": "Crypto makes up {{pct}}% of your portfolio.",
+      "totalGain": "Total portfolio value: {{value}} (gain of {{pct}})",
+      "totalLoss": "Total portfolio value: {{value}} (loss of {{pct}})"
+    },
+    "insights": {
+      "concentration": {
+        "title": "High Concentration Risk",
+        "meaning": "{{pct}}% of your portfolio is in one asset.",
+        "why": "A single holding dominating your portfolio means one bad event can wipe out significant value.",
+        "step1": "Consider adding 2–3 more positions",
+        "step2": "Target no single holding above 25–30%"
+      },
+      "diversification": {
+        "title": "Limited Diversification",
+        "why": "Diversification reduces the impact of any single asset performing poorly.",
+        "step1": "Explore ETFs for instant diversification",
+        "step2": "Consider adding a different asset class",
+        "meaning": "You have {{count}} holding — portfolios typically benefit from more variety.",
+        "meaning_one": "You have {{count}} holding — portfolios typically benefit from more variety.",
+        "meaning_few": "You have {{count}} holdings — portfolios typically benefit from more variety.",
+        "meaning_other": "You have {{count}} holdings — portfolios typically benefit from more variety."
+      },
+      "volatility": {
+        "title": "Crypto Volatility Exposure",
+        "meaning": "{{pct}}% of your portfolio is in crypto assets.",
+        "why": "Crypto can drop 50%+ in short periods — your portfolio will see larger swings.",
+        "step1": "Review your risk tolerance",
+        "step2": "Consider balancing with more stable assets"
+      },
+      "drawdown": {
+        "title": "Portfolio in Drawdown",
+        "meaning": "Your portfolio is currently down more than 10% from cost.",
+        "why": "Drawdowns are normal, but reviewing fundamentals helps decide whether to hold or cut.",
+        "step1": "Revisit the thesis for your biggest losers",
+        "step2": "Avoid emotional selling — stick to your plan"
+      },
+      "healthy": {
+        "title": "Portfolio Looks Balanced",
+        "meaning": "No major red flags detected in your current allocation.",
+        "why": "A diversified, low-concentration portfolio weathers market swings better.",
+        "step1": "Keep adding to your positions regularly",
+        "step2": "Review allocation every 3–6 months"
+      }
+    },
+    "nextAction": {
+      "learn": "Learn about diversification →",
+      "adjust": "Consider rebalancing →",
+      "explore": "Explore more assets →"
+    },
+    "ai": {
+      "error": "Could not generate AI explanation right now. Please try again.",
+      "title": "AI Portfolio Take",
+      "caption": "Powered by your portfolio snapshot • Not financial advice",
+      "loading": "Analyzing your portfolio…",
+      "cta": "What does this mean for me?"
+    },
+    "share": {
+      "heading": "My Portfolio Summary",
+      "totalValue": "Total Value: {{value}}",
+      "totalGainLoss": "Total Gain/Loss: {{value}} ({{pct}})",
+      "holdings": "Holdings:",
+      "title": "My Portfolio",
+      "button": "Share",
+      "a11y": "Share portfolio summary"
+    },
+    "mode": {
+      "real": "Real",
+      "virtual": "Virtual"
+    },
+    "virtualCash": "Virtual cash:",
+    "assetAllocation": "Asset Allocation",
+    "insight": {
+      "title": "Portfolio Insight",
+      "isRisky": "Is it risky?",
+      "riskLow": "Risk looks reasonable",
+      "riskModerate": "Some concentration risk",
+      "riskHigh": "High risk — diversify",
+      "biggestIssue": "Biggest issue",
+      "nothingMajor": "Nothing major detected",
+      "actOn": "Insights you can act on",
+      "whatItMeans": "What it means",
+      "whyItMatters": "Why it matters",
+      "nextSteps": "Next steps",
+      "less": "Less",
+      "more": "More",
+      "a11yExpand": "{{title}} insight. Tap to expand.",
+      "a11yCollapse": "{{title}} insight. Tap to collapse."
+    },
+    "confidence": {
+      "low": "low confidence",
+      "medium": "medium confidence",
+      "high": "high confidence"
+    },
+    "holdings": "Holdings",
+    "entries": "{{count}} entry",
+    "entries_one": "{{count}} entry",
+    "entries_few": "{{count}} entries",
+    "entries_other": "{{count}} entries",
+    "investments": "investment",
+    "investments_one": "investment",
+    "investments_few": "investments",
+    "investments_other": "investments",
+    "firstInvestorBanner": "+{{xp}} XP — First Investor!",
+    "add": {
+      "title": "Add Holding",
+      "a11y": "Add holding",
+      "adding": "Adding…",
+      "resize": "Resize sheet",
+      "assetType": "Asset Type",
+      "symbol": "Symbol",
+      "symbolPlaceholder": "Search Apple, BTC, TSLA…",
+      "getPrice": "Get Price",
+      "searching": "Searching…",
+      "freshQuote": "Fetch fresh quote",
+      "livePrice": "Live price: {{price}}",
+      "quantity": "Quantity",
+      "quantityPlaceholder": "e.g. 10",
+      "price": "Purchase Price (USD)",
+      "pricePlaceholder": "e.g. 185.00",
+      "priceHint": "This is your buy price (cost basis). \"Get Price\" does not overwrite it once you edit it.",
+      "date": "Purchase Date (YYYY-MM-DD)",
+      "dateHint": "Profit/Loss is computed from your buy price until now.",
+      "errors": {
+        "priceNotFound": "Price not found for that symbol",
+        "priceFetch": "Could not fetch price",
+        "enterSymbol": "Enter a symbol first",
+        "required": "Symbol, quantity, and purchase price are required",
+        "dateFormat": "Purchase date must be valid and use YYYY-MM-DD format",
+        "dateFuture": "Purchase date cannot be in the future",
+        "failed": "Failed to add entry"
+      }
+    },
+    "card": {
+      "menuPrompt": "What would you like to do?",
+      "deleteTitle": "Delete holding",
+      "deleteBody": "Remove {{symbol}} from your portfolio?",
+      "a11y": "{{symbol}} holding. Long press for options.",
+      "noLivePrice": "No live price",
+      "qty": "Qty",
+      "buyPrice": "Buy price",
+      "now": "Now",
+      "pnl": "P&L",
+      "bought": "Bought",
+      "held": "Held",
+      "heldDays": "{{count}}d",
+      "heldDays_one": "{{count}}d",
+      "heldDays_few": "{{count}}d",
+      "heldDays_other": "{{count}}d"
+    },
+    "pie": {
+      "allocation": "Allocation",
+      "empty": "Add holdings to see your split",
+      "a11y": "Asset allocation total {{value}}",
+      "total": "Total"
+    },
+    "summary": {
+      "value": "Portfolio Value",
+      "live": "LIVE",
+      "updated": "updated {{age}}",
+      "justNow": "just now",
+      "minsAgo": "{{mins}}m ago",
+      "currentMarketValue": "current market value",
+      "gainLoss": "Total Gain / Loss",
+      "vsCost": "vs cost basis {{value}}",
+      "since": "since {{date}}"
+    }
+  },
+  "mobileMarkets": {
+    "tabs": {
+      "stocks": "Stocks"
+    },
+    "search": {
+      "stocks": "Search stocks (e.g. AAPL)",
+      "crypto": "Search crypto (e.g. bitcoin)",
+      "forex": "Search forex (e.g. EUR/USD)"
+    },
+    "missingPrices": "Live price unavailable for {{count}} result(s). Try again in a moment or open the asset for a fresh quote.",
+    "missingPrices_one": "Live price unavailable for {{count}} result(s). Try again in a moment or open the asset for a fresh quote.",
+    "missingPrices_few": "Live price unavailable for {{count}} result(s). Try again in a moment or open the asset for a fresh quote.",
+    "missingPrices_other": "Live price unavailable for {{count}} result(s). Try again in a moment or open the asset for a fresh quote.",
+    "quote": {
+      "unavailable": "Live price unavailable. Pull to refresh or try again shortly.",
+      "loadError": "Could not load quote. Check your connection and try again.",
+      "loading": "Loading quote…",
+      "noData": "No data available.",
+      "open": "Open",
+      "high": "High",
+      "low": "Low",
+      "volume": "Volume",
+      "marketCap": "Mkt Cap"
+    },
+    "buy": {
+      "successTitle": "Trade executed!",
+      "successBody": "Bought ${{amount}} of {{symbol}} with virtual cash.\nRemaining balance: ${{remaining}}",
+      "failedTitle": "Trade failed",
+      "failedBody": "Could not complete purchase. Try again.",
+      "title": "Buy {{symbol}} with Virtual Cash",
+      "amount": "Dollar amount to spend",
+      "confirm": "Confirm Buy"
+    },
+    "track": {
+      "successBody": "{{quantity}} {{symbol}} tracked as a real holding.",
+      "failedTitle": "Could not add holding",
+      "failedBody": "Please check the values and try again.",
+      "title": "Track Real {{symbol}} Holding",
+      "quantityPlaceholder": "e.g. 0.05",
+      "date": "Purchase date (YYYY-MM-DD)",
+      "datePlaceholder": "YYYY-MM-DD"
+    },
+    "noResults": "No results for \"{{query}}\"",
+    "empty": {
+      "title": "Search markets",
+      "body": "Search for stocks, crypto, or forex pairs above."
+    },
+    "topStories": "Top stories by TradingView",
+    "calendar": {
+      "loadError": "Could not load calendar events.",
+      "notLoaded": "No events loaded",
+      "emptyTitle": "No events",
+      "empty": {
+        "all": "No events this period.",
+        "high": "No high-impact events this period.",
+        "medium": "No medium-impact events this period.",
+        "low": "No low-impact events this period."
+      },
+      "filter": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "badge": {
+        "high": "High",
+        "medium": "Med",
+        "low": "Low"
+      },
+      "forecast": "Forecast",
+      "actual": "Actual"
+    }
+  },
+  "mobileWelcome": {
+    "streak": {
+      "eyebrow": "Daily practice",
+      "headline": "Learn finance that <em>actually sticks</em>",
+      "sub": "Build streaks, earn XP, and progress through guided lessons designed for daily momentum."
+    },
+    "tools": {
+      "eyebrow": "Your toolkit",
+      "headline": "AI-powered tools <em>for your money</em>",
+      "sub": "Use calculators, simulations, and guided insights to practice smarter decisions with confidence."
+    },
+    "plans": {
+      "eyebrow": "Start anywhere",
+      "headline": "<em>Start free.</em> Upgrade when it fits.",
+      "sub": "Tap a plan to see what you unlock. Starter is free forever."
+    },
+    "mock": {
+      "days": ["M", "T", "W", "T", "F", "S", "S"],
+      "lessonMeta": "LESSON 2 · 4 MIN",
+      "lessonTitle": "Interest that compounds",
+      "currentStreak": "CURRENT STREAK",
+      "dayCount": "Day 3",
+      "simulator": "SIMULATOR",
+      "debtPayoff": "Debt payoff",
+      "projection": "PROJECTION",
+      "savings": "10-year savings",
+      "calculator": "CALCULATOR",
+      "monthlyBudget": "Monthly budget",
+      "budgetAmount": "£2,840",
+      "needs": "Needs 42%",
+      "wants": "Wants 28%",
+      "save": "Save 30%"
+    },
+    "tiers": {
+      "starter": {
+        "tag": "Free forever",
+        "perk1": "Core lessons & daily streaks",
+        "perk2": "Basic XP, coins, and badges",
+        "perk3": "Leaderboards and missions"
+      },
+      "plus": {
+        "tag": "Personalised path",
+        "perk1": "Tailored learning path",
+        "perk2": "Expanded lesson library",
+        "perk3": "Priority AI tutor chats"
+      },
+      "pro": {
+        "tag": "Full toolkit",
+        "perk1": "Full financial toolkit",
+        "perk2": "Advanced simulations & analytics",
+        "perk3": "Early access to new tools"
+      },
+      "planLabel": "{{name}} plan",
+      "recommended": "RECOMMENDED"
+    },
+    "watchDemoLabel": "Watch the Garzoni demo video",
+    "watchDemo": "Watch demo",
+    "closeDemo": "Close demo video"
+  },
+  "mobileUi": {
+    "common": {
+      "upgradeToPro": "Upgrade to Pro",
+      "permissionRequired": "Permission required",
+      "days": "{{count}} day",
+      "days_one": "{{count}} day",
+      "days_few": "{{count}} days",
+      "days_other": "{{count}} days",
+      "sendFeedback": "Send Feedback",
+      "daysAgo": "{{count}} day ago",
+      "daysAgo_one": "{{count}} day ago",
+      "daysAgo_few": "{{count}} days ago",
+      "daysAgo_other": "{{count}} days ago"
+    },
+    "rewards": {
+      "coins": "{{count}} coin",
+      "coins_one": "{{count}} coin",
+      "coins_few": "{{count}} coins",
+      "coins_other": "{{count}} coins",
+      "donationSent": "Donation sent!",
+      "redeemed": "Reward redeemed!",
+      "balanceUpdated": "Your balance has been updated.",
+      "failed": "Failed",
+      "coinBalance": "Coin balance:",
+      "viewLeaderboard": "View leaderboard",
+      "empty": "Nothing here yet.",
+      "cost": "Cost",
+      "yourBalance": "Your balance: {{coins}}",
+      "notEnough": "(not enough)",
+      "buyNow": "Buy Now",
+      "buy": "Buy"
+    },
+    "scan": {
+      "permissionBody": "Photo library access is needed to scan receipts.",
+      "failedBody": "Could not scan image.",
+      "failedTitle": "Scan failed",
+      "title": "Scan Receipt",
+      "proTitle": "Receipt Scan is Pro-only",
+      "proBody": "Upgrade to Pro to scan receipts and statements. Garzoni will analyse your spending and recommend the perfect lesson.",
+      "analysing": "Analysing…",
+      "pick": "Pick Photo / Receipt",
+      "reading": "Garzoni is reading your spending…",
+      "insight": "Spending Insight",
+      "breakdown": "Breakdown",
+      "tip": "Garzoni's Tip",
+      "lessons": "Lessons for You"
+    },
+    "voice": {
+      "title": "Voice Tutor",
+      "unavailableTitle": "Not available",
+      "unavailableBody": "Voice requires a development build with expo-audio.",
+      "permissionBody": "Microphone access is needed for the voice tutor.",
+      "failed": "Could not process voice.",
+      "proTitle": "Voice Tutor is Pro-only",
+      "proBody": "Upgrade to Pro to speak directly with Garzoni and get instant spoken answers.",
+      "empty": "Hold the button to ask Garzoni anything about finance.",
+      "hold": "Hold to speak",
+      "recording": "Recording… release to send",
+      "processing": "Processing…"
+    },
+    "chat": {
+      "voiceTutor": "Voice tutor"
+    },
+    "settings": {
+      "managePlan": "Manage Plan",
+      "help": "Help & Feedback"
+    },
+    "profile": {
+      "share": "Share profile",
+      "shareMessage": "I'm building money skills on Garzoni — {{name}}"
+    },
+    "learn": {
+      "pathFallback": "Path {{id}}",
+      "loadFailed": "Failed to load courses.",
+      "filterEmpty": "No courses match this filter. Tap <all>All</all> above to see every course in this path.",
+      "pathEmpty": "No courses for this path yet."
+    },
+    "quiz": {
+      "invalidCourse": "Invalid course.",
+      "totalXp": "Total XP: {{points}}",
+      "correctAnswer": "Correct answer: {{answer}}"
+    },
+    "friend": {
+      "ranksAhead": "{{count}} rank ahead",
+      "ranksAhead_one": "{{count}} rank ahead",
+      "ranksAhead_few": "{{count}} ranks ahead",
+      "ranksAhead_other": "{{count}} ranks ahead",
+      "ranksBehind": "{{count}} rank behind",
+      "ranksBehind_one": "{{count}} rank behind",
+      "ranksBehind_few": "{{count}} ranks behind",
+      "ranksBehind_other": "{{count}} ranks behind",
+      "streakAhead": "{{count}}-day streak lead",
+      "streakAhead_one": "{{count}}-day streak lead",
+      "streakAhead_few": "{{count}}-day streak lead",
+      "streakAhead_other": "{{count}}-day streak lead",
+      "streakBehind": "{{count}} day behind on streak",
+      "streakBehind_one": "{{count}} day behind on streak",
+      "streakBehind_few": "{{count}} days behind on streak",
+      "streakBehind_other": "{{count}} days behind on streak"
+    },
+    "wager": {
+      "daysLeft": "{{count}} day left",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_few": "{{count}} days left",
+      "daysLeft_other": "{{count}} days left"
+    },
+    "push": {
+      "channels": {
+        "streak": {
+          "name": "Streak reminders",
+          "description": "Nudges to keep your daily streak alive."
+        },
+        "lessons": {
+          "name": "Lessons & progress",
+          "description": "New lessons, weekly progress, and coaching nudges."
+        },
+        "billing": {
+          "name": "Billing & account",
+          "description": "Payments, renewals, and subscription changes."
+        },
+        "marketing": {
+          "name": "Offers & announcements",
+          "description": "Occasional news and offers."
+        },
+        "default": {
+          "name": "General",
+          "description": "Everything else."
+        }
+      },
+      "web": "Push is not available on web.",
+      "notYet": "Notification permission not granted yet.",
+      "denied": "Notification permission was not granted.",
+      "noToken": "Could not read Expo push token.",
+      "enabled": "Notifications enabled.",
+      "failed": "Push registration failed."
+    },
+    "errors": {
+      "app": "The app ran into an unexpected error. Please restart it.",
+      "screen": "This screen hit an unexpected error. You can try again."
+    },
+    "transition": {
+      "onboarding": {
+        "step1": "Reading your answers",
+        "step2": "Mapping your weak spots",
+        "step3": "Curating your first lessons",
+        "headline": "Your path is ready",
+        "sub": "We built it around what you actually want to learn.",
+        "cta": "Start learning"
+      },
+      "payment": {
+        "step1": "Confirming your plan",
+        "step2": "Unlocking premium content",
+        "step3": "Setting up your experience",
+        "headline": "You're all set",
+        "sub": "Full access is now active. Let's get to work.",
+        "cta": "Explore your path"
+      },
+      "pathRefresh": {
+        "step1": "Analyzing your progress",
+        "step2": "Recalibrating your path",
+        "step3": "Updating your lessons",
+        "headline": "Your path is updated",
+        "sub": "We refreshed it based on how far you've come.",
+        "cta": "See what's new"
+      },
+      "upgrade": {
+        "step1": "Confirming your upgrade",
+        "step2": "Unlocking new features",
+        "step3": "Setting up your account",
+        "headline": "Upgrade complete",
+        "sub": "Your new plan is active and ready.",
+        "cta": "Get started"
+      }
+    },
+    "heatmap": {
+      "weekdays": ["S", "M", "T", "W", "T", "F", "S"],
+      "sections": "Sections",
+      "quizzes": "Quizzes",
+      "empty": "No activity this day"
+    },
+    "path": {
+      "signInPrompt": "Sign in to view your path.",
+      "signIn": "Sign in",
+      "focusStart": "Focus on first two sections to build momentum.",
+      "focusMid": "You are midway - complete remaining sections to unlock mastery.",
+      "focusEnd": "Almost done - finish the last section and review queue."
+    },
+    "shake": {
+      "sentTitle": "Feedback sent!",
+      "sentBody": "Thanks — we'll look into it.",
+      "failedTitle": "Couldn't send",
+      "failedBody": "Try again in a moment.",
+      "sending": "Sending…",
+      "send": "Send Report",
+      "title": "🐛 Found a bug?",
+      "body": "Tell us what happened. Device info is attached automatically.",
+      "placeholder": "Describe the bug or idea…"
+    },
+    "journey": {
+      "chest": "Milestone chest — view rewards",
+      "sectionsMeta": "{{completed}}/{{count}} section · ~{{minutes}} min",
+      "sectionsMeta_one": "{{completed}}/{{count}} section · ~{{minutes}} min",
+      "sectionsMeta_few": "{{completed}}/{{count}} sections · ~{{minutes}} min",
+      "sectionsMeta_other": "{{completed}}/{{count}} sections · ~{{minutes}} min"
+    },
+    "nav": {
+      "on": "On",
+      "off": "Off",
+      "openProfile": "Open profile",
+      "openTutor": "Open AI tutor",
+      "changeLanguage": "Change language"
+    }
+  },
+  "mobileTools": {
+    "titles": {
+      "realityCheck": "Goals Reality Check",
+      "nextSteps": "Next Steps",
+      "savingsGoals": "Savings Goals",
+      "tool": "Tool"
+    },
+    "plusSheet": {
+      "title": "Plus Feature",
+      "body": "This tool is included in the Plus and Pro plans.\nManage your subscription in your account settings.",
+      "dismiss": "Got it"
+    },
+    "hooks": {
+      "title": "Why this matters",
+      "personal-cfo": "A financial plan connects goals, cash flow, and investing choices. Use this tool after learning the basics so each number has context.",
+      "budget-planner": "Budgets work best when you understand fixed and variable expenses. Practice the concept, then adjust your envelopes with intent.",
+      "savings-calculator": "Savings goals are easier to reach when time, deposits, and compound growth are visible. The lesson gives the formula behind the projection.",
+      "savings-goals": "A goal is a habit plus a timeline. Learn the saving mechanics, then use the tool to set a realistic target.",
+      "portfolio": "Portfolio decisions depend on diversification, risk, and time horizon. Learn the concept before interpreting allocations.",
+      "reality-check": "A realistic goal balances time, income, and trade-offs. Practice the planning logic before changing your target.",
+      "calendar": "Economic events move rates, currencies, and markets. Learn the signals so calendar dates become decisions, not noise.",
+      "economic-map": "Maps make economic differences visible. The lesson helps explain why regions can have different inflation, rates, and growth.",
+      "news-context": "Headlines are easier to judge when you understand market basics. Use the learning path to separate signal from noise.",
+      "market-explorer": "Quotes are only useful when you know what valuation, risk, and diversification mean. Practice first, then explore markets.",
+      "next-steps": "Next actions stick when they connect to a skill. Learn the concept, practice once, then commit to the action."
+    },
+    "nextSteps": {
+      "subtitle": "Personalized actions to improve your financial health",
+      "loading": "Loading your steps…",
+      "doneTitle": "All done for today!",
+      "doneBody": "Come back tomorrow for new personalized steps.",
+      "todayProgress": "Today's progress",
+      "swipeDone": "✓ Done",
+      "swipeSkip": "← Skip",
+      "complete": "Complete →",
+      "openStep": "Open: {{title}}",
+      "takeMeThere": "Take me there",
+      "categories": {
+        "learn": "Learn",
+        "action": "Action",
+        "review": "Review",
+        "explore": "Explore"
+      },
+      "demo": {
+        "savingsRateTitle": "Check your savings rate",
+        "savingsRateBody": "Run the Goals Reality Check to see if your savings pace matches your goals.",
+        "inflationTitle": "Learn about inflation",
+        "inflationBody": "Understanding CPI helps you plan purchasing power over time.",
+        "indicesTitle": "Explore market indices",
+        "indicesBody": "Get a feel for major markets before making investment decisions."
+      },
+      "queued_one": "{{count}} more step queued",
+      "queued_other": "{{count}} more steps queued",
+      "queued_few": "{{count}} more steps queued"
+    },
+    "realityCheck": {
+      "subtitle": "Is your savings goal actually achievable given your income and expenses?",
+      "editInputs": "Edit Inputs",
+      "enterDetails": "Enter Details",
+      "tryDemo": "Try Demo",
+      "projectSavings": "Project these savings →",
+      "trackInBudget": "Track in budget →",
+      "emptyTitle": "Check Your Goal",
+      "emptyBody": "Enter your goal amount, timeline, and income/expenses to see if you're on track.",
+      "sheetTitle": "Reality Check",
+      "sheetSubtitle": "Enter your goal and financial details",
+      "goalName": "Goal Name",
+      "goalNamePlaceholder": "e.g. Emergency fund",
+      "goalAmount": "Goal Amount ({{currency}})",
+      "timeline": "Timeline (months)",
+      "alreadySaved": "Already Saved ({{currency}})",
+      "example": "e.g. {{value}}",
+      "incomeRange": "Monthly Income Range",
+      "incomeLow": "Income Low ({{currency}})",
+      "incomeHigh": "Income High ({{currency}})",
+      "incomeLowHint": "Your lowest expected monthly income",
+      "incomeHighHint": "Your highest expected monthly income",
+      "expenseRange": "Monthly Expenses Range",
+      "expenseLow": "Expenses Low ({{currency}})",
+      "expenseHigh": "Expenses High ({{currency}})",
+      "expenseLowHint": "Minimum expected monthly spending",
+      "expenseHighHint": "Maximum expected monthly spending",
+      "projectionTitle": "Savings Projection",
+      "yourGoal": "Your Goal",
+      "requiredPerMonth": "Required/mo",
+      "surplusLow": "Surplus (low)",
+      "surplusHigh": "Surplus (high)",
+      "bestCase": "Best case",
+      "expected": "Expected",
+      "worstCase": "Worst case",
+      "risk": {
+        "low": "Low Risk",
+        "medium": "Medium Risk",
+        "high": "High Risk"
+      },
+      "warnings": {
+        "maxSurplus": "Your maximum surplus may not cover the required monthly saving.",
+        "tightSurplus": "Your surplus may be tight — consider reducing expenses.",
+        "badMonth": "Expenses may exceed income in a bad month."
+      }
+    },
+    "savings": {
+      "intro": "Project how your savings grow with compound interest. Adjust the inputs or start from a preset.",
+      "presetHouse": "House deposit",
+      "presetRetirement": "Retirement boost",
+      "goalField": "Savings goal ({{currency}})",
+      "initialField": "Initial amount ({{currency}})",
+      "monthlyField": "Monthly contribution ({{currency}})",
+      "rateField": "Annual interest rate (%)",
+      "yearsField": "Time horizon (years)",
+      "horizonHint": "Enter a time horizon greater than 0 to see your projection.",
+      "growthTitle": "Growth Projection",
+      "futureValue": "Future Value",
+      "goalReached": "✓ Goal reached",
+      "shortOfGoal": "{{amount}} short of goal",
+      "totalContributed": "Total Contributed",
+      "interestEarned": "Interest Earned",
+      "monthsToGoal": "Months to Goal"
+    },
+    "personalCfo": {
+      "yourNumbers": "Your numbers",
+      "requiredMonthly": "Required / month",
+      "setGoal": "Set your goal",
+      "projectedBalance": "Projected balance",
+      "runProjection": "Run projection",
+      "netCashFlow": "Monthly net cash flow",
+      "openBudget": "Open budget"
+    },
+    "budget": {
+      "fromRealityCheck": "From your Reality Check",
+      "profileRange": "Income ~{{income}} {{currency}} · Expenses ~{{expenses}} {{currency}}",
+      "updateGoal": "Update your goal →"
+    },
+    "units": {
+      "monthTick": "mo {{month}}",
+      "yearTick": "yr {{year}}",
+      "months_one": "{{count}}mo",
+      "months_other": "{{count}}mo",
+      "months_few": "{{count}}mo"
+    }
   }
 }

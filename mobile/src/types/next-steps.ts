@@ -16,11 +16,11 @@ export type NextStepsResponse = {
   limit: number;
 };
 
-export const CATEGORY_LABELS: Record<StepCategory, string> = {
-  learn: "Learn",
-  action: "Action",
-  review: "Review",
-  explore: "Explore",
+export const CATEGORY_LABEL_KEYS: Record<StepCategory, string> = {
+  learn: "mobileTools.nextSteps.categories.learn",
+  action: "mobileTools.nextSteps.categories.action",
+  review: "mobileTools.nextSteps.categories.review",
+  explore: "mobileTools.nextSteps.categories.explore",
 };
 
 export const CATEGORY_COLORS: Record<StepCategory, string> = {
@@ -31,27 +31,28 @@ export const CATEGORY_COLORS: Record<StepCategory, string> = {
 };
 
 /** Fallback steps when API is unavailable */
-export const DEMO_STEPS: NextStep[] = [
+export const DEMO_STEPS: (Omit<NextStep, "title" | "description"> & {
+  titleKey: string;
+  descriptionKey: string;
+})[] = [
   {
     id: "demo-1",
-    title: "Check your savings rate",
-    description:
-      "Run the Goals Reality Check to see if your savings pace matches your goals.",
+    titleKey: "mobileTools.nextSteps.demo.savingsRateTitle",
+    descriptionKey: "mobileTools.nextSteps.demo.savingsRateBody",
     category: "action",
     xp: 10,
   },
   {
     id: "demo-2",
-    title: "Learn about inflation",
-    description: "Understanding CPI helps you plan purchasing power over time.",
+    titleKey: "mobileTools.nextSteps.demo.inflationTitle",
+    descriptionKey: "mobileTools.nextSteps.demo.inflationBody",
     category: "learn",
     xp: 5,
   },
   {
     id: "demo-3",
-    title: "Explore market indices",
-    description:
-      "Get a feel for major markets before making investment decisions.",
+    titleKey: "mobileTools.nextSteps.demo.indicesTitle",
+    descriptionKey: "mobileTools.nextSteps.demo.indicesBody",
     category: "explore",
     xp: 5,
   },

@@ -12,7 +12,7 @@ type BadgeProps = {
 
 export default function Badge({ label, color, bgColor, style }: BadgeProps) {
   const c = useThemeColors();
-  const textColor = color ?? c.primary;
+  const textColor = color ?? c.primaryText;
   const styles = useMemo(
     () =>
       StyleSheet.create({

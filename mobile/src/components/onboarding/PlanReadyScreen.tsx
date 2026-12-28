@@ -149,7 +149,7 @@ export default function PlanReadyScreen({ onContinue }: Props) {
   if (summaryQuery.isLoading) {
     return (
       <View style={[s.screen, s.center]}>
-        <LoadingSpinner size="lg" color={C.primaryBright} />
+        <LoadingSpinner size="lg" color={brand.greenText} />
       </View>
     );
   }

@@ -211,7 +211,7 @@ export default function QuizScreen() {
   if (!Number.isFinite(courseId)) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <ErrorState message="Invalid course." />
+        <ErrorState message={t("mobileUi.quiz.invalidCourse")} />
       </SafeAreaView>
     );
   }
@@ -322,11 +322,13 @@ export default function QuizScreen() {
         </Text>
         {typeof pts === "number" ? (
           <Text style={[styles.xp, { marginTop: spacing.xs }]}>
-            Total XP: {pts}
+            {t("mobileUi.quiz.totalXp", { points: pts })}
           </Text>
         ) : null}
         <View style={styles.actions}>
-          <Button onPress={() => router.replace("/(tabs)")}>Dashboard</Button>
+          <Button onPress={() => router.replace("/(tabs)")}>
+            {t("nav.dashboard")}
+          </Button>
           <Button
             variant="secondary"
             onPress={() => router.replace("/(tabs)/learn")}
@@ -347,7 +349,7 @@ export default function QuizScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen
         options={{
-          title: activeQuiz.title ?? "Quiz",
+          title: activeQuiz.title ?? t("dashboard.weakSkills.nextType.quiz"),
           headerShown: true,
           headerLeft: () => (
             <Pressable
@@ -442,7 +444,9 @@ export default function QuizScreen() {
 
           {correct === false && activeQuiz.correct_answer ? (
             <Text style={[styles.inlineCorrect, { marginTop: spacing.md }]}>
-              Correct answer: {activeQuiz.correct_answer}
+              {t("mobileUi.quiz.correctAnswer", {
+                answer: activeQuiz.correct_answer,
+              })}
             </Text>
           ) : null}
 
@@ -452,7 +456,7 @@ export default function QuizScreen() {
               style={{ marginTop: spacing.md }}
               onPress={resetAttempt}
             >
-              Try again
+              {t("screenErrors.tryAgain")}
             </Button>
           ) : null}
 

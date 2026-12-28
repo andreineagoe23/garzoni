@@ -80,7 +80,7 @@ export default function ExerciseSkillIntentBanner({
               ]}
               accessibilityRole="button"
             >
-              <Text style={[styles.btnText, { color: c.primary }]}>
+              <Text style={[styles.btnText, { color: c.primaryText }]}>
                 {t("exercises.skillIntent.changeCategory")}
               </Text>
             </Pressable>
@@ -92,7 +92,7 @@ export default function ExerciseSkillIntentBanner({
               ]}
               accessibilityRole="button"
             >
-              <Text style={[styles.btnText, { color: c.primary }]}>
+              <Text style={[styles.btnText, { color: c.primaryText }]}>
                 {t("exercises.skillIntent.clearFilter")}
               </Text>
             </Pressable>
@@ -106,7 +106,7 @@ export default function ExerciseSkillIntentBanner({
             ]}
             accessibilityRole="button"
           >
-            <Text style={[styles.btnText, { color: c.primary }]}>
+            <Text style={[styles.btnText, { color: c.primaryText }]}>
               {t("exercises.skillIntent.changeCategory")}
             </Text>
           </Pressable>

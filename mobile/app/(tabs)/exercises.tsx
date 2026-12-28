@@ -155,16 +155,21 @@ function ExercisesInner() {
     category?: string | string[];
     skill?: string | string[];
     intentReason?: string | string[];
+    exerciseId?: string | string[];
   }>();
   const categoryParam = firstParam(params.category);
   const skillParam = firstParam(params.skill);
   const intentReasonParam = firstParam(params.intentReason);
+  const linkedExerciseId = Number(firstParam(params.exerciseId)) || null;
 
   const [category, setCategory] = useState<string | undefined>(undefined);
   const [exerciseType, setExerciseType] = useState<string | undefined>(
     undefined,
   );
   const [pickedId, setPickedId] = useState<number | null>(null);
+  // An exercise opened from a link stays put even when the list for its topic
+  // doesn't hold it, and wins over the one restored from last time.
+  const linkedIdRef = useRef<number | null>(null);
   const [mode, setMode] = useState<PracticeMode>("normal");
   const [reviewItems, setReviewItems] = useState<ExerciseListItem[]>([]);
   const [reviewLoading, setReviewLoading] = useState(false);
@@ -204,12 +209,24 @@ function ExercisesInner() {
     setHintIndex(0);
   }, [pickedId]);
 
+  useEffect(() => {
+    if (linkedExerciseId == null) return;
+    linkedIdRef.current = linkedExerciseId;
+    setMode("normal");
+    setExerciseType(undefined);
+    setPickedId(linkedExerciseId);
+    // Used up, so following the same link again works.
+    router.setParams({ exerciseId: undefined });
+  }, [linkedExerciseId]);
+
   // Restore last picked exercise ID on mount
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY_PICKED_ID)
       .then((v) => {
         const id = v ? Number(v) : null;
-        if (id && Number.isFinite(id)) setPickedId(id);
+        if (id && Number.isFinite(id) && linkedIdRef.current == null) {
+          setPickedId(id);
+        }
       })
       .catch(() => {});
   }, []);
@@ -322,6 +339,8 @@ function ExercisesInner() {
       ),
     enabled: pickedId != null,
   });
+  const linkedExerciseGone =
+    detailQuery.isError && pickedId === linkedIdRef.current;
 
   const exerciseView = useMemo(() => {
     const d = detailQuery.data;
@@ -345,9 +364,10 @@ function ExercisesInner() {
       setPickedId(filteredList[0].id);
       return;
     }
+    if (pickedId === linkedIdRef.current && !linkedExerciseGone) return;
     const stillInList = filteredList.some((x) => x.id === pickedId);
     if (!stillInList) setPickedId(filteredList[0].id);
-  }, [filteredList, pickedId]);
+  }, [filteredList, linkedExerciseGone, pickedId]);
 
   const pickedItem = useMemo(
     () => filteredList.find((x) => x.id === pickedId) ?? null,
@@ -408,7 +428,9 @@ function ExercisesInner() {
     const wrong = wrongExercisesRef.current;
     if (wrong.length === 0) return;
     const first = wrong[0];
-    const prompt = `Garzoni wants to explain the exercises I missed. Start with: ${first?.question ?? "this exercise"}`;
+    const prompt = t("exercises.practiceHub.coachPromptMissed", {
+      question: first?.question ?? t("exercises.practiceHub.thisExercise"),
+    });
     router.push(
       href(
         `/chat?preseededMessage=${encodeURIComponent(prompt)}&exerciseId=${
@@ -418,7 +440,7 @@ function ExercisesInner() {
         )}`,
       ),
     );
-  }, []);
+  }, [t]);
 
   const skipToNext = useCallback(() => {
     if (pickedId == null) return;
@@ -694,7 +716,7 @@ function ExercisesInner() {
               <Pressable onPress={exitReviewMode}>
                 <Text
                   style={{
-                    color: c.primary,
+                    color: c.primaryText,
                     fontWeight: "700",
                     fontSize: typography.sm,
                   }}
@@ -942,11 +964,13 @@ function ExercisesInner() {
                     const question =
                       typeof detailQuery.data?.question === "string"
                         ? detailQuery.data.question
-                        : "this exercise";
+                        : t("exercises.practiceHub.thisExercise");
                     router.push(
                       href(
                         `/chat?preseededMessage=${encodeURIComponent(
-                          `Help me understand this exercise: ${question}`,
+                          t("exercises.practiceHub.coachPromptHelp", {
+                            question,
+                          }),
                         )}`,
                       ),
                     );
@@ -963,7 +987,7 @@ function ExercisesInner() {
                   <MaterialCommunityIcons
                     name="robot-outline"
                     size={16}
-                    color={c.primary}
+                    color={c.primaryText}
                   />
                   <Text
                     style={{
@@ -972,7 +996,7 @@ function ExercisesInner() {
                       fontSize: typography.sm,
                     }}
                   >
-                    Ask Garzoni
+                    {t("exercises.practiceHub.askGarzoni")}
                   </Text>
                 </Pressable>
               ) : null}
@@ -1117,7 +1141,7 @@ function ExercisesInner() {
                   <MaterialCommunityIcons
                     name="check"
                     size={18}
-                    color={c.primary}
+                    color={c.primaryText}
                   />
                 ) : null}
               </Pressable>
@@ -1137,7 +1161,7 @@ function ExercisesInner() {
                     <MaterialCommunityIcons
                       name="check"
                       size={18}
-                      color={c.primary}
+                      color={c.primaryText}
                     />
                   ) : null}
                 </Pressable>
@@ -1188,7 +1212,7 @@ function ExercisesInner() {
                     <MaterialCommunityIcons
                       name="check"
                       size={18}
-                      color={c.primary}
+                      color={c.primaryText}
                     />
                   ) : null}
                 </Pressable>
@@ -1223,7 +1247,7 @@ function ExercisesInner() {
           >
             <GlassCard padding="lg">
               <Text style={[styles.summaryTitle, { color: c.text }]}>
-                Ready?
+                {t("exercises.practiceHub.readyTitle")}
               </Text>
               <Text
                 style={{
@@ -1232,13 +1256,17 @@ function ExercisesInner() {
                   lineHeight: 20,
                 }}
               >
-                {`Start a ${SESSION_BATCH}-question practice session on ${
-                  category || pickedItem?.category || "mixed practice"
-                }. Estimated time: 3-5 minutes.`}
+                {t("exercises.practiceHub.readyBody", {
+                  count: SESSION_BATCH,
+                  topic:
+                    category ||
+                    pickedItem?.category ||
+                    t("exercises.practiceHub.mixedPractice"),
+                })}
               </Text>
               <View style={styles.summaryActions}>
                 <Button onPress={() => setReadyVisible(false)}>
-                  Start session
+                  {t("exercises.practiceHub.startSession")}
                 </Button>
               </View>
             </GlassCard>
@@ -1308,12 +1336,12 @@ function ExercisesInner() {
                       router.push(href(sessionToolCta.mobileToolUrl));
                     }}
                   >
-                    {sessionToolCta.ctaText}
+                    {t(`tools.practiceCta.${sessionToolCta.toolSlug}`)}
                   </Button>
                 ) : null}
                 {wrongExercisesRef.current.length > 0 ? (
                   <Button variant="secondary" onPress={openWrongAnswerCoach}>
-                    Garzoni wants to explain
+                    {t("exercises.practiceHub.explainMissed")}
                   </Button>
                 ) : null}
                 <Button variant="secondary" onPress={dismissSummary}>

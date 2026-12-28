@@ -25,7 +25,7 @@ export default function LoadingSpinner({
   style,
 }: LoadingSpinnerProps) {
   const c = useThemeColors();
-  const spinnerColor = color ?? c.primary;
+  const spinnerColor = color ?? c.primaryText;
   const rnSize = size === "lg" ? "large" : "small";
 
   const inner = (

@@ -84,7 +84,7 @@ export default function LegalPageScreen() {
               hitSlop={12}
               style={styles.headerClose}
             >
-              <Text style={[styles.headerCloseText, { color: c.primary }]}>
+              <Text style={[styles.headerCloseText, { color: c.primaryText }]}>
                 {t("legalMobile.close")}
               </Text>
             </Pressable>

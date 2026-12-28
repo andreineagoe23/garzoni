@@ -72,6 +72,7 @@ function MessageBubble({
   styles: Styles;
   colors: ThemeColors;
 }) {
+  const { t } = useTranslation("common");
   const isUser = msg.role === "user";
   const isSystem = msg.role === "system";
 
@@ -106,7 +107,7 @@ function MessageBubble({
             <MaterialCommunityIcons
               name="book-open-variant"
               size={12}
-              color={colors.primaryBright}
+              color={colors.primaryText}
             />
             <Text style={styles.linkChipText} numberOfLines={1}>
               {msg.link.text}
@@ -115,7 +116,9 @@ function MessageBubble({
         ) : null}
         {msg.links && msg.links.length > 0 ? (
           <View style={styles.linksBlock}>
-            <Text style={styles.linksHeading}>Available paths</Text>
+            <Text style={styles.linksHeading}>
+              {t("chatbot.availablePaths")}
+            </Text>
             <View style={styles.linksRow}>
               {msg.links.map((link, j) => (
                 <Pressable
@@ -126,7 +129,7 @@ function MessageBubble({
                   <MaterialCommunityIcons
                     name="book-open-variant"
                     size={12}
-                    color={colors.primaryBright}
+                    color={colors.primaryText}
                   />
                   <Text style={styles.linkChipText} numberOfLines={1}>
                     {link.text}
@@ -443,7 +446,7 @@ export default function ChatScreen() {
         headerRight: () => (
           <Pressable
             onPress={() => router.push("/voice-chat" as any)}
-            accessibilityLabel="Voice tutor"
+            accessibilityLabel={t("mobileUi.chat.voiceTutor")}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={({ pressed }) => ({
               padding: 4,

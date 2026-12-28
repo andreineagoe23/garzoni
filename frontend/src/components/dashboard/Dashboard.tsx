@@ -726,7 +726,7 @@ function Dashboard({ activePage: initialActivePage = "all-topics" }) {
                             topWeakSkill.review_exercise_id != null
                               ? t("dashboard.weakSkills.action.reviewNow")
                               : t("dashboard.weakSkills.action.practice")}
-                            {` · ${topWeakSkill.skill}`}
+                            {` · ${topWeakSkill.course_title || topWeakSkill.skill}`}
                           </button>
                         )}
                       </div>

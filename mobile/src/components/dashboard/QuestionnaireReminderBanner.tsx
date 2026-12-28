@@ -102,7 +102,7 @@ export default function QuestionnaireReminderBanner({
           <Text style={[styles.p, { color: c.textMuted }]}>{detail}</Text>
           <ProgressBar
             value={pct}
-            color={c.primary}
+            color={c.primaryText}
             style={{ marginTop: spacing.sm }}
           />
         </View>

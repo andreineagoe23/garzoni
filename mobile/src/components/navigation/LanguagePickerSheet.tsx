@@ -1,4 +1,5 @@
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { i18n, normalizeLanguage, SUPPORTED_LANGUAGES } from "@garzoni/core";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,6 +20,7 @@ export function LanguagePickerSheet({
   anchorTop,
   anchorRight,
 }: Props) {
+  const { t } = useTranslation("common");
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
   const activeLang = normalizeLanguage(i18n.language);
@@ -50,7 +52,9 @@ export function LanguagePickerSheet({
           ]}
         >
           <GlassCard padding="none" style={styles.sheet}>
-            <Text style={[styles.title, { color: c.textMuted }]}>Language</Text>
+            <Text style={[styles.title, { color: c.textMuted }]}>
+              {t("language.label")}
+            </Text>
             <View style={styles.stack}>
               {availableLanguages.map((lng) => {
                 const active = activeLang === lng.code;
@@ -74,7 +78,7 @@ export function LanguagePickerSheet({
                     <Text
                       style={[
                         styles.langLabel,
-                        { color: active ? c.primary : c.text },
+                        { color: active ? c.primaryText : c.text },
                       ]}
                     >
                       {lng.label}
@@ -83,7 +87,7 @@ export function LanguagePickerSheet({
                       <Ionicons
                         name="checkmark-circle"
                         size={16}
-                        color={c.primary}
+                        color={c.primaryText}
                       />
                     ) : null}
                   </Pressable>

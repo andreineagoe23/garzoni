@@ -709,7 +709,7 @@ export default function JourneyMapContent({
                 },
               ]}
               accessibilityRole="button"
-              accessibilityLabel="Milestone chest — view rewards"
+              accessibilityLabel={t("mobileUi.journey.chest")}
             >
               {/* Soft circular backplate so the chest reads as a button. */}
               <View
@@ -973,7 +973,7 @@ export default function JourneyMapContent({
                 ]}
               />
               {selectedNode.course.path_title ? (
-                <Text style={[styles.kicker, { color: c.primary }]}>
+                <Text style={[styles.kicker, { color: c.primaryText }]}>
                   {selectedNode.course.path_title}
                 </Text>
               ) : null}
@@ -992,7 +992,11 @@ export default function JourneyMapContent({
                 numberOfLines={1}
               >
                 {selectedNode.metrics.totalSections > 0
-                  ? `${selectedNode.metrics.completedSections}/${selectedNode.metrics.totalSections} sections · ~${selectedNode.metrics.estimatedMinutes} min`
+                  ? t("mobileUi.journey.sectionsMeta", {
+                      completed: selectedNode.metrics.completedSections,
+                      count: selectedNode.metrics.totalSections,
+                      minutes: selectedNode.metrics.estimatedMinutes,
+                    })
                   : `~${selectedNode.metrics.estimatedMinutes} min`}
               </Text>
               {selectedNode.course.reason ? (
@@ -1051,7 +1055,7 @@ export default function JourneyMapContent({
             <MaterialCommunityIcons
               name={locateDir === "down" ? "arrow-down" : "arrow-up"}
               size={22}
-              color={c.primary}
+              color={c.primaryText}
             />
           </Pressable>
         </Animated.View>

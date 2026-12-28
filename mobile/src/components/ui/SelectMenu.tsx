@@ -149,7 +149,7 @@ export default function SelectMenu({
                     style={[
                       styles.optionText,
                       { color: c.text },
-                      selected && { fontWeight: "800", color: c.primary },
+                      selected && { fontWeight: "800", color: c.primaryText },
                     ]}
                     numberOfLines={2}
                   >
@@ -159,7 +159,7 @@ export default function SelectMenu({
                     <MaterialCommunityIcons
                       name="check"
                       size={18}
-                      color={c.primary}
+                      color={c.primaryText}
                     />
                   ) : (
                     <View style={{ width: 18 }} />

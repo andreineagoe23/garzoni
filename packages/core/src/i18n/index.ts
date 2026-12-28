@@ -16,6 +16,16 @@ const supportedLanguageCodes = SUPPORTED_LANGUAGES.filter(
   (lang) => !("comingSoon" in lang && lang.comingSoon),
 ).map((lang) => lang.code);
 
+/** `_one` / `_few` / `_other` for `count`, without Intl.PluralRules. */
+export const pluralSuffix = (language: string, count: number): string => {
+  if (count === 1) return "_one";
+  if (!language.startsWith("ro")) return "_other";
+  const lastTwo = count % 100;
+  const few =
+    !Number.isInteger(count) || count === 0 || (lastTwo > 0 && lastTwo < 20);
+  return few ? "_few" : "_other";
+};
+
 export type GarzoniI18nPlatformHooks = {
   /** Resolve starting language (e.g. localStorage + navigator on web, AsyncStorage on native). */
   getInitialLanguage?: () => string;
@@ -50,6 +60,7 @@ export function initGarzoniI18n(
     defaultNS: "common",
     ns: ["common"],
     // Hermes / older JS engines may lack Intl.PluralRules; v3 avoids noisy warnings.
+    // It looks for other plural suffixes than the ones we write: see below.
     compatibilityJSON: "v3",
     interpolation: {
       escapeValue: false,
@@ -58,6 +69,8 @@ export function initGarzoniI18n(
     // RN / Expo: avoid suspending on `useTranslation` without a Suspense boundary (blank screen).
     react: { useSuspense: false },
   });
+
+  i18n.services.pluralResolver.getSuffix = pluralSuffix;
 
   i18n.on("languageChanged", (language) => {
     hooks.persistLanguage?.(language);

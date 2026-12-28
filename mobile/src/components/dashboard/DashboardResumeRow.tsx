@@ -53,7 +53,7 @@ export default function DashboardResumeRow({
         style={styles.ctaWide}
         onPress={() => onTopWeakSkillAction(topWeakSkill)}
       >
-        {`${label} · ${topWeakSkill.skill}`}
+        {`${label} · ${topWeakSkill.course_title || topWeakSkill.skill}`}
       </GlassButton>
     );
   };
@@ -69,7 +69,7 @@ export default function DashboardResumeRow({
             <MaterialCommunityIcons
               name="book-open-variant"
               size={26}
-              color={c.primary}
+              color={c.primaryText}
             />
             <View style={styles.copy}>
               <Text style={[styles.title, { color: c.text }]}>
@@ -106,7 +106,7 @@ export default function DashboardResumeRow({
           <MaterialCommunityIcons
             name="book-open-variant"
             size={26}
-            color={c.primary}
+            color={c.primaryText}
           />
           <View style={styles.copy}>
             {/* No progress yet — "pick up where you left off" is a lie on day one. */}

@@ -2,7 +2,7 @@ import * as Notifications from "expo-notifications";
 import Constants from "expo-constants";
 import { Linking, Platform } from "react-native";
 import { router } from "expo-router";
-import { submitExpoPushToken } from "@garzoni/core";
+import { i18n, submitExpoPushToken } from "@garzoni/core";
 import { tokenStorage } from "../auth/tokenStorage";
 import {
   identifyGarzoniUserFromAccessToken,
@@ -33,38 +33,38 @@ let androidChannelsEnsured = false;
  */
 const ANDROID_CHANNELS: {
   id: string;
-  name: string;
-  description: string;
+  nameKey: string;
+  descriptionKey: string;
   importance: number;
 }[] = [
   {
     id: "streak",
-    name: "Streak reminders",
-    description: "Nudges to keep your daily streak alive.",
+    nameKey: "mobileUi.push.channels.streak.name",
+    descriptionKey: "mobileUi.push.channels.streak.description",
     importance: Notifications.AndroidImportance.HIGH,
   },
   {
     id: "lessons",
-    name: "Lessons & progress",
-    description: "New lessons, weekly progress, and coaching nudges.",
+    nameKey: "mobileUi.push.channels.lessons.name",
+    descriptionKey: "mobileUi.push.channels.lessons.description",
     importance: Notifications.AndroidImportance.DEFAULT,
   },
   {
     id: "billing",
-    name: "Billing & account",
-    description: "Payments, renewals, and subscription changes.",
+    nameKey: "mobileUi.push.channels.billing.name",
+    descriptionKey: "mobileUi.push.channels.billing.description",
     importance: Notifications.AndroidImportance.HIGH,
   },
   {
     id: "marketing",
-    name: "Offers & announcements",
-    description: "Occasional news and offers.",
+    nameKey: "mobileUi.push.channels.marketing.name",
+    descriptionKey: "mobileUi.push.channels.marketing.description",
     importance: Notifications.AndroidImportance.LOW,
   },
   {
     id: "default",
-    name: "General",
-    description: "Everything else.",
+    nameKey: "mobileUi.push.channels.default.name",
+    descriptionKey: "mobileUi.push.channels.default.description",
     importance: Notifications.AndroidImportance.DEFAULT,
   },
 ];
@@ -74,8 +74,8 @@ export async function ensureAndroidNotificationChannels(): Promise<void> {
   try {
     for (const channel of ANDROID_CHANNELS) {
       await Notifications.setNotificationChannelAsync(channel.id, {
-        name: channel.name,
-        description: channel.description,
+        name: i18n.t(channel.nameKey),
+        description: i18n.t(channel.descriptionKey),
         importance: channel.importance,
         sound: "default",
         vibrationPattern: [0, 250, 250, 250],
@@ -237,7 +237,7 @@ export async function registerForPushAndSubmitToken(
   message: string;
 }> {
   if (Platform.OS === "web") {
-    return { ok: false, message: "Push is not available on web." };
+    return { ok: false, message: i18n.t("mobileUi.push.web") };
   }
 
   await ensureAndroidNotificationChannels();
@@ -246,13 +246,13 @@ export async function registerForPushAndSubmitToken(
   let finalStatus = existing;
   if (existing !== "granted") {
     if (!prompt) {
-      return { ok: false, message: "Notification permission not granted yet." };
+      return { ok: false, message: i18n.t("mobileUi.push.notYet") };
     }
     const { status } = await Notifications.requestPermissionsAsync();
     finalStatus = status;
   }
   if (finalStatus !== "granted") {
-    return { ok: false, message: "Notification permission was not granted." };
+    return { ok: false, message: i18n.t("mobileUi.push.denied") };
   }
 
   try {
@@ -262,7 +262,7 @@ export async function registerForPushAndSubmitToken(
     );
     const token = tokenRes.data;
     if (!token) {
-      return { ok: false, message: "Could not read Expo push token." };
+      return { ok: false, message: i18n.t("mobileUi.push.noToken") };
     }
     // Device timezone travels with the token so the backend can nudge in the
     // user's evening instead of the server's (see UserProfile.timezone_name).
@@ -318,9 +318,9 @@ export async function registerForPushAndSubmitToken(
       console.warn("[push] no native device token after retry");
     }
 
-    return { ok: true, message: "Notifications enabled." };
+    return { ok: true, message: i18n.t("mobileUi.push.enabled") };
   } catch (e) {
-    const msg = e instanceof Error ? e.message : "Push registration failed.";
+    const msg = e instanceof Error ? e.message : i18n.t("mobileUi.push.failed");
     return { ok: false, message: msg };
   }
 }

@@ -13,7 +13,6 @@
     "courseCompleteMascot": "You did it! Ready for the quiz?",
     "nextCourse": "Next course",
     "continueJourney": "Continue your journey",
-    "firstLessonUnlockCta": "Keep your streak — unlock everything",
     "takeQuiz": "Take the course quiz",
     "draftHidden": "Draft - hidden from learners",
     "addSection": "Add section",
@@ -95,7 +94,26 @@
     "aiHelpHintLabel": "Hint",
     "aiHelpGenericHint": "Take another look at the prompt — one detail is key.",
     "aiHelpContinue": "Got it, continue",
-    "aiHelpDismissAria": "Close this help and continue the exercise"
+    "aiHelpDismissAria": "Close this help and continue the exercise",
+    "skipQuestion": "Skip",
+    "openQuestionsLessonTitle": "Before you move on",
+    "openQuestionsCourseTitle": "Almost finished",
+    "openQuestionsBody_one": "You skipped {{count}} question. Answer it to finish.",
+    "openQuestionsBody_other": "You skipped {{count}} questions. Answer them to finish.",
+    "openQuestionsAnswer": "Answer now",
+    "openQuestionsLeave": "Leave for later",
+    "totalXp": "You have {{xp}} total XP.",
+    "readingTitle": "Reading",
+    "textSize": "Text size",
+    "focusMode": "Focus",
+    "showControls": "Show controls",
+    "textSmall": "Small",
+    "textDefault": "Default",
+    "textLarge": "Large",
+    "readingDone": "Done",
+    "waitForHeart": "Wait",
+    "videoFailed": "Could not play this video.",
+    "openQuestionsBody_few": "You skipped {{count}} questions. Answer them to finish."
   },
   "quiz": {
     "loading": "Loading quiz...",
@@ -140,7 +158,8 @@
     "lesson_one": "{{count}} lesson",
     "lesson_other": "{{count}} lessons",
     "viewDetails": "View details →",
-    "lesson": "Lesson"
+    "lesson": "Lesson",
+    "lesson_few": "{{count}} lessons"
   },
   "editor": {
     "loadFailed": "Failed to load editor.",

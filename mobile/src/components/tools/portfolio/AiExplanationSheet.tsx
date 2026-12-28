@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import LoadingSpinner from "../../ui/LoadingSpinner";
@@ -32,6 +33,7 @@ export function AiExplanationSheet({
   text,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const translateY = useRef(new Animated.Value(SHEET_HEIGHT)).current;
 
   useEffect(() => {
@@ -88,19 +90,19 @@ export function AiExplanationSheet({
           <View style={styles.headerRow}>
             <View style={[styles.aiDot, { backgroundColor: c.accent }]} />
             <Text style={[styles.title, { color: c.text }]}>
-              AI Portfolio Take
+              {t("mobilePortfolio.ai.title")}
             </Text>
             <Pressable
               onPress={onClose}
               style={styles.closeBtn}
-              accessibilityLabel="Close"
+              accessibilityLabel={t("common.close")}
             >
               <Text style={[styles.closeX, { color: c.textMuted }]}>✕</Text>
             </Pressable>
           </View>
 
           <Text style={[styles.caption, { color: c.textMuted }]}>
-            Powered by your portfolio snapshot • Not financial advice
+            {t("mobilePortfolio.ai.caption")}
           </Text>
 
           <View style={[styles.divider, { backgroundColor: c.border }]} />
@@ -109,7 +111,7 @@ export function AiExplanationSheet({
             <View style={styles.loadingRow}>
               <LoadingSpinner size="sm" />
               <Text style={[styles.loadingText, { color: c.textMuted }]}>
-                Analyzing your portfolio…
+                {t("mobilePortfolio.ai.loading")}
               </Text>
             </View>
           )}

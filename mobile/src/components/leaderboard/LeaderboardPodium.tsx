@@ -109,7 +109,7 @@ export default function LeaderboardPodium({
                 <View
                   style={[styles.youPill, { backgroundColor: `${c.accent}28` }]}
                 >
-                  <Text style={[styles.youPillText, { color: c.primary }]}>
+                  <Text style={[styles.youPillText, { color: c.primaryText }]}>
                     {t("leaderboard.youBadge")}
                   </Text>
                 </View>

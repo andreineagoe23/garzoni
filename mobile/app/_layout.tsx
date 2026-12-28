@@ -8,11 +8,12 @@ import * as ScreenOrientation from "expo-screen-orientation";
 import { Sentry } from "../src/bootstrap/sentryMobile";
 import Toast from "react-native-toast-message";
 import {
+  initialWindowMetrics,
   SafeAreaProvider,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
-import { I18nextProvider } from "react-i18next";
+import { I18nextProvider, useTranslation } from "react-i18next";
 import {
   DarkTheme,
   DefaultTheme,
@@ -77,6 +78,7 @@ function ThemedRoot() {
   const pathname = usePathname();
   const segments = useSegments();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation("common");
   const [shakeModalVisible, setShakeModalVisible] = useState(false);
   useNativeOnlineSync();
 
@@ -156,7 +158,12 @@ function ThemedRoot() {
         <OfflineBanner />
         {/* Full-width host — screens handle their own responsive padding/grids
             (fluid layout). No global width cap, so the app fills the iPad. */}
-        <View style={styles.stackHost}>
+        {/* Own safe-area scope: when the offline banner pushes the screens down,
+            they are clear of the notch and must not pad for it again. */}
+        <SafeAreaProvider
+          initialMetrics={initialWindowMetrics}
+          style={styles.stackHost}
+        >
           <LinkPreviewContextProvider>
             <Stack
               screenOptions={{
@@ -179,7 +186,10 @@ function ThemedRoot() {
               <Stack.Screen name="(auth)" />
               <Stack.Screen
                 name="(tabs)"
-                options={{ title: "Home", gestureEnabled: false }}
+                options={{
+                  title: t("dashboard.homeTitle"),
+                  gestureEnabled: false,
+                }}
               />
               <Stack.Screen name="lesson" options={{ headerShown: false }} />
               <Stack.Screen name="course" options={{ headerShown: false }} />
@@ -196,7 +206,10 @@ function ThemedRoot() {
               />
               <Stack.Screen
                 name="change-password"
-                options={{ headerShown: true, title: "Change password" }}
+                options={{
+                  headerShown: true,
+                  title: t("settings.password.title"),
+                }}
               />
               <Stack.Screen name="feedback" options={{ headerShown: false }} />
               <Stack.Screen
@@ -235,10 +248,13 @@ function ThemedRoot() {
                 name="password-reset/[uidb64]/[token]"
                 options={{ headerShown: false }}
               />
-              <Stack.Screen name="tools" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="tools"
+                options={{ headerShown: false, title: t("nav.tools") }}
+              />
             </Stack>
           </LinkPreviewContextProvider>
-        </View>
+        </SafeAreaProvider>
         <ShakeFeedbackModal
           visible={shakeModalVisible}
           currentRoute={pathname}

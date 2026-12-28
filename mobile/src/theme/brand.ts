@@ -13,6 +13,8 @@ export const brand = {
   green: "#1d5330",
   greenRgb: "29, 83, 48",
   greenBright: "#2a7347",
+  /** Green for text and icons on dark surfaces; `green` is 2:1 there, this is 6:1+. */
+  greenText: "#4caf74",
   greenSoft: "rgba(29, 83, 48, 0.18)", // dark mode badge tint
   greenSoftLight: "rgba(29, 83, 48, 0.10)", // light mode badge tint
 

@@ -105,7 +105,7 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
                 <Ionicons
                   name={navIcons.settings as keyof typeof Ionicons.glyphMap}
                   size={22}
-                  color={c.primary}
+                  color={c.primaryText}
                 />
                 <Text style={[styles.menuLabel, { color: c.text }]}>
                   {t("nav.settings", { defaultValue: "Settings" })}
@@ -124,7 +124,7 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
                 onPress={() => go("/subscriptions")}
                 accessibilityRole="button"
               >
-                <Ionicons name="card-outline" size={22} color={c.primary} />
+                <Ionicons name="card-outline" size={22} color={c.primaryText} />
                 <Text style={[styles.menuLabel, { color: c.text }]}>
                   {t("billing.subscriptionManagement", {
                     defaultValue: "Subscription",
@@ -156,7 +156,7 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
                 <Ionicons
                   name={navIcons.exercises as keyof typeof Ionicons.glyphMap}
                   size={22}
-                  color={c.primary}
+                  color={c.primaryText}
                 />
                 <Text style={[styles.menuLabel, { color: c.text }]}>
                   {t("nav.exercises", { defaultValue: "Exercises" })}
@@ -178,7 +178,7 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
                 <Ionicons
                   name={navIcons.rewards as keyof typeof Ionicons.glyphMap}
                   size={22}
-                  color={c.primary}
+                  color={c.primaryText}
                 />
                 <Text style={[styles.menuLabel, { color: c.text }]}>
                   {t("nav.rewards", { defaultValue: "Rewards" })}
@@ -200,7 +200,7 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
                 <Ionicons
                   name={navIcons.missions as keyof typeof Ionicons.glyphMap}
                   size={22}
-                  color={c.primary}
+                  color={c.primaryText}
                 />
                 <Text style={[styles.menuLabel, { color: c.text }]}>
                   {t("nav.missions", { defaultValue: "Missions" })}
@@ -229,13 +229,15 @@ export default function AccountTabMenuModal({ visible, onClose }: Props) {
                       : navIcons.moon) as keyof typeof Ionicons.glyphMap
                   }
                   size={22}
-                  color={c.primary}
+                  color={c.primaryText}
                 />
                 <Text style={[styles.menuLabel, { color: c.text }]}>
                   {t("header.toggleDarkMode", { defaultValue: "Dark mode" })}
                 </Text>
                 <Text style={[styles.hint, { color: c.textMuted }]}>
-                  {resolved === "dark" ? "On" : "Off"}
+                  {resolved === "dark"
+                    ? t("mobileUi.nav.on")
+                    : t("mobileUi.nav.off")}
                 </Text>
               </Pressable>
 

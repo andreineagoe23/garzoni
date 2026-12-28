@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet, Dimensions } from "react-native";
+import { useTranslation } from "react-i18next";
 import Svg, {
   Polyline,
   Line,
@@ -25,6 +26,7 @@ const PADDING = { top: 16, right: 16, bottom: 24, left: 48 };
 
 export function ProjectionChart({ data, goalAmount }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const screenWidth = Dimensions.get("window").width;
   const chartWidth = screenWidth - spacing.xl * 2 - spacing.lg * 2;
   const innerW = chartWidth - PADDING.left - PADDING.right;
@@ -78,7 +80,7 @@ export function ProjectionChart({ data, goalAmount }: Props) {
       ]}
     >
       <Text style={[styles.title, { color: c.textMuted }]}>
-        Savings Projection
+        {t("mobileTools.realityCheck.projectionTitle")}
       </Text>
       <Svg width={chartWidth} height={CHART_HEIGHT}>
         <Defs>
@@ -137,7 +139,7 @@ export function ProjectionChart({ data, goalAmount }: Props) {
               fill={c.accent}
               textAnchor="end"
             >
-              Goal
+              {t("tools.savingsCalc.activityPrefix")}
             </SvgText>
           </>
         )}
@@ -165,7 +167,7 @@ export function ProjectionChart({ data, goalAmount }: Props) {
             fill={c.textFaint}
             textAnchor="middle"
           >
-            {`mo ${d.month}`}
+            {t("mobileTools.units.monthTick", { month: d.month })}
           </SvgText>
         ))}
       </Svg>

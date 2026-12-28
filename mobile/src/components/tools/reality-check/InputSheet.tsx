@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { useTranslation } from "react-i18next";
 import KeyboardAwareScrollView from "../../../components/ui/KeyboardAwareScrollView";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
@@ -40,6 +41,7 @@ export function InputSheet({
   onCalculate,
 }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   const translateY = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
 
   useEffect(() => {
@@ -133,50 +135,68 @@ export function InputSheet({
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Text style={[styles.title, { color: c.text }]}>Reality Check</Text>
+            <Text style={[styles.title, { color: c.text }]}>
+              {t("mobileTools.realityCheck.sheetTitle")}
+            </Text>
             <Text style={[styles.subtitle, { color: c.textMuted }]}>
-              Enter your goal and financial details
+              {t("mobileTools.realityCheck.sheetSubtitle")}
             </Text>
 
-            {field("Goal Name", "goalName", "e.g. Emergency fund")}
-            {field(`Goal Amount (${CUR})`, "goalAmount", "e.g. 10000")}
-            {field("Timeline (months)", "months", "e.g. 12")}
-            {field(`Already Saved (${CUR})`, "currentSaved", "e.g. 1000")}
+            {field(
+              t("mobileTools.realityCheck.goalName"),
+              "goalName",
+              t("mobileTools.realityCheck.goalNamePlaceholder"),
+            )}
+            {field(
+              t("mobileTools.realityCheck.goalAmount", { currency: CUR }),
+              "goalAmount",
+              t("mobileTools.realityCheck.example", { value: "10000" }),
+            )}
+            {field(
+              t("mobileTools.realityCheck.timeline"),
+              "months",
+              t("mobileTools.realityCheck.example", { value: "12" }),
+            )}
+            {field(
+              t("mobileTools.realityCheck.alreadySaved", { currency: CUR }),
+              "currentSaved",
+              t("mobileTools.realityCheck.example", { value: "1000" }),
+            )}
 
             <View style={[styles.sectionDivider, { borderColor: c.border }]}>
               <Text style={[styles.sectionLabel, { color: c.textMuted }]}>
-                Monthly Income Range
+                {t("mobileTools.realityCheck.incomeRange")}
               </Text>
             </View>
             {field(
-              `Income Low (${CUR})`,
+              t("mobileTools.realityCheck.incomeLow", { currency: CUR }),
               "incomeLow",
-              "e.g. 2800",
-              "Your lowest expected monthly income",
+              t("mobileTools.realityCheck.example", { value: "2800" }),
+              t("mobileTools.realityCheck.incomeLowHint"),
             )}
             {field(
-              `Income High (${CUR})`,
+              t("mobileTools.realityCheck.incomeHigh", { currency: CUR }),
               "incomeHigh",
-              "e.g. 3200",
-              "Your highest expected monthly income",
+              t("mobileTools.realityCheck.example", { value: "3200" }),
+              t("mobileTools.realityCheck.incomeHighHint"),
             )}
 
             <View style={[styles.sectionDivider, { borderColor: c.border }]}>
               <Text style={[styles.sectionLabel, { color: c.textMuted }]}>
-                Monthly Expenses Range
+                {t("mobileTools.realityCheck.expenseRange")}
               </Text>
             </View>
             {field(
-              `Expenses Low (${CUR})`,
+              t("mobileTools.realityCheck.expenseLow", { currency: CUR }),
               "expenseLow",
-              "e.g. 1900",
-              "Minimum expected monthly spending",
+              t("mobileTools.realityCheck.example", { value: "1900" }),
+              t("mobileTools.realityCheck.expenseLowHint"),
             )}
             {field(
-              `Expenses High (${CUR})`,
+              t("mobileTools.realityCheck.expenseHigh", { currency: CUR }),
               "expenseHigh",
-              "e.g. 2200",
-              "Maximum expected monthly spending",
+              t("mobileTools.realityCheck.example", { value: "2200" }),
+              t("mobileTools.realityCheck.expenseHighHint"),
             )}
           </KeyboardAwareScrollView>
 
@@ -195,7 +215,7 @@ export function InputSheet({
               accessibilityRole="button"
             >
               <Text style={[styles.calcBtnText, { color: c.textOnPrimary }]}>
-                Calculate
+                {t("tools.savingsCalc.calculate")}
               </Text>
             </Pressable>
           </View>

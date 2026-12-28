@@ -1,17 +1,25 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import * as Haptics from "expo-haptics";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
-import { TAB_LABELS } from "../../../types/market-explorer";
+
 import type { MarketTab } from "../../../types/market-explorer";
 
 type Props = { active: MarketTab; onChange: (t: MarketTab) => void };
 
 const TABS: MarketTab[] = ["stocks", "crypto", "forex"];
 
+const TAB_LABEL_KEYS: Record<MarketTab, string> = {
+  stocks: "mobileMarkets.tabs.stocks",
+  crypto: "tools.crypto.tabLabel",
+  forex: "tools.forex.tabLabel",
+};
+
 export function TabBar({ active, onChange }: Props) {
   const c = useThemeColors();
+  const { t } = useTranslation("common");
   return (
     <View
       style={[
@@ -43,7 +51,7 @@ export function TabBar({ active, onChange }: Props) {
             <Text
               style={[styles.label, { color: isActive ? c.text : c.textMuted }]}
             >
-              {TAB_LABELS[tab]}
+              {t(TAB_LABEL_KEYS[tab])}
             </Text>
           </Pressable>
         );

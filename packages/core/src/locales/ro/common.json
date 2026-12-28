@@ -163,8 +163,9 @@
     "toast": {
       "xpGained": "+{{count}} XP",
       "skillsImproved_one": "{{count}} abilitate îmbunătățită",
-      "skillsImproved_other": "{{count}} abilități îmbunătățite",
-      "skillsImproved": "Abilități îmbunătățite"
+      "skillsImproved_other": "{{count}} de abilități îmbunătățite",
+      "skillsImproved": "Abilități îmbunătățite",
+      "skillsImproved_few": "{{count}} abilități îmbunătățite"
     },
     "cta": {
       "doReviews": "Fă recapitulări",
@@ -172,13 +173,15 @@
       "startMission": "Începe misiunea",
       "continueLearning": "Continuă să înveți",
       "reviewsDue_one": "{{count}} recapitulare restantă",
-      "reviewsDue_other": "{{count}} recapitulări restante",
+      "reviewsDue_other": "{{count}} de recapitulări restante",
       "missionsAvailable_one": "{{count}} misiune disponibilă",
-      "missionsAvailable_other": "{{count}} misiuni disponibile",
+      "missionsAvailable_other": "{{count}} de misiuni disponibile",
       "continueWhereLeftOff": "Continuă de unde ai rămas",
       "continueLearningReason": "Continuă-ți călătoria de învățare",
       "missionsAvailable": "Misiuni disponibile",
-      "reviewsDue": "Recapitulări restante"
+      "reviewsDue": "Recapitulări restante",
+      "reviewsDue_few": "{{count}} recapitulări restante",
+      "missionsAvailable_few": "{{count}} misiuni disponibile"
     },
     "pathCard": {
       "continue": "Continuă",
@@ -309,9 +312,9 @@
       "beginnerLevel": "Începător",
       "momentum": "Ritm",
       "reviewsDue_one": "{{count}} recapitulare restantă",
-      "reviewsDue_other": "{{count}} recapitulări restante",
+      "reviewsDue_other": "{{count}} de recapitulări restante",
       "missionsActive_one": "{{count}} misiune activă",
-      "missionsActive_other": "{{count}} misiuni active",
+      "missionsActive_other": "{{count}} de misiuni active",
       "reviewsDue": "{{count}} recapitulare(e) restantă(e)",
       "missionsActive": "{{count}} misiune(i) activă(e)",
       "sectionsAndLessons": "Secțiuni {{sections}} · Lecții {{lessons}}",
@@ -326,7 +329,9 @@
         "mission": "Misiunile îți cresc XP-ul și mențin seria activă.",
         "continue": "Continuă de unde ai rămas pentru a aprofunda abilitatea.",
         "start": "Începe prima lecție pentru insights personalizate."
-      }
+      },
+      "reviewsDue_few": "{{count}} recapitulări restante",
+      "missionsActive_few": "{{count}} misiuni active"
     },
     "entitlementUsage": {
       "dailyUsage": "Utilizare zilnică",
@@ -353,7 +358,8 @@
       "loadingSubtitle": "Garzoni verifică lecțiile, recapitulările și exercițiile tale.",
       "fallbackTitle": "Alege următorul subiect",
       "fallbackSubtitle": "Explorează biblioteca de cursuri și începe să înveți."
-    }
+    },
+    "homeTitle": "Acasă"
   },
   "welcome": {
     "referral": {
@@ -1411,7 +1417,7 @@
       "subtitle": "Avere netă, obiective, risc de portofoliu, cheltuieli și o proiecție pe 10 ani — totul într-un loc.",
       "loading": "Calculăm cifrele tale…",
       "retry": "Reîncearcă",
-      "reviewSteps": "Revedem pașii",
+      "reviewSteps": "Revezi pașii",
       "askCfo": "Întreabă-ți CFO-ul",
       "errors": {
         "loadFailed": "Nu am putut încărca tabloul de bord. Încearcă din nou.",
@@ -1421,7 +1427,7 @@
         "netWorth": "Avere netă",
         "netWorthHint_one": "{{count}} activ real",
         "netWorthHint_few": "{{count}} active reale",
-        "netWorthHint_other": "{{count}} active reale",
+        "netWorthHint_other": "{{count}} de active reale",
         "savingsRate": "Rata de economii",
         "savingsRateHint": "Economisești {{saved}} luna asta",
         "linkBudget": "Conectează un cont pentru a calcula",
@@ -1471,7 +1477,8 @@
         "afterYears": "după {{years}} ani",
         "conservative": "Conservator",
         "moderate": "Moderat",
-        "optimistic": "Optimist"
+        "optimistic": "Optimist",
+        "subtitleInvestmentsOnly": "Doar investiții, pornind de la {{start}}. Economiile tale sunt în {{currency}}, deci nu sunt adăugate."
       }
     },
     "cfoCoach": {
@@ -1526,7 +1533,7 @@
         "netFlow": "Flux net",
         "overBudgetCount_one": "{{count}} categorie peste buget",
         "overBudgetCount_few": "{{count}} categorii peste buget",
-        "overBudgetCount_other": "{{count}} categorii peste buget",
+        "overBudgetCount_other": "{{count}} de categorii peste buget",
         "overBudgetCount": "{{count}} categorii peste buget"
       },
       "envelopes": {
@@ -1789,7 +1796,8 @@
         "totalValueBullet": "Valoarea totală este {{value}} cu {{gainOrLoss}} de {{pct}}% overall.",
         "gain": "un câștig",
         "loss": "o pierdere"
-      }
+      },
+      "investment_few": "investiții"
     },
     "calendarEmbed": {
       "title": "Calendar economic",
@@ -1888,7 +1896,8 @@
       "tip3": "Scade rata de randament pentru a testa scenariile",
       "projectedValue": "Valoare proiectată în {{years}} an",
       "projectedValue_one": "Valoare proiectată în {{years}} an",
-      "projectedValue_other": "Valoare proiectată în {{years}} ani"
+      "projectedValue_other": "Valoare proiectată în {{years}} de ani",
+      "projectedValue_few": "Valoare proiectată în {{years}} ani"
     },
     "forex": {
       "title": "Calculator pip & poziție Forex",
@@ -1957,7 +1966,11 @@
         "done": "Am salvat {{count}} tranzacții",
         "done_one": "Am salvat {{count}} tranzacție",
         "doneHint": "Alimentează acum plicurile de buget, alertele și Personal CFO.",
-        "openPlanner": "Deschide Budget Planner"
+        "openPlanner": "Deschide Budget Planner",
+        "hintFree_few": "Mai ai {{count}} salvări gratuite. Salvarea urmărește cheltuielile în timp și alimentează Personal CFO.",
+        "hintFree_other": "Mai ai {{count}} de salvări gratuite. Salvarea urmărește cheltuielile în timp și alimentează Personal CFO.",
+        "done_few": "Am salvat {{count}} tranzacții",
+        "done_other": "Am salvat {{count}} de tranzacții"
       },
       "history": {
         "title": "Importuri salvate",
@@ -1968,7 +1981,9 @@
         "empty": "Nimic salvat încă. Analizează un extras, apoi salvează-l ca să-l urmărești în timp.",
         "freeUsed": "Ai folosit salvarea gratuită. Treci la Plus ca să adaugi mai multe luni.",
         "meta_one": "{{count}} tranzacție · {{range}}",
-        "openHint": "Apasă pe un import salvat ca să-i vezi din nou analiza."
+        "openHint": "Apasă pe un import salvat ca să-i vezi din nou analiza.",
+        "meta_few": "{{count}} tranzacții · {{range}}",
+        "meta_other": "{{count}} de tranzacții · {{range}}"
       },
       "errors": {
         "parseFailed": "Nu am putut citi fișierul. Asigură-te că este un export CSV de la bancă.",
@@ -2006,6 +2021,13 @@
         "essential": "Esențiale",
         "discretionary": "Restul"
       }
+    },
+    "practiceCta": {
+      "budget-planner": "Pune în practică în planificatorul de buget",
+      "savings-goals": "Încearcă cu un obiectiv de economisire",
+      "portfolio": "Aplică în instrumentul Portofoliu",
+      "market-explorer": "Explorează în Market Explorer",
+      "economic-map": "Vezi contextul din lumea reală"
     }
   },
   "missions": {
@@ -2293,7 +2315,7 @@
       "addFriend": "Adaugă ca prieten",
       "friends": "Prieteni",
       "pendingShort": "În așteptare",
-      "addFriendShort": "Adaugă prieten"
+      "addFriendShort": "Adaugă"
     }
   },
   "friendProfile": {
@@ -2734,7 +2756,8 @@
       "learningProgress": "Progres de învățare",
       "overallCompletion": "Finalizare totală",
       "pathProgress": "Progres traseu",
-      "streak": "serie"
+      "streak": "serie",
+      "streak_few": "Zile serie"
     }
   },
   "chatbot": {
@@ -2920,6 +2943,8 @@
       "noAccount": "Nu ai cont?",
       "signUpNow": "Înscrie-te acum",
       "sessionExpired": "Sesiunea a expirat. Te rugăm să te conectezi din nou.",
+      "invalidCredentials": "Email, nume de utilizator sau parolă greșită.",
+      "connectionError": "Nu ne putem conecta la server. Verifică-ți conexiunea la internet și încearcă din nou.",
       "loginFailed": "Conectarea a eșuat. Te rugăm să încerci din nou.",
       "networkError": "Nu s-a putut contacta serverul. Verifică că backend-ul rulează și că CORS este configurat.",
       "unexpectedError": "A apărut o eroare neașteptată. Te rugăm să încerci din nou.",
@@ -3163,7 +3188,7 @@
     "free": "Gratuit",
     "trialDays": "{{count}} zi de probă",
     "trialDays_one": "{{count}} zi de probă",
-    "trialDays_other": "{{count}} zile de probă",
+    "trialDays_other": "{{count}} de zile de probă",
     "perMonth": "lună",
     "perYear": "an",
     "billingYearly": "Anual",
@@ -3251,7 +3276,8 @@
       "today": "Azi — acces complet deblocat",
       "reminder": "Ziua {{day}} — îți amintim înainte să se termine perioada de probă",
       "charged": "Ziua {{day}} — începe abonamentul"
-    }
+    },
+    "trialDays_few": "{{count}} zile de probă"
   },
   "onboarding": {
     "changeLaterHint": "Poți schimba oricând din Setări",
@@ -3367,7 +3393,20 @@
     "welcomeTitle": "Bine ai venit",
     "finish": "Finalizează",
     "continue": "Continuă",
-    "skipQuestion": "Sari peste această întrebare"
+    "skipQuestion": "Sari peste această întrebare",
+    "building": "Îți construim traseul",
+    "readyLead": "Traseul tău e",
+    "readyEm": "gata",
+    "readySub": "L-am construit în jurul a ceea ce vrei să înveți.",
+    "coins": "Monede",
+    "prepared": "Ce ți-am pregătit",
+    "startLearning": "Începe să înveți",
+    "typeAnswer": "Scrie răspunsul…",
+    "enterNumber": "Introdu un număr",
+    "preparing": "Pregătim totul pentru tine",
+    "preparingSub": "Îți încărcăm progresul și personalizăm pașii următori.",
+    "nextQuestion": "Alegem următoarea întrebare",
+    "nextQuestionSub": "Îți salvăm răspunsurile și pregătim pasul următor."
   },
   "footer": {
     "tagline": "Învață abilități financiare cu lecții, misiuni și exerciții.",
@@ -3445,7 +3484,11 @@
       "cellsWrong": "Unele celule sunt greșite. Încearcă din nou.",
       "budgetTotalHint": "Totalul trebuie să fie {{total}}. Acum: {{current}}",
       "notQuiteTryAgain": "Nu chiar. Încearcă din nou.",
-      "alreadyAnswered": "Ai răspuns deja la această întrebare."
+      "alreadyAnswered": "Ai răspuns deja la această întrebare.",
+      "expectedRange": "Răspuns corect: {{expected}} ± {{tolerance}}",
+      "expected": "Răspuns corect: {{expected}}",
+      "tryAgain": "Încearcă din nou",
+      "time": "Timp"
     },
     "errors": {
       "loadFailed": "Nu s-au putut încărca exercițiile. Te rugăm să încerci din nou.",
@@ -3495,12 +3538,22 @@
       "reviewModeBanner": "Mod recapitulare — {{count}} restante",
       "exitReview": "Ieșire",
       "reviewsDueTap_one": "{{count}} recapitulare restantă — atinge pentru a începe",
-      "reviewsDueTap_other": "{{count}} recapitulări restante — atinge pentru a începe",
+      "reviewsDueTap_other": "{{count}} de recapitulări restante — atinge pentru a începe",
       "showHint": "Arată indiciu",
       "allHintsShown": "Toate indiciile afișate",
       "categoryPickerTitle": "Categorie",
       "typePickerTitle": "Tip exercițiu",
-      "allCategories": "Toate categoriile"
+      "allCategories": "Toate categoriile",
+      "coachPromptMissed": "Garzoni vrea să-mi explice exercițiile greșite. Începe cu: {{question}}",
+      "thisExercise": "acest exercițiu",
+      "coachPromptHelp": "Ajută-mă să înțeleg acest exercițiu: {{question}}",
+      "askGarzoni": "Întreabă Garzoni",
+      "readyTitle": "Ești gata?",
+      "readyBody": "Începe o sesiune de {{count}} întrebări: {{topic}}. Durează cam 3-5 minute.",
+      "mixedPractice": "subiecte variate",
+      "startSession": "Începe",
+      "explainMissed": "Vezi explicațiile Garzoni",
+      "reviewsDueTap_few": "{{count}} recapitulări restante — atinge pentru a începe"
     },
     "reviewQueue": {
       "title": "Coada de recapitulări",
@@ -4334,5 +4387,730 @@
     "tooltipContinue": "Continuă",
     "tooltipReview": "Recapitulează",
     "tooltipUnlock": "Deblochează cu Plus"
+  },
+  "streakRestore": {
+    "title_one": "Ai pierdut o serie de {{count}} zi",
+    "title_few": "Ai pierdut o serie de {{count}} zile",
+    "title_other": "Ai pierdut o serie de {{count}} de zile",
+    "bodyFreeze": "Ai ratat ziua de ieri. Folosește azi o protecție de serie ca s-o recuperezi.",
+    "bodyCoins": "Ai ratat ziua de ieri. Cheltuie azi {{coins}} monede ca s-o recuperezi.",
+    "needCoins": "Ai nevoie de {{coins}} monede sau de o protecție de serie ca s-o recuperezi azi.",
+    "balance": "Sold",
+    "useFreeze": "Folosește o protecție (ai {{left}})",
+    "useCoins": "Recuperează cu {{coins}} 🪙",
+    "busy": "Se recuperează…",
+    "notNow": "Nu acum",
+    "doneTitle": "Ți-ai recuperat seria!",
+    "doneCoins": "Ai folosit {{coins}} monede ca să-ți recuperezi seria.",
+    "doneFreeze": "Protecția ți-a salvat seria!",
+    "failedTitle": "Seria nu a putut fi recuperată",
+    "failedBody": "Ceva n-a mers. Încearcă din nou."
+  },
+  "mobilePortfolio": {
+    "assetType": {
+      "stock": "Acțiune",
+      "crypto": "Crypto",
+      "etf": "ETF",
+      "bond": "Obligațiune",
+      "fund": "Fond",
+      "commodity": "Marfă",
+      "real_estate": "Imobiliare",
+      "other": "Altele"
+    },
+    "allocationType": {
+      "stock": "Acțiuni",
+      "crypto": "Crypto",
+      "etf": "ETF-uri",
+      "bond": "Obligațiuni",
+      "fund": "Fonduri",
+      "commodity": "Mărfuri",
+      "real_estate": "Imobiliare",
+      "other": "Altele"
+    },
+    "empty": {
+      "title": "Nicio poziție încă",
+      "body": "Adaugă prima investiție ca să urmărești evoluția portofoliului și să primești analize personalizate.",
+      "tryStock": "Încearcă AAPL",
+      "tryCrypto": "Încearcă Bitcoin"
+    },
+    "virtualEmpty": {
+      "badge": "MISIUNE DISPONIBILĂ",
+      "title": "Fă prima ta tranzacție virtuală",
+      "body": "Cumpără orice acțiune sau crypto cu cei 10.000 $ virtuali. Fără bani reali — doar înveți cum funcționează piețele.",
+      "rewardBadge": "Insigna Primul investitor",
+      "cta": "Explorează piața →"
+    },
+    "risk": {
+      "low": "Risc scăzut",
+      "moderate": "Risc moderat",
+      "high": "Risc ridicat"
+    },
+    "goodFit": "Potrivit",
+    "loadError": "Nu am putut încărca portofoliul. Trage în jos ca să reîncerci.",
+    "deleteError": "Nu am putut șterge poziția. Încearcă din nou.",
+    "problems": {
+      "single": "Ai o singură investiție — tot riscul e concentrat într-un loc.",
+      "highConcentration": "Cea mai mare poziție e {{pct}}% din portofoliu — concentrare foarte mare.",
+      "concentration": "Cea mai mare poziție e {{pct}}% din portofoliu.",
+      "crypto": "Peste jumătate din portofoliu e în crypto — volatilitate mare."
+    },
+    "bullets": {
+      "down": "Portofoliul e pe minus, pe hârtie — ar fi bine să îți revezi pozițiile.",
+      "assetClasses": "Ai investiții în {{count}} clase de active.",
+      "assetClasses_one": "Ai investiții într-o singură clasă de active.",
+      "assetClasses_few": "Ai investiții în {{count}} clase de active.",
+      "assetClasses_other": "Ai investiții în {{count}} de clase de active.",
+      "stocks": "Acțiunile reprezintă {{pct}}% din portofoliu.",
+      "crypto": "Crypto reprezintă {{pct}}% din portofoliu.",
+      "totalGain": "Valoarea totală a portofoliului: {{value}} (câștig de {{pct}})",
+      "totalLoss": "Valoarea totală a portofoliului: {{value}} (pierdere de {{pct}})"
+    },
+    "insights": {
+      "concentration": {
+        "title": "Risc mare de concentrare",
+        "meaning": "{{pct}}% din portofoliu e într-un singur activ.",
+        "why": "Când o singură poziție domină portofoliul, un eveniment nefericit poate șterge o parte mare din valoare.",
+        "step1": "Ia în calcul încă 2–3 poziții",
+        "step2": "Nicio poziție să nu treacă de 25–30%"
+      },
+      "diversification": {
+        "title": "Diversificare redusă",
+        "why": "Diversificarea reduce impactul unui activ care merge prost.",
+        "step1": "Explorează ETF-urile pentru diversificare imediată",
+        "step2": "Ia în calcul și o altă clasă de active",
+        "meaning": "Ai {{count}} poziții — de obicei, un portofoliu câștigă din mai multă varietate.",
+        "meaning_one": "Ai o singură poziție — de obicei, un portofoliu câștigă din mai multă varietate.",
+        "meaning_few": "Ai {{count}} poziții — de obicei, un portofoliu câștigă din mai multă varietate.",
+        "meaning_other": "Ai {{count}} de poziții — de obicei, un portofoliu câștigă din mai multă varietate."
+      },
+      "volatility": {
+        "title": "Expunere la volatilitatea crypto",
+        "meaning": "{{pct}}% din portofoliu e în active crypto.",
+        "why": "Crypto poate scădea cu peste 50% în scurt timp — portofoliul tău va avea oscilații mai mari.",
+        "step1": "Revezi-ți toleranța la risc",
+        "step2": "Ia în calcul și active mai stabile, pentru echilibru"
+      },
+      "drawdown": {
+        "title": "Portofoliu în scădere",
+        "meaning": "Portofoliul e acum cu peste 10% sub costul de achiziție.",
+        "why": "Scăderile sunt normale, dar o privire asupra fundamentelor te ajută să decizi dacă păstrezi sau vinzi.",
+        "step1": "Revezi de ce ai cumpărat pozițiile cu cele mai mari pierderi",
+        "step2": "Nu vinde la emoție — ține-te de plan"
+      },
+      "healthy": {
+        "title": "Portofoliul pare echilibrat",
+        "meaning": "Nu am găsit semnale de alarmă majore în alocarea actuală.",
+        "why": "Un portofoliu diversificat și puțin concentrat trece mai ușor peste oscilațiile pieței.",
+        "step1": "Continuă să investești regulat",
+        "step2": "Revezi alocarea la fiecare 3–6 luni"
+      }
+    },
+    "nextAction": {
+      "learn": "Află despre diversificare →",
+      "adjust": "Ia în calcul o rebalansare →",
+      "explore": "Explorează mai multe active →"
+    },
+    "ai": {
+      "error": "Nu am putut genera explicația AI acum. Încearcă din nou.",
+      "title": "Părerea AI despre portofoliu",
+      "caption": "Pe baza portofoliului tău actual • Nu e sfat financiar",
+      "loading": "Îți analizez portofoliul…",
+      "cta": "Ce înseamnă pentru mine?"
+    },
+    "share": {
+      "heading": "Rezumatul portofoliului meu",
+      "totalValue": "Valoare totală: {{value}}",
+      "totalGainLoss": "Câștig/pierdere totală: {{value}} ({{pct}})",
+      "holdings": "Poziții:",
+      "title": "Portofoliul meu",
+      "button": "Distribuie",
+      "a11y": "Distribuie rezumatul portofoliului"
+    },
+    "mode": {
+      "real": "Real",
+      "virtual": "Virtual"
+    },
+    "virtualCash": "Bani virtuali:",
+    "assetAllocation": "Alocarea activelor",
+    "insight": {
+      "title": "Analiza portofoliului",
+      "isRisky": "E riscant?",
+      "riskLow": "Riscul pare rezonabil",
+      "riskModerate": "Un oarecare risc de concentrare",
+      "riskHigh": "Risc ridicat — diversifică",
+      "biggestIssue": "Cea mai mare problemă",
+      "nothingMajor": "Nimic major",
+      "actOn": "Ce poți face concret",
+      "whatItMeans": "Ce înseamnă",
+      "whyItMatters": "De ce contează",
+      "nextSteps": "Pașii următori",
+      "less": "Mai puțin",
+      "more": "Mai mult",
+      "a11yExpand": "Analiză: {{title}}. Atinge ca să extinzi.",
+      "a11yCollapse": "Analiză: {{title}}. Atinge ca să restrângi."
+    },
+    "confidence": {
+      "low": "încredere scăzută",
+      "medium": "încredere medie",
+      "high": "încredere ridicată"
+    },
+    "holdings": "Poziții",
+    "entries": "{{count}} poziții",
+    "entries_one": "{{count}} poziție",
+    "entries_few": "{{count}} poziții",
+    "entries_other": "{{count}} de poziții",
+    "investments": "investiții",
+    "investments_one": "investiție",
+    "investments_few": "investiții",
+    "investments_other": "de investiții",
+    "firstInvestorBanner": "+{{xp}} XP — Primul investitor!",
+    "add": {
+      "title": "Adaugă poziție",
+      "a11y": "Adaugă poziție",
+      "adding": "Se adaugă…",
+      "resize": "Redimensionează panoul",
+      "assetType": "Tip de activ",
+      "symbol": "Simbol",
+      "symbolPlaceholder": "Caută Apple, BTC, TSLA…",
+      "getPrice": "Vezi prețul",
+      "searching": "Se caută…",
+      "freshQuote": "Actualizează cotația",
+      "livePrice": "Preț live: {{price}}",
+      "quantity": "Cantitate",
+      "quantityPlaceholder": "ex. 10",
+      "price": "Preț de cumpărare (USD)",
+      "pricePlaceholder": "ex. 185.00",
+      "priceHint": "E prețul la care ai cumpărat (costul de achiziție). „Vezi prețul” nu îl mai schimbă după ce îl editezi.",
+      "date": "Data cumpărării (AAAA-LL-ZZ)",
+      "dateHint": "Profitul/pierderea se calculează de la prețul tău de cumpărare până acum.",
+      "errors": {
+        "priceNotFound": "Nu am găsit prețul pentru acest simbol",
+        "priceFetch": "Nu am putut prelua prețul",
+        "enterSymbol": "Introdu mai întâi un simbol",
+        "required": "Completează simbolul, cantitatea și prețul de cumpărare",
+        "dateFormat": "Data cumpărării trebuie să fie validă, în formatul AAAA-LL-ZZ",
+        "dateFuture": "Data cumpărării nu poate fi în viitor",
+        "failed": "Nu am putut adăuga poziția"
+      }
+    },
+    "card": {
+      "menuPrompt": "Ce vrei să faci?",
+      "deleteTitle": "Ștergi poziția?",
+      "deleteBody": "Scoți {{symbol}} din portofoliu?",
+      "a11y": "Poziție {{symbol}}. Apasă lung pentru opțiuni.",
+      "noLivePrice": "Fără preț live",
+      "qty": "Cant.",
+      "buyPrice": "Preț cump.",
+      "now": "Acum",
+      "pnl": "P&L",
+      "bought": "Cumpărat",
+      "held": "Deținut",
+      "heldDays": "{{count}} zile",
+      "heldDays_one": "{{count}} zi",
+      "heldDays_few": "{{count}} zile",
+      "heldDays_other": "{{count}} de zile"
+    },
+    "pie": {
+      "allocation": "Alocare",
+      "empty": "Adaugă poziții ca să vezi împărțirea",
+      "a11y": "Alocarea activelor, total {{value}}",
+      "total": "Total"
+    },
+    "summary": {
+      "value": "Valoare",
+      "live": "LIVE",
+      "updated": "actualizat {{age}}",
+      "justNow": "chiar acum",
+      "minsAgo": "acum {{mins}} min",
+      "currentMarketValue": "valoare de piață actuală",
+      "gainLoss": "Câștig / pierdere",
+      "vsCost": "față de costul de {{value}}",
+      "since": "din {{date}}"
+    }
+  },
+  "mobileMarkets": {
+    "tabs": {
+      "stocks": "Acțiuni"
+    },
+    "search": {
+      "stocks": "Caută acțiuni (ex. AAPL)",
+      "crypto": "Caută crypto (ex. bitcoin)",
+      "forex": "Caută forex (ex. EUR/USD)"
+    },
+    "missingPrices": "Preț live indisponibil pentru {{count}} rezultate. Încearcă din nou imediat sau deschide activul pentru o cotație nouă.",
+    "missingPrices_one": "Preț live indisponibil pentru {{count}} rezultat. Încearcă din nou imediat sau deschide activul pentru o cotație nouă.",
+    "missingPrices_few": "Preț live indisponibil pentru {{count}} rezultate. Încearcă din nou imediat sau deschide activul pentru o cotație nouă.",
+    "missingPrices_other": "Preț live indisponibil pentru {{count}} de rezultate. Încearcă din nou imediat sau deschide activul pentru o cotație nouă.",
+    "quote": {
+      "unavailable": "Preț live indisponibil. Trage pentru actualizare sau încearcă puțin mai târziu.",
+      "loadError": "Nu am putut încărca cotația. Verifică conexiunea și încearcă din nou.",
+      "loading": "Se încarcă cotația…",
+      "noData": "Nu există date.",
+      "open": "Deschidere",
+      "high": "Maxim",
+      "low": "Minim",
+      "volume": "Volum",
+      "marketCap": "Cap. bursieră"
+    },
+    "buy": {
+      "successTitle": "Tranzacție efectuată!",
+      "successBody": "Ai cumpărat {{symbol}} de {{amount}} $ cu bani virtuali.\nSold rămas: {{remaining}} $",
+      "failedTitle": "Tranzacție eșuată",
+      "failedBody": "Nu am putut finaliza cumpărarea. Încearcă din nou.",
+      "title": "Cumpără {{symbol}} cu bani virtuali",
+      "amount": "Suma de cheltuit, în dolari",
+      "confirm": "Cumpără"
+    },
+    "track": {
+      "successBody": "{{quantity}} {{symbol}} — adăugat ca poziție reală.",
+      "failedTitle": "Nu am putut adăuga poziția",
+      "failedBody": "Verifică valorile și încearcă din nou.",
+      "title": "Adaugă poziția reală {{symbol}}",
+      "quantityPlaceholder": "ex. 0.05",
+      "date": "Data cumpărării (AAAA-LL-ZZ)",
+      "datePlaceholder": "AAAA-LL-ZZ"
+    },
+    "noResults": "Niciun rezultat pentru „{{query}}”",
+    "empty": {
+      "title": "Caută pe piețe",
+      "body": "Caută mai sus acțiuni, crypto sau perechi forex."
+    },
+    "topStories": "Știri de top de la TradingView",
+    "calendar": {
+      "loadError": "Nu am putut încărca evenimentele din calendar.",
+      "notLoaded": "Niciun eveniment încărcat",
+      "emptyTitle": "Niciun eveniment",
+      "empty": {
+        "all": "Niciun eveniment în această perioadă.",
+        "high": "Niciun eveniment cu impact mare în această perioadă.",
+        "medium": "Niciun eveniment cu impact mediu în această perioadă.",
+        "low": "Niciun eveniment cu impact mic în această perioadă."
+      },
+      "filter": {
+        "high": "Mare",
+        "medium": "Mediu",
+        "low": "Mic"
+      },
+      "badge": {
+        "high": "Mare",
+        "medium": "Mediu",
+        "low": "Mic"
+      },
+      "forecast": "Prognoză",
+      "actual": "Actual"
+    }
+  },
+  "mobileWelcome": {
+    "streak": {
+      "eyebrow": "Exercițiu zilnic",
+      "headline": "Învață despre bani și <em>chiar ține minte</em>",
+      "sub": "Păstrează-ți seria, câștigă XP și avansează prin lecții ghidate, făcute pentru câteva minute pe zi."
+    },
+    "tools": {
+      "eyebrow": "Instrumentele tale",
+      "headline": "Instrumente cu AI <em>pentru banii tăi</em>",
+      "sub": "Folosește calculatoare, simulări și explicații ghidate ca să iei decizii mai bune, cu încredere."
+    },
+    "plans": {
+      "eyebrow": "Începe de oriunde",
+      "headline": "<em>Începi gratuit.</em> Faci upgrade când vrei.",
+      "sub": "Atinge un plan ca să vezi ce deblochezi. Starter e gratuit pentru totdeauna."
+    },
+    "mock": {
+      "days": ["L", "M", "M", "J", "V", "S", "D"],
+      "lessonMeta": "LECȚIA 2 · 4 MIN",
+      "lessonTitle": "Dobânda compusă",
+      "currentStreak": "SERIA CURENTĂ",
+      "dayCount": "Ziua 3",
+      "simulator": "SIMULATOR",
+      "debtPayoff": "Achitarea datoriei",
+      "projection": "PROIECȚIE",
+      "savings": "Economii în 10 ani",
+      "calculator": "CALCULATOR",
+      "monthlyBudget": "Buget lunar",
+      "budgetAmount": "2.840 £",
+      "needs": "Nevoi 42%",
+      "wants": "Dorințe 28%",
+      "save": "Economii 30%"
+    },
+    "tiers": {
+      "starter": {
+        "tag": "Gratuit mereu",
+        "perk1": "Lecții de bază și serii zilnice",
+        "perk2": "XP, monede și insigne de bază",
+        "perk3": "Clasamente și misiuni"
+      },
+      "plus": {
+        "tag": "Traseu personalizat",
+        "perk1": "Traseu de învățare pe măsura ta",
+        "perk2": "Bibliotecă extinsă de lecții",
+        "perk3": "Prioritate la tutorele AI"
+      },
+      "pro": {
+        "tag": "Toate instrumentele",
+        "perk1": "Toate instrumentele financiare",
+        "perk2": "Simulări și analize avansate",
+        "perk3": "Acces timpuriu la instrumente noi"
+      },
+      "planLabel": "Planul {{name}}",
+      "recommended": "RECOMANDAT"
+    },
+    "watchDemoLabel": "Vezi clipul demo Garzoni",
+    "watchDemo": "Vezi demo",
+    "closeDemo": "Închide clipul demo"
+  },
+  "mobileUi": {
+    "common": {
+      "upgradeToPro": "Treci la Pro",
+      "permissionRequired": "Permisiune necesară",
+      "days": "{{count}} zile",
+      "days_one": "{{count}} zi",
+      "days_few": "{{count}} zile",
+      "days_other": "{{count}} de zile",
+      "sendFeedback": "Trimite feedback",
+      "daysAgo": "acum {{count}} zile",
+      "daysAgo_one": "acum {{count}} zi",
+      "daysAgo_few": "acum {{count}} zile",
+      "daysAgo_other": "acum {{count}} de zile"
+    },
+    "rewards": {
+      "coins": "{{count}} monede",
+      "coins_one": "{{count}} monedă",
+      "coins_few": "{{count}} monede",
+      "coins_other": "{{count}} de monede",
+      "donationSent": "Donație trimisă!",
+      "redeemed": "Recompensă revendicată!",
+      "balanceUpdated": "Soldul tău a fost actualizat.",
+      "failed": "Nu a reușit",
+      "coinBalance": "Sold de monede:",
+      "viewLeaderboard": "Vezi clasamentul",
+      "empty": "Încă nu e nimic aici.",
+      "cost": "Preț",
+      "yourBalance": "Soldul tău: {{coins}}",
+      "notEnough": "(insuficient)",
+      "buyNow": "Cumpără acum",
+      "buy": "Cumpără"
+    },
+    "scan": {
+      "permissionBody": "Avem nevoie de acces la poze ca să scanăm bonurile.",
+      "failedBody": "Imaginea nu a putut fi scanată.",
+      "failedTitle": "Scanarea a eșuat",
+      "title": "Scanează bonul",
+      "proTitle": "Scanarea bonurilor e doar în Pro",
+      "proBody": "Treci la Pro ca să scanezi bonuri și extrase de cont. Garzoni îți analizează cheltuielile și îți recomandă lecția potrivită.",
+      "analysing": "Se analizează…",
+      "pick": "Alege o poză / un bon",
+      "reading": "Garzoni îți citește cheltuielile…",
+      "insight": "Despre cheltuielile tale",
+      "breakdown": "Pe categorii",
+      "tip": "Sfatul lui Garzoni",
+      "lessons": "Lecții pentru tine"
+    },
+    "voice": {
+      "title": "Tutore vocal",
+      "unavailableTitle": "Indisponibil",
+      "unavailableBody": "Funcția vocală necesită un build de dezvoltare cu expo-audio.",
+      "permissionBody": "Tutorele vocal are nevoie de acces la microfon.",
+      "failed": "Mesajul vocal nu a putut fi procesat.",
+      "proTitle": "Tutorele vocal e doar în Pro",
+      "proBody": "Treci la Pro ca să vorbești direct cu Garzoni și să primești răspunsuri vocale pe loc.",
+      "empty": "Ține apăsat butonul și întreabă-l pe Garzoni orice despre bani.",
+      "hold": "Ține apăsat ca să vorbești",
+      "recording": "Se înregistrează… eliberează ca să trimiți",
+      "processing": "Se procesează…"
+    },
+    "chat": {
+      "voiceTutor": "Tutore vocal"
+    },
+    "settings": {
+      "managePlan": "Gestionează planul",
+      "help": "Ajutor și feedback"
+    },
+    "profile": {
+      "share": "Distribuie profilul",
+      "shareMessage": "Învăț să-mi gestionez banii cu Garzoni — {{name}}"
+    },
+    "learn": {
+      "pathFallback": "Traseul {{id}}",
+      "loadFailed": "Cursurile nu au putut fi încărcate.",
+      "filterEmpty": "Niciun curs nu se potrivește filtrului. Atinge <all>Toate</all> mai sus ca să vezi toate cursurile din traseu.",
+      "pathEmpty": "Încă nu sunt cursuri în acest traseu."
+    },
+    "quiz": {
+      "invalidCourse": "Curs invalid.",
+      "totalXp": "XP total: {{points}}",
+      "correctAnswer": "Răspuns corect: {{answer}}"
+    },
+    "friend": {
+      "ranksAhead": "{{count}} locuri înaintea ta",
+      "ranksAhead_one": "{{count}} loc înaintea ta",
+      "ranksAhead_few": "{{count}} locuri înaintea ta",
+      "ranksAhead_other": "{{count}} de locuri înaintea ta",
+      "ranksBehind": "{{count}} locuri în urma ta",
+      "ranksBehind_one": "{{count}} loc în urma ta",
+      "ranksBehind_few": "{{count}} locuri în urma ta",
+      "ranksBehind_other": "{{count}} de locuri în urma ta",
+      "streakAhead": "Avans de {{count}} zile la serie",
+      "streakAhead_one": "Avans de {{count}} zi la serie",
+      "streakAhead_few": "Avans de {{count}} zile la serie",
+      "streakAhead_other": "Avans de {{count}} de zile la serie",
+      "streakBehind": "{{count}} zile în urmă la serie",
+      "streakBehind_one": "{{count}} zi în urmă la serie",
+      "streakBehind_few": "{{count}} zile în urmă la serie",
+      "streakBehind_other": "{{count}} de zile în urmă la serie"
+    },
+    "wager": {
+      "daysLeft": "Mai sunt {{count}} zile",
+      "daysLeft_one": "Mai e {{count}} zi",
+      "daysLeft_few": "Mai sunt {{count}} zile",
+      "daysLeft_other": "Mai sunt {{count}} de zile"
+    },
+    "push": {
+      "channels": {
+        "streak": {
+          "name": "Memento-uri pentru serie",
+          "description": "Îți amintim să-ți păstrezi seria zilnică."
+        },
+        "lessons": {
+          "name": "Lecții și progres",
+          "description": "Lecții noi, progres săptămânal și sfaturi."
+        },
+        "billing": {
+          "name": "Plăți și cont",
+          "description": "Plăți, reînnoiri și modificări ale abonamentului."
+        },
+        "marketing": {
+          "name": "Oferte și noutăți",
+          "description": "Noutăți și oferte, din când în când."
+        },
+        "default": {
+          "name": "General",
+          "description": "Tot restul."
+        }
+      },
+      "web": "Notificările push nu sunt disponibile pe web.",
+      "notYet": "Încă nu ai permis notificările.",
+      "denied": "Nu ai permis notificările.",
+      "noToken": "Nu am putut citi tokenul pentru notificări.",
+      "enabled": "Notificările sunt activate.",
+      "failed": "Activarea notificărilor a eșuat."
+    },
+    "errors": {
+      "app": "A apărut o eroare neașteptată în aplicație. Te rugăm să o repornești.",
+      "screen": "A apărut o eroare neașteptată pe acest ecran. Poți încerca din nou."
+    },
+    "transition": {
+      "onboarding": {
+        "step1": "Îți citim răspunsurile",
+        "step2": "Vedem unde ai de exersat",
+        "step3": "Îți alegem primele lecții",
+        "headline": "Traseul tău e gata",
+        "sub": "L-am construit în jurul a ceea ce vrei cu adevărat să înveți.",
+        "cta": "Începe să înveți"
+      },
+      "payment": {
+        "step1": "Îți confirmăm planul",
+        "step2": "Deblocăm conținutul premium",
+        "step3": "Pregătim totul pentru tine",
+        "headline": "Totul e gata",
+        "sub": "Ai acces complet. Hai la treabă!",
+        "cta": "Explorează traseul"
+      },
+      "pathRefresh": {
+        "step1": "Îți analizăm progresul",
+        "step2": "Îți ajustăm traseul",
+        "step3": "Îți actualizăm lecțiile",
+        "headline": "Traseul tău e actualizat",
+        "sub": "L-am adaptat la progresul tău de până acum.",
+        "cta": "Vezi ce e nou"
+      },
+      "upgrade": {
+        "step1": "Îți confirmăm upgrade-ul",
+        "step2": "Deblocăm funcțiile noi",
+        "step3": "Îți pregătim contul",
+        "headline": "Upgrade finalizat",
+        "sub": "Noul tău plan e activ.",
+        "cta": "Începe"
+      }
+    },
+    "heatmap": {
+      "weekdays": ["D", "L", "M", "M", "J", "V", "S"],
+      "sections": "Secțiuni",
+      "quizzes": "Quizuri",
+      "empty": "Nicio activitate în această zi"
+    },
+    "path": {
+      "signInPrompt": "Conectează-te ca să-ți vezi traseul.",
+      "signIn": "Conectează-te",
+      "focusStart": "Concentrează-te pe primele două secțiuni ca să prinzi avânt.",
+      "focusMid": "Ești la jumătate - termină restul secțiunilor ca să stăpânești subiectul.",
+      "focusEnd": "Aproape gata - termină ultima secțiune și recapitulările."
+    },
+    "shake": {
+      "sentTitle": "Feedback trimis!",
+      "sentBody": "Mulțumim — ne uităm imediat.",
+      "failedTitle": "Nu s-a putut trimite",
+      "failedBody": "Încearcă din nou imediat.",
+      "sending": "Se trimite…",
+      "send": "Trimite raportul",
+      "title": "🐛 Ai găsit o problemă?",
+      "body": "Spune-ne ce s-a întâmplat. Datele despre dispozitiv se atașează automat.",
+      "placeholder": "Descrie problema sau ideea…"
+    },
+    "journey": {
+      "chest": "Cufăr de etapă — vezi recompensele",
+      "sectionsMeta": "{{completed}}/{{count}} secțiuni · ~{{minutes}} min",
+      "sectionsMeta_one": "{{completed}}/{{count}} secțiune · ~{{minutes}} min",
+      "sectionsMeta_few": "{{completed}}/{{count}} secțiuni · ~{{minutes}} min",
+      "sectionsMeta_other": "{{completed}}/{{count}} secțiuni · ~{{minutes}} min"
+    },
+    "nav": {
+      "on": "Pornit",
+      "off": "Oprit",
+      "openProfile": "Deschide profilul",
+      "openTutor": "Deschide tutorele AI",
+      "changeLanguage": "Schimbă limba"
+    }
+  },
+  "mobileTools": {
+    "titles": {
+      "realityCheck": "Verificarea obiectivelor",
+      "nextSteps": "Pașii următori",
+      "savingsGoals": "Obiective de economisire",
+      "tool": "Instrument"
+    },
+    "plusSheet": {
+      "title": "Funcție Plus",
+      "body": "Instrumentul este inclus în planurile Plus și Pro.\nÎți gestionezi abonamentul din setările contului.",
+      "dismiss": "Am înțeles"
+    },
+    "hooks": {
+      "title": "De ce contează",
+      "personal-cfo": "Un plan financiar leagă obiectivele, fluxul de bani și investițiile. Învață întâi noțiunile de bază, ca fiecare cifră să aibă context.",
+      "budget-planner": "Bugetul funcționează cel mai bine când știi care cheltuieli sunt fixe și care variabile. Exersează conceptul, apoi ajustează-ți plicurile cu un scop clar.",
+      "savings-calculator": "Îți atingi mai ușor obiectivele când vezi timpul, depunerile și efectul dobânzii compuse. Lecția îți arată formula din spatele proiecției.",
+      "savings-goals": "Un obiectiv înseamnă un obicei plus un termen. Învață cum funcționează economisirea, apoi stabilește-ți o țintă realistă.",
+      "portfolio": "Deciziile de portofoliu depind de diversificare, risc și orizontul de timp. Învață conceptul înainte să interpretezi alocările.",
+      "reality-check": "Un obiectiv realist ține cont de timp, venituri și compromisuri. Exersează logica planificării înainte să-ți schimbi ținta.",
+      "calendar": "Evenimentele economice mișcă dobânzile, valutele și piețele. Învață semnalele, ca datele din calendar să te ajute să decizi, nu să te încurce.",
+      "economic-map": "Harta face vizibile diferențele economice. Lecția te ajută să înțelegi de ce inflația, dobânzile și creșterea diferă de la o regiune la alta.",
+      "news-context": "Judeci mai ușor titlurile din presă când înțelegi bazele pieței. Urmează parcursul de învățare ca să separi esențialul de zgomot.",
+      "market-explorer": "Cotațiile te ajută doar dacă știi ce înseamnă evaluare, risc și diversificare. Exersează întâi, apoi explorează piețele.",
+      "next-steps": "Pașii următori prind când sunt legați de o abilitate. Învață conceptul, exersează o dată, apoi treci la acțiune."
+    },
+    "nextSteps": {
+      "subtitle": "Acțiuni personalizate pentru finanțe mai sănătoase",
+      "loading": "Se încarcă pașii tăi…",
+      "doneTitle": "Gata pe azi!",
+      "doneBody": "Revino mâine pentru pași noi, aleși pentru tine.",
+      "todayProgress": "Progresul de azi",
+      "swipeDone": "✓ Gata",
+      "swipeSkip": "← Sari peste",
+      "complete": "Finalizează →",
+      "openStep": "Deschide: {{title}}",
+      "takeMeThere": "Du-mă acolo",
+      "categories": {
+        "learn": "Învățare",
+        "action": "Acțiune",
+        "review": "Recapitulare",
+        "explore": "Explorare"
+      },
+      "demo": {
+        "savingsRateTitle": "Verifică-ți rata de economisire",
+        "savingsRateBody": "Deschide Verificarea obiectivelor ca să vezi dacă ritmul în care economisești se potrivește cu ce ți-ai propus.",
+        "inflationTitle": "Învață despre inflație",
+        "inflationBody": "Dacă înțelegi indicele prețurilor de consum (IPC), îți poți planifica puterea de cumpărare în timp.",
+        "indicesTitle": "Explorează indicii bursieri",
+        "indicesBody": "Familiarizează-te cu piețele mari înainte să iei decizii de investiții."
+      },
+      "queued_one": "Încă un pas în așteptare",
+      "queued_few": "Încă {{count}} pași în așteptare",
+      "queued_other": "Încă {{count}} de pași în așteptare"
+    },
+    "realityCheck": {
+      "subtitle": "Poți atinge cu adevărat obiectivul de economisire, la veniturile și cheltuielile tale?",
+      "editInputs": "Modifică datele",
+      "enterDetails": "Introdu datele",
+      "tryDemo": "Încearcă demo",
+      "projectSavings": "Vezi proiecția →",
+      "trackInBudget": "Vezi în buget →",
+      "emptyTitle": "Verifică-ți obiectivul",
+      "emptyBody": "Introdu suma, termenul și veniturile/cheltuielile ca să vezi dacă ești pe drumul cel bun.",
+      "sheetTitle": "Verificarea obiectivului",
+      "sheetSubtitle": "Introdu obiectivul și datele tale financiare",
+      "goalName": "Nume obiectiv",
+      "goalNamePlaceholder": "ex. Fond de urgență",
+      "goalAmount": "Sumă obiectiv ({{currency}})",
+      "timeline": "Termen (luni)",
+      "alreadySaved": "Deja economisit ({{currency}})",
+      "example": "ex. {{value}}",
+      "incomeRange": "Interval venit lunar",
+      "incomeLow": "Venit minim ({{currency}})",
+      "incomeHigh": "Venit maxim ({{currency}})",
+      "incomeLowHint": "Cel mai mic venit lunar la care te aștepți",
+      "incomeHighHint": "Cel mai mare venit lunar la care te aștepți",
+      "expenseRange": "Interval cheltuieli lunare",
+      "expenseLow": "Cheltuieli minime ({{currency}})",
+      "expenseHigh": "Cheltuieli maxime ({{currency}})",
+      "expenseLowHint": "Cât te aștepți să cheltuiești minimum pe lună",
+      "expenseHighHint": "Cât te aștepți să cheltuiești maximum pe lună",
+      "projectionTitle": "Proiecția economiilor",
+      "yourGoal": "Obiectivul tău",
+      "requiredPerMonth": "Necesar/lună",
+      "surplusLow": "Surplus (min.)",
+      "surplusHigh": "Surplus (max.)",
+      "bestCase": "Optimist",
+      "expected": "Estimat",
+      "worstCase": "Pesimist",
+      "risk": {
+        "low": "Risc scăzut",
+        "medium": "Risc mediu",
+        "high": "Risc ridicat"
+      },
+      "warnings": {
+        "maxSurplus": "Nici surplusul maxim s-ar putea să nu acopere suma lunară necesară.",
+        "tightSurplus": "Surplusul tău ar putea fi la limită — încearcă să reduci cheltuielile.",
+        "badMonth": "Într-o lună slabă, cheltuielile pot depăși veniturile."
+      }
+    },
+    "savings": {
+      "intro": "Vezi cum îți cresc economiile cu dobândă compusă. Ajustează valorile sau pornește de la un model.",
+      "presetHouse": "Avans pentru casă",
+      "presetRetirement": "Plus la pensie",
+      "goalField": "Obiectiv de economisire ({{currency}})",
+      "initialField": "Sumă inițială ({{currency}})",
+      "monthlyField": "Contribuție lunară ({{currency}})",
+      "rateField": "Dobândă anuală (%)",
+      "yearsField": "Orizont de timp (ani)",
+      "horizonHint": "Introdu un orizont de timp mai mare decât 0 ca să vezi proiecția.",
+      "growthTitle": "Proiecția creșterii",
+      "futureValue": "Valoare viitoare",
+      "goalReached": "✓ Obiectiv atins",
+      "shortOfGoal": "{{amount}} până la obiectiv",
+      "totalContributed": "Total depus",
+      "interestEarned": "Dobândă câștigată",
+      "monthsToGoal": "Până la obiectiv"
+    },
+    "personalCfo": {
+      "yourNumbers": "Cifrele tale",
+      "requiredMonthly": "Necesar / lună",
+      "setGoal": "Setează obiectivul",
+      "projectedBalance": "Sold estimat",
+      "runProjection": "Fă o proiecție",
+      "netCashFlow": "Flux net lunar",
+      "openBudget": "Deschide bugetul"
+    },
+    "budget": {
+      "fromRealityCheck": "Din verificarea obiectivului",
+      "profileRange": "Venituri ~{{income}} {{currency}} · Cheltuieli ~{{expenses}} {{currency}}",
+      "updateGoal": "Actualizează obiectivul →"
+    },
+    "units": {
+      "monthTick": "luna {{month}}",
+      "yearTick": "anul {{year}}",
+      "months_one": "{{count}} lună",
+      "months_few": "{{count}} luni",
+      "months_other": "{{count}} de luni"
+    }
   }
 }

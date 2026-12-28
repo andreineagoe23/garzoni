@@ -116,7 +116,11 @@ function Login() {
     const runLogin = async (payload: Record<string, unknown>) => {
       const result = await loginUser(payload);
       if (!result.success) {
-        setError(result.error || t("auth.login.loginFailed"));
+        setError(
+          result.code === "invalid_credentials"
+            ? t("auth.login.invalidCredentials")
+            : result.error || t("auth.login.loginFailed")
+        );
         setErrorCode(result.code);
       }
       return result;
