@@ -282,6 +282,14 @@ the 11-16 column of §2: GB `money lessons` #3 (was #140), `finance learning` #1
 `learn finance` #24 (#143), `financial literacy` #57 (none); RO `educatie financiara` #2; US
 `money lessons` #27. Ratings GB 4, RO 8, US 0.
 
+**2026-12-28:** in the last 8 weeks 11 of 17 signups started lesson 1 and 1 finished it; 6 stopped
+within the first 2 of 9 screens. So the reminder and push asks, both at lesson end, reached almost
+nobody. Built for 1.3: a six-screen lesson 1 (`apply_short_lesson`, en + ro), the push ask moved to
+a right answer on a lesson's second exercise (`source: "lesson_mid"`), and both apps now hold on the
+explanation after a right answer instead of jumping ahead. Only 1 user has completed 5 or more
+lessons (3 have completed 3 or more), so 1.7 cannot move rank by itself. 27 lessons, not one, had
+placeholder descriptions, seen in the mobile course list (`apply_placeholder_descriptions`).
+
 ### Phase 2 — The store engine (weeks 2–8)
 
 | #    | Action                                                                                                                                                                                                                                                                                                                                                                    | Owner                   |

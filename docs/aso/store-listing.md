@@ -33,9 +33,9 @@ Single source of truth for store text from 2026-09-27. Supersedes `docs/archive/
 
 | Field | Value | Limit |
 |---|---|---|
-| Title | `Garzoni: Learn Money & Finance` | 30/30 |
-| Subtitle | `Investing & Budgeting Lessons` | 29/30 |
-| Keywords | `personal,financial,literacy,course,quiz,beginner,stocks,crypto,saving,credit,debt,pension,isa` | 93/100 bytes |
+| Title | `Garzoni: Financial Literacy` | 27/30 |
+| Subtitle | `Learn Finance: Money Lessons` | 28/30 |
+| Keywords | `personal,course,quiz,beginner,budgeting,investing,education,stocks,saving,credit,debt,pension,isa` | 97/100 bytes |
 | Promo text | Five minutes a day, 150+ bite-sized lessons and an AI money tutor. Build a budget, start investing and keep your streak alive with smarter reminders. | 149/170 |
 
 Keywords never repeat title/subtitle words (Apple indexes those already). Changed 2026-09-27:
@@ -46,6 +46,13 @@ Changed 2026-10-02 (`docs/audit/growth-audit-2026-10.md` S2): head terms like "b
 long-tail ("finance learning" #25, "money lessons" #51). `budgeting`/`investing` moved into the
 subtitle next to `Lessons` (indexes "budgeting lessons", "learn investing"); `course`, `quiz`, `isa`
 back in keywords.
+
+**Ships with 1.2.4 (live until then: `Garzoni: Learn Money & Finance` / `Investing & Budgeting
+Lessons`).** On 2026-12-28 GB `financial literacy` was #112 while 7 of the top 10 carried that exact
+phrase in the title with 0-1 ratings each; ours was only in the keyword field. GB only: en-US keeps
+the old title as the comparison. Baseline that day: `financial literacy` #112, `finance learning`
+#34, `learn finance` #40, `money lessons` #5, `learn money` #8, `investing lessons` #67. Revert if
+`money lessons` leaves the top 10 without `financial literacy` reaching the top 40 after two weeks.
 
 Description (3672/4000):
 
@@ -282,7 +289,8 @@ Este consultanță financiară? Nu. Garzoni este o aplicație de educație finan
 ## App Store and Google Play — English (US) (Play live 2026-12-23; iOS ships with 1.2.3)
 
 Growth plan 2.2: most users are outside the UK, and the US storefront falls back to the en-GB
-listing (pounds, UK spelling). Title, subtitle and promo text match en-GB.
+listing (pounds, UK spelling). Title `Garzoni: Learn Money & Finance`, subtitle `Investing &
+Budgeting Lessons`; promo text matches en-GB. Kept as the control for the 1.2.4 en-GB title test.
 
 | Field | Value | Limit |
 |---|---|---|
