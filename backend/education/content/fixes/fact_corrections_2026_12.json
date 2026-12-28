@@ -1,0 +1,433 @@
+{
+  "sections": [
+    {
+      "slug": "understanding-high-yield-savings-accounts",
+      "order": 4,
+      "why": "FSCS deposit limit is £120,000 since 1 Dec 2025",
+      "en": [
+        [
+          "the FSCS protects deposits up to £85,000,",
+          "the FSCS protects deposits up to £120,000 per person, per authorised bank,"
+        ]
+      ],
+      "ro": [
+        [
+          "FSCS protejează depozitele până la £85,000,",
+          "FSCS protejează depozitele până la £120,000 de persoană, la fiecare bancă autorizată,"
+        ]
+      ]
+    },
+    {
+      "slug": "where-to-keep-your-emergency-fund",
+      "order": 5,
+      "why": "FSCS deposit limit is £120,000 since 1 Dec 2025",
+      "en": [
+        [
+          "which covers up to £85,000 per institution",
+          "which covers up to £120,000 per person, per authorised bank"
+        ]
+      ],
+      "ro": [
+        [
+          "care acoperă până la £85,000 per instituție",
+          "care acoperă până la £120,000 de persoană, la fiecare bancă autorizată"
+        ]
+      ]
+    },
+    {
+      "slug": "how-to-build-credit-responsibly",
+      "order": 2,
+      "why": "35% is the US FICO weighting; UK agencies use their own models",
+      "en": [
+        [
+          "Payment History is a key factor in your credit score, making up about 35% of it.",
+          "Payment History is usually the factor that matters most for your credit score."
+        ]
+      ],
+      "ro": [
+        [
+          "Istoricul plăților este un factor cheie în scorul tău de credit, reprezentând aproximativ 35% din acesta.",
+          "Istoricul plăților este de obicei factorul care contează cel mai mult pentru scorul tău de credit."
+        ]
+      ]
+    },
+    {
+      "slug": "refinancing-and-optimization",
+      "order": 2,
+      "why": "0.5% on £200,000 over 25 years is about £57 a month",
+      "en": [
+        [
+          "can save you hundreds of pounds each month over many years.",
+          "can save you hundreds of pounds a year. On a £200,000 mortgage over 25 years, that is roughly £55 to £60 a month."
+        ]
+      ],
+      "ro": [
+        [
+          "poate economisi sute de lire pe lună de-a lungul multor ani.",
+          "te poate ajuta să economisești sute de lire pe an. La un credit ipotecar de £200,000 pe 25 de ani, înseamnă cam £55-£60 pe lună."
+        ]
+      ]
+    },
+    {
+      "slug": "how-compound-interest-works",
+      "order": 4,
+      "why": "£50 from 25 reaches about half of £500 from 45 at 7%; Emma only wins at higher returns",
+      "en": [
+        [
+          "Starting with just £50 a month in your 20s is more beneficial than waiting to invest £500 a month in your 40s.",
+          "At 7% a year, £100 a month from age 25 grows to about as much by 65 as £500 a month started at 45."
+        ],
+        [
+          "Emma will likely have more at retirement because her money had more time to grow through compounding.",
+          "Emma still has more at 60 if both earn a steady 7% a year: about £225,000 against £202,000. Her money had more time to compound. Real returns vary, and at lower rates Luke can finish ahead."
+        ]
+      ],
+      "ro": [
+        [
+          "Începând cu doar £50 pe lună în anii 20 este mai benefic decât să aștepți să investești £500 pe lună în anii 40.",
+          "La 7% pe an, £100 pe lună de la 25 de ani ajung până la 65 cam la aceeași sumă ca £500 pe lună începând de la 45."
+        ],
+        [
+          "Emma va avea probabil mai mult la pensie deoarece banii ei au avut mai mult timp să crească prin compunere.",
+          "Emma are tot mai mult la 60 de ani dacă amândoi câștigă constant 7% pe an: cam £225,000 față de £202,000. Banii ei au avut mai mult timp să crească. Randamentele reale variază, iar la rate mai mici Luke poate ieși în față."
+        ]
+      ]
+    },
+    {
+      "slug": "how-inflation-affects-purchasing-power",
+      "order": 4,
+      "why": "£10,000 bought an ordinary new car in 1990, not a luxury one",
+      "en": [
+        [
+          "that amount could buy a high-end luxury car",
+          "that amount could buy a new family car"
+        ]
+      ],
+      "ro": [
+        [
+          "acea sumă putea cumpăra o mașină de lux de top",
+          "acea sumă putea cumpăra o mașină de familie nouă"
+        ]
+      ]
+    },
+    {
+      "slug": "calculating-rental-income",
+      "order": 4,
+      "why": "Portals list asking rents; the VOA figures moved to the ONS",
+      "en": [
+        [
+          "Sources like Rightmove, Zoopla, and the Valuation Office Agency provide data on achieved rents, offering a more accurate basis for income projections.",
+          "Rightmove and Zoopla show asking rents too, so compare them with official rent figures from the Office for National Statistics (ONS) and ask local letting agents what similar homes actually let for."
+        ],
+        [
+          "After consulting the Valuation Office Agency and local letting agents, they find",
+          "After checking ONS figures and asking local letting agents, they find"
+        ]
+      ],
+      "ro": [
+        [
+          "Surse precum Rightmove, Zoopla și Agenția de Evaluare oferă date despre chiriile obținute, oferind o bază mai precisă pentru proiecțiile de venituri.",
+          "Și Rightmove, și Zoopla arată chirii cerute, așa că le compari cu datele oficiale de la Oficiul Național de Statistică (ONS) și întrebi agenții locali cu cât s-au închiriat de fapt locuințe similare."
+        ],
+        [
+          "După consultarea Agenției de Evaluare și a agenților locali de închiriere, descoperă",
+          "După ce verifică datele ONS și întreabă agenții locali de închiriere, descoperă"
+        ]
+      ]
+    },
+    {
+      "slug": "defi-risks-and-rewards",
+      "order": 7,
+      "why": "MiCA has applied in full since 1 July 2026",
+      "en": [
+        [
+          "As the EU's MiCA regulation develops, expect increased transparency and potential protections.",
+          "The EU's MiCA rules now cover crypto companies such as exchanges, but fully decentralised protocols mostly fall outside them, so don't count on the same protections."
+        ]
+      ],
+      "ro": [
+        [
+          "Pe măsură ce reglementarea MiCA a UE se dezvoltă, așteaptă-te la o transparență crescută și protecții potențiale.",
+          "Regulile MiCA din UE se aplică acum companiilor cripto, cum sunt platformele de schimb, dar protocoalele complet descentralizate rămân în mare parte în afara lor, așa că nu te baza pe aceleași protecții."
+        ]
+      ]
+    },
+    {
+      "slug": "understanding-real-estate-syndications",
+      "order": 7,
+      "why": "Depreciation relief is a US rule; 'nearly tax-free' is wrong for UK and EU readers",
+      "en": [
+        [
+          "provide capital and benefit from tax-advantaged cash flow",
+          "provide capital and receive a share of the cash flow"
+        ],
+        [
+          "Syndications provide tax benefits similar to direct ownership, like depreciation, which can make income nearly tax-free.",
+          "Tax treatment depends on your country. The US depreciation benefits you may read about don't generally apply in the UK or EU, so check your own position before you invest."
+        ]
+      ],
+      "ro": [
+        [
+          "furnizează capital și beneficiază de flux de numerar cu avantaje fiscale",
+          "furnizează capital și primesc o parte din fluxul de numerar"
+        ],
+        [
+          "Sindicațiile oferă beneficii fiscale similare cu proprietatea directă, cum ar fi amortizarea, care poate face venitul aproape scutit de taxe.",
+          "Impozitarea depinde de țara ta. Avantajele fiscale din SUA legate de amortizare, despre care poate citești, nu se aplică în general în Marea Britanie sau UE, așa că verifică-ți situația înainte să investești."
+        ]
+      ]
+    },
+    {
+      "slug": "what-is-cryptocurrency",
+      "order": 5,
+      "why": "UK exchanges are registered, not fully regulated, until October 2027",
+      "en": [
+        [
+          "through a regulated exchange and",
+          "through an exchange that is registered with your national regulator and"
+        ]
+      ],
+      "ro": [
+        [
+          "printr-un schimb reglementat și",
+          "printr-o platformă de schimb înregistrată la autoritatea din țara ta și"
+        ]
+      ]
+    },
+    {
+      "slug": "how-to-buy-cryptocurrency",
+      "order": 1,
+      "why": "Overstated protection for crypto buyers",
+      "en": [
+        [
+          "In recent years, the process has become more regulated and user-friendly in the UK and EU. Major platforms adhere to strict financial rules to protect consumers and prevent illegal activities.",
+          "The rules have tightened. In the EU, exchanges need a MiCA licence. In the UK, they must be registered with the FCA for anti-money-laundering checks, with fuller rules due in October 2027. If an exchange fails or prices fall, don't expect the FSCS to cover you."
+        ]
+      ],
+      "ro": [
+        [
+          "În ultimii ani, procesul a devenit mai reglementat și mai prietenos cu utilizatorii în Marea Britanie și UE. Platformele majore respectă reguli financiare stricte pentru a proteja consumatorii și a preveni activitățile ilegale.",
+          "Regulile s-au înăsprit. În UE, platformele au nevoie de licență MiCA. În Marea Britanie trebuie să fie înregistrate la FCA pentru verificările împotriva spălării banilor, iar reguli mai ample vin în octombrie 2027. Dacă o platformă dă faliment sau prețurile scad, nu te aștepta ca FSCS să te despăgubească."
+        ]
+      ]
+    },
+    {
+      "slug": "how-to-buy-cryptocurrency",
+      "order": 5,
+      "why": "Says what 'regulated' means and how to check it",
+      "en": [
+        [
+          "downloading a well-reviewed and regulated exchange app from your device's official app store",
+          "downloading the app of an exchange that is on the FCA register (UK) or has a MiCA licence (EU), from your device's official app store"
+        ]
+      ],
+      "ro": [
+        [
+          "a descărca o aplicație de schimb bine cotată și reglementată din magazinul oficial de aplicații al dispozitivului tău",
+          "a descărca aplicația unei platforme aflate în registrul FCA (Marea Britanie) sau cu licență MiCA (UE), din magazinul oficial de aplicații al dispozitivului tău"
+        ]
+      ]
+    },
+    {
+      "slug": "how-to-buy-cryptocurrency",
+      "order": 8,
+      "why": "Same as above",
+      "en": [
+        [
+          "that are popular and well-regulated in the UK or EU",
+          "that are on the FCA register in the UK or licensed under MiCA in the EU"
+        ]
+      ],
+      "ro": [
+        [
+          "care sunt populare și bine reglementate în Marea Britanie sau UE",
+          "care sunt în registrul FCA din Marea Britanie sau au licență MiCA în UE"
+        ]
+      ]
+    },
+    {
+      "slug": "maximizing-rental-returns",
+      "order": 5,
+      "why": "Renters' Rights Act, in force since 1 May 2026",
+      "en": [
+        [
+          "consider a modest increase at the next lease renewal or tenant change to ensure your income aligns with inflation and maintenance costs.",
+          "consider a modest increase so your income keeps up with inflation and maintenance costs. In England you can raise a sitting tenant's rent only once a year, using a section 13 notice with at least two months' warning."
+        ]
+      ],
+      "ro": [
+        [
+          "ia în considerare o creștere modestă la următoarea reînnoire a contractului de închiriere sau la schimbarea chiriașului pentru a te asigura că venitul tău se aliniază cu inflația și costurile de întreținere.",
+          "ia în considerare o creștere modestă, ca venitul tău să țină pasul cu inflația și costurile de întreținere. În Anglia poți mări chiria unui chiriaș existent o singură dată pe an, printr-o notificare „section 13”, cu cel puțin două luni înainte."
+        ]
+      ]
+    },
+    {
+      "slug": "investing-in-commercial-real-estate",
+      "order": 6,
+      "why": "Fixed-term home tenancies ended in England on 1 May 2026",
+      "en": [
+        [
+          "Commercial leases often last 5-10 years, unlike 6-12 months for homes",
+          "Commercial leases often last 5-10 years, far longer than for homes"
+        ]
+      ],
+      "ro": [
+        [
+          "Contractele de închiriere comerciale durează adesea 5-10 ani, spre deosebire de 6-12 luni pentru locuințe",
+          "Contractele comerciale durează adesea 5-10 ani, mult mai mult decât la locuințe"
+        ]
+      ]
+    },
+    {
+      "slug": "short-term-vs-long-term-goals",
+      "order": 4,
+      "why": "£4,000 a year plus the 25% bonus gives £25,000 in 5 years, not £30,000",
+      "en": [
+        [
+          "Her medium-term goal is a £30,000 house deposit in 5 years, saved in a Lifetime ISA with a mix of cash and low-risk bonds.",
+          "Her medium-term goal is a £25,000 house deposit in 5 years. She pays £4,000 a year, the maximum, into a cash Lifetime ISA, and the government adds £1,000 a year."
+        ]
+      ],
+      "ro": [
+        [
+          "Obiectivul ei pe termen mediu este un avans de £30,000 pentru o casă în 5 ani, economisit într-un Lifetime ISA cu un mix de numerar și obligațiuni cu risc scăzut.",
+          "Obiectivul ei pe termen mediu este un avans de £25,000 pentru o casă în 5 ani. Depune £4,000 pe an, maximul permis, într-un Lifetime ISA în numerar, iar statul adaugă £1,000 pe an."
+        ]
+      ]
+    },
+    {
+      "slug": "why-we-pay-taxes-and-where-it-goes",
+      "order": 4,
+      "why": "2026/27 rates give £20,800",
+      "en": [
+        [
+          "your take-home might be closer to 20,000 GBP, paid in monthly chunks",
+          "your take-home is about 20,800 GBP, paid in monthly chunks, and a little less if you pay into a pension"
+        ]
+      ],
+      "ro": [
+        [
+          "suma pe care o încasezi ar putea fi mai aproape de 20,000 GBP, plătită în tranșe lunare",
+          "încasezi cam 20,800 GBP, în tranșe lunare, și ceva mai puțin dacă plătești și la pensie"
+        ]
+      ]
+    },
+    {
+      "slug": "how-to-read-your-payslip",
+      "order": 4,
+      "why": "National Insurance is 8%, not 12%",
+      "en": [
+        [
+          "then 200 GBP income tax, 120 GBP National Insurance, and 100 GBP pension. Your net pay is 2,000 minus 420, which is 1,580 GBP.",
+          "then 190 GBP income tax, 76 GBP National Insurance, and 100 GBP pension. Your net pay is 2,000 minus 366, which is 1,634 GBP."
+        ]
+      ],
+      "ro": [
+        [
+          "apoi 200 GBP impozit pe venit, 120 GBP asigurare națională și 100 GBP pensie. Salariul tău net este 2,000 minus 420, adică 1,580 GBP.",
+          "apoi 190 GBP impozit pe venit, 76 GBP asigurare națională și 100 GBP pensie. Salariul tău net este 2,000 minus 366, adică 1,634 GBP."
+        ]
+      ]
+    },
+    {
+      "slug": "how-to-read-your-payslip",
+      "order": 6,
+      "why": "Same payslip, new answer",
+      "en": [
+        [
+          "with 200 GBP income tax, 120 GBP National Insurance, and 100 GBP pension deducted",
+          "with 190 GBP income tax, 76 GBP National Insurance, and 100 GBP pension deducted"
+        ],
+        [
+          "2,000 - (200 + 120 + 100) = 2,000 - 420 = 1,580 GBP",
+          "2,000 - (190 + 76 + 100) = 2,000 - 366 = 1,634 GBP"
+        ]
+      ],
+      "ro": [
+        [
+          "cu 200 GBP impozit pe venit, 120 GBP asigurări sociale și 100 GBP pensie deduse",
+          "cu 190 GBP impozit pe venit, 76 GBP asigurări sociale și 100 GBP pensie deduse"
+        ],
+        [
+          "2.000 - (200 + 120 + 100) = 2.000 - 420 = 1.580 GBP",
+          "2.000 - (190 + 76 + 100) = 2.000 - 366 = 1.634 GBP"
+        ]
+      ],
+      "expected_value": [
+        1580,
+        1634
+      ]
+    },
+    {
+      "slug": "buy-now-pay-later-the-hidden-costs",
+      "order": 2,
+      "why": "BNPL has been FCA-regulated since 15 July 2026",
+      "en": [
+        [
+          "The product is designed to make buying feel painless, which is exactly when people buy more than they planned.",
+          "The product is designed to make buying feel painless, which is exactly when people buy more than they planned. Since July 2026, UK lenders have to check that you can afford the repayments, but that check won't stop you overspending."
+        ]
+      ],
+      "ro": [
+        [
+          "ceea ce este exact momentul când oamenii cumpără mai mult decât au planificat.",
+          "ceea ce este exact momentul când oamenii cumpără mai mult decât au planificat. Din iulie 2026, creditorii din Marea Britanie trebuie să verifice dacă îți permiți ratele, dar verificarea nu te oprește să cheltuiești prea mult."
+        ]
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "best-financial-literacy-apps",
+      "field": "content",
+      "why": "The Android app is live",
+      "en": [
+        [
+          "free to start on web and iOS.",
+          "free to start on web, iOS and Android."
+        ]
+      ],
+      "ro": [
+        [
+          "gratuit la început, pe web și iOS.",
+          "gratuit la început, pe web, iOS și Android."
+        ]
+      ]
+    },
+    {
+      "slug": "what-is-garzoni",
+      "field": "content",
+      "why": "The Android app is live",
+      "en": [
+        [
+          "available on the web and as an iOS app,",
+          "available on the web, iOS and Android,"
+        ]
+      ],
+      "ro": [
+        [
+          "disponibilă pe web și ca aplicație iOS,",
+          "disponibilă pe web, iOS și Android,"
+        ]
+      ]
+    },
+    {
+      "slug": "what-is-garzoni",
+      "field": "meta_description",
+      "why": "The Android app is live",
+      "en": [
+        [
+          "Web + iOS.",
+          "Web, iOS, Android."
+        ]
+      ],
+      "ro": [
+        [
+          "Web + iOS.",
+          "Web, iOS, Android."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "course": "Understanding Income & Expenses",
+  "slug": "tracking-your-money-flow",
+  "sections": [
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Where did it go?",
+        "text": "<p>Maya expected to have 150 left at the end of the month. Her account shows 40.</p><p>Nothing was stolen. The money went on small payments she has already forgotten. Let's find it.</p>"
+      },
+      "ro": {
+        "title": "Unde s-au dus banii?",
+        "text": "<p>Maya se aștepta să-i rămână 150 la final de lună. În cont mai are 40.</p><p>Nu i-a furat nimeni nimic. Banii s-au dus pe plăți mici, pe care le-a uitat deja. Hai să-i găsim.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 2,
+      "en": {
+        "title": "What the balance can't say",
+        "question": "Maya's balance says 40. What can't that number tell her?",
+        "options": [
+          "How much money she has right now",
+          "Whether she can pay a bill of 30 today",
+          "What the missing money was spent on",
+          "Whether her account is overdrawn"
+        ],
+        "explanation": "A balance shows what's left, not where the rest went. For that you need the list of payments. Checking that list regularly is called tracking.",
+        "hints": [
+          "Think about what already left the account."
+        ]
+      },
+      "ro": {
+        "title": "Ce nu-ți spune soldul",
+        "question": "Soldul Mayei arată 40. Ce nu-i poate spune cifra asta?",
+        "options": [
+          "Câți bani are în cont în acest moment",
+          "Dacă poate plăti azi o factură de 30",
+          "Pe ce s-au dus banii care lipsesc",
+          "Dacă are contul pe minus"
+        ],
+        "explanation": "Soldul arată ce a rămas, nu unde s-a dus restul. Pentru asta ai nevoie de lista plăților. Când o verifici regulat, îți urmărești cheltuielile.",
+        "hints": [
+          "Gândește-te la banii care au ieșit deja din cont."
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Sort it into groups",
+        "text": "<p>A long list of payments is hard to read. So put each one in a group: home, food, transport, fun.</p><p>Groups show what single payments hide. One coffee is nothing. Twenty coffees is a number.</p>"
+      },
+      "ro": {
+        "title": "Împarte pe categorii",
+        "text": "<p>O listă lungă de plăți e greu de citit. Așa că pune fiecare plată într-o categorie: casă, mâncare, transport, distracție.</p><p>Categoriile arată ce ascund plățile luate una câte una. O cafea nu înseamnă nimic. Douăzeci de cafele înseamnă o sumă.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "numeric",
+      "expected_value": 420,
+      "en": {
+        "title": "The forgotten payments",
+        "question": "Maya finds three subscriptions she forgot about: 12, 9 and 14 a month. How much do they cost her in a year?",
+        "explanation": "12 + 9 + 14 = 35 a month, and 35 × 12 = 420 a year. Small payments that repeat are the easiest to miss.",
+        "hints": [
+          "Add the three, then multiply by 12."
+        ]
+      },
+      "ro": {
+        "title": "Plățile uitate",
+        "question": "Maya găsește trei abonamente de care uitase: 12, 9 și 14 pe lună. Cât o costă într-un an?",
+        "explanation": "12 + 9 + 14 = 35 pe lună, iar 35 × 12 = 420 pe an. Plățile mici care se repetă sunt cel mai ușor de scăpat din vedere.",
+        "hints": [
+          "Adună cele trei sume, apoi înmulțește cu 12."
+        ]
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 3,
+      "en": {
+        "title": "The mystery 75",
+        "question": "Maya was missing 110. Subscriptions explain 35. The other 75 is labelled \"other\" and she can't place it. What should she do first?",
+        "options": [
+          "Leave it, because 75 is a small amount",
+          "Cut her food spending by 75 to be safe",
+          "Open a new account and start from zero",
+          "Look up those payments in her bank app"
+        ],
+        "explanation": "Look before you cut. Once she knows what the 75 was, she can decide if it was worth it. \"Other\" is where forgotten spending hides.",
+        "hints": [
+          "She can't fix what she can't name."
+        ]
+      },
+      "ro": {
+        "title": "Misterul celor 75",
+        "question": "Mayei îi lipseau 110. Abonamentele explică 35. Restul de 75 apare la „altele” și nu știe ce sunt. Ce ar trebui să facă mai întâi?",
+        "options": [
+          "Să-i ignore, pentru că 75 e o sumă mică",
+          "Să taie 75 de la mâncare, ca să fie sigură",
+          "Să-și facă un cont nou și s-o ia de la zero",
+          "Să caute plățile în aplicația băncii"
+        ],
+        "explanation": "Întâi te uiți, apoi tai. Când știe pe ce s-au dus cei 75, poate decide dacă a meritat. La „altele” se ascund cheltuielile uitate.",
+        "hints": [
+          "Nu poate rezolva ceva ce nu știe ce este."
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Your turn",
+        "text": "<p>Open your banking app and look at your last ten payments. Put each one in a group: home, food, transport, fun or other.</p><p>Which group is the biggest? Tomorrow you'll see which of those costs you can change.</p>"
+      },
+      "ro": {
+        "title": "Rândul tău",
+        "text": "<p>Deschide aplicația băncii și uită-te la ultimele zece plăți. Pune-o pe fiecare într-o categorie: casă, mâncare, transport, distracție sau altele.</p><p>Care categorie e cea mai mare? Mâine vezi pe care dintre costurile astea le poți schimba.</p>"
+      }
+    }
+  ]
+}

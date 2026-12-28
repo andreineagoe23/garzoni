@@ -1,0 +1,126 @@
+{
+  "course": "Understanding Income & Expenses",
+  "slug": "your-first-income-expense-review",
+  "sections": [
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Everything on one page",
+        "text": "<p>You know what comes in, where it goes, what you can change and what you really need. A review puts all of that on one page.</p><p>Maya does hers once a month, in about 20 minutes. Let's go through it with her.</p>"
+      },
+      "ro": {
+        "title": "Totul pe o singură pagină",
+        "text": "<p>Știi cât intră, unde se duce, ce poți schimba și de ce ai nevoie cu adevărat. O evaluare le pune pe toate pe o singură pagină.</p><p>Maya și-o face o dată pe lună, în vreo 20 de minute. Hai s-o facem împreună cu ea.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "numeric",
+      "expected_value": 80,
+      "en": {
+        "title": "Step 1: the gap",
+        "question": "Since her raise, Maya receives 2,300 a month. This month her fixed costs were 1,500 and her variable costs 880. By how much did she overspend?",
+        "explanation": "1,500 + 880 = 2,380, which is 80 more than came in. That's called a deficit, and the 80 has to come from savings or borrowing. When money is left over, it's a surplus.",
+        "hints": [
+          "Add up her costs, then compare with 2,300."
+        ]
+      },
+      "ro": {
+        "title": "Pasul 1: diferența",
+        "question": "De la mărire, Maya primește 2.300 pe lună. Luna asta a avut costuri fixe de 1.500 și cheltuieli variabile de 880. Cu cât a cheltuit prea mult?",
+        "explanation": "1.500 + 880 = 2.380, adică 80 peste cât a intrat. Asta se numește deficit, iar cei 80 trebuie luați din economii sau din împrumut. Când rămân bani, ai un surplus.",
+        "hints": [
+          "Adună costurile, apoi compară cu 2.300."
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Step 2: find what changed",
+        "text": "<p>When you've overspent, don't trim everything. Compare each group with last month and find the one that moved the most.</p><p>That's where one change makes the biggest difference.</p>"
+      },
+      "ro": {
+        "title": "Pasul 2: găsește ce s-a schimbat",
+        "text": "<p>Când ai cheltuit prea mult, nu tăia de peste tot. Compară fiecare categorie cu luna trecută și găsește-o pe cea care s-a schimbat cel mai mult.</p><p>Acolo o singură schimbare contează cel mai mult.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 2,
+      "en": {
+        "title": "Find the jump",
+        "question": "Maya's variable costs went from 650 to 880. Food rose by 20, transport by 10 and going out by 200. Where should she look first?",
+        "options": [
+          "Food, because everyone has to eat",
+          "Transport, because it rose the least",
+          "Going out, because it rose the most",
+          "All three, by cutting each one equally"
+        ],
+        "explanation": "Going out explains 200 of the 230. If it was a one-off, like a birthday, she may not need to change anything. If it keeps happening, she can set a limit.",
+        "hints": [
+          "Which one explains most of the 230?"
+        ]
+      },
+      "ro": {
+        "title": "Găsește saltul",
+        "question": "Cheltuielile variabile ale Mayei au crescut de la 650 la 880. Mâncarea a crescut cu 20, transportul cu 10, iar ieșirile cu 200. Unde ar trebui să se uite mai întâi?",
+        "options": [
+          "La mâncare, pentru că toți mâncăm",
+          "La transport, pentru că a crescut cel mai puțin",
+          "La ieșiri, pentru că au crescut cel mai mult",
+          "La toate trei, tăind la fel din fiecare"
+        ],
+        "explanation": "Ieșirile explică 200 din cei 230. Dacă a fost ceva de o singură dată, ca o aniversare, poate nu trebuie să schimbe nimic. Dacă se repetă, își poate pune o limită.",
+        "hints": [
+          "Care explică cea mai mare parte din cei 230?"
+        ]
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 1,
+      "en": {
+        "title": "Step 3: keep what's left",
+        "question": "The next month, Maya has 150 left over. What makes it most likely that she keeps it?",
+        "options": [
+          "Leaving it in her main account for now",
+          "Moving it to savings the same day",
+          "Promising herself she won't spend it",
+          "Waiting to see if she needs it later"
+        ],
+        "explanation": "Money that sits in your main account tends to get spent. Move it the day you do your review, even if it's only 20. An automatic transfer on payday makes it easier still.",
+        "hints": [
+          "Which one doesn't depend on willpower?"
+        ]
+      },
+      "ro": {
+        "title": "Pasul 3: păstrează ce rămâne",
+        "question": "Luna următoare, Mayei îi rămân 150. Ce o ajută cel mai mult să-i păstreze?",
+        "options": [
+          "Să-i lase deocamdată în contul principal",
+          "Să-i mute la economii în aceeași zi",
+          "Să-și promită că nu-i cheltuie",
+          "Să aștepte, poate are nevoie de ei"
+        ],
+        "explanation": "Banii lăsați în contul principal se cam cheltuie. Mută-i în ziua în care faci evaluarea, chiar dacă sunt doar 20. Un transfer automat în ziua de salariu te ajută și mai mult.",
+        "hints": [
+          "Care nu depinde de voință?"
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Your turn",
+        "text": "<p>Take 20 minutes this week and write down three numbers from last month: what came in, what went out, and the gap between them.</p><p>Do it again next month and compare. You've just started the habit the rest of this path builds on.</p>"
+      },
+      "ro": {
+        "title": "Rândul tău",
+        "text": "<p>Fă-ți 20 de minute săptămâna asta și notează trei cifre de luna trecută: cât a intrat, cât a ieșit și diferența dintre ele.</p><p>Repetă luna viitoare și compară. Tocmai ai început obiceiul pe care se construiește restul traseului.</p>"
+      }
+    }
+  ]
+}

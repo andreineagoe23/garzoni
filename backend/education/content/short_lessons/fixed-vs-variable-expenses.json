@@ -1,0 +1,126 @@
+{
+  "course": "Understanding Income & Expenses",
+  "slug": "fixed-vs-variable-expenses",
+  "sections": [
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Which costs can move?",
+        "text": "<p>You've met two kinds of expenses: fixed ones, like rent, and variable ones, like food and going out.</p><p>You can cut both, but not at the same speed. Knowing which is which tells you where to look first.</p>"
+      },
+      "ro": {
+        "title": "Ce costuri poți schimba?",
+        "text": "<p>Știi deja cele două feluri de cheltuieli: fixe, cum e chiria, și variabile, cum sunt mâncarea și ieșirile.</p><p>Le poți reduce pe amândouă, dar nu la fel de repede. Când știi care sunt fixe și care nu, știi unde să te uiți mai întâi.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 1,
+      "en": {
+        "title": "Money needed this week",
+        "question": "Maya needs to spend 50 less this week. Which cost can she change in time?",
+        "options": [
+          "Her rent, by asking for a lower price",
+          "Eating out, by cooking at home instead",
+          "Her insurance, which renews in May",
+          "Her phone contract, which ends next year"
+        ],
+        "explanation": "Variable costs respond right away. Fixed ones usually wait for a renewal date, a notice period or a phone call.",
+        "hints": [
+          "Which one does she decide on every day?"
+        ]
+      },
+      "ro": {
+        "title": "Bani în plus săptămâna asta",
+        "question": "Maya trebuie să cheltuiască cu 50 mai puțin săptămâna asta. Ce cost poate schimba la timp?",
+        "options": [
+          "Chiria, dacă cere un preț mai mic",
+          "Mesele în oraș, dacă gătește acasă",
+          "Asigurarea, care se reînnoiește în mai",
+          "Abonamentul la telefon, care expiră la anul"
+        ],
+        "explanation": "Cheltuielile variabile se schimbă imediat. La cele fixe aștepți de obicei o reînnoire, un preaviz sau trebuie să dai un telefon.",
+        "hints": [
+          "Pe care o decide în fiecare zi?"
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Fixed doesn't mean forever",
+        "text": "<p>Fixed costs stay the same until you change them. You can switch phone plans, compare insurance or cancel a subscription.</p><p>It takes some effort once. After that, you save every month without thinking about it.</p>"
+      },
+      "ro": {
+        "title": "Fix nu înseamnă pentru totdeauna",
+        "text": "<p>Costurile fixe rămân la fel până le schimbi tu. Poți trece la alt abonament de telefon, poți compara asigurări sau poți anula un abonament.</p><p>Faci un efort o singură dată. Apoi economisești în fiecare lună, fără să te mai gândești.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 3,
+      "en": {
+        "title": "The bigger win",
+        "question": "Maya has time for only one of these. Which saves her the most over a year?",
+        "options": [
+          "Skip one takeaway that costs 25",
+          "Sell a jacket she no longer wears for 60",
+          "Go without coffee for a month, saving 40",
+          "Switch to a phone plan 15 cheaper a month"
+        ],
+        "explanation": "15 a month is 180 a year, from one change. The others happen once. That's why fixed costs are worth an hour of your time.",
+        "hints": [
+          "Which one repeats every month?"
+        ]
+      },
+      "ro": {
+        "title": "Câștigul mai mare",
+        "question": "Maya are timp doar pentru una dintre ele. Care îi aduce cea mai mare economie într-un an?",
+        "options": [
+          "Să renunțe la o comandă de mâncare de 25",
+          "Să vândă cu 60 o geacă pe care n-o mai poartă",
+          "Să nu bea cafea o lună și să economisească 40",
+          "Să ia un abonament cu 15 mai ieftin pe lună"
+        ],
+        "explanation": "15 pe lună înseamnă 180 pe an, dintr-o singură schimbare. Celelalte se întâmplă o dată. De asta merită să dedici o oră costurilor fixe.",
+        "hints": [
+          "Care se repetă în fiecare lună?"
+        ]
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "numeric",
+      "expected_value": 50,
+      "en": {
+        "title": "The yearly bill",
+        "question": "Maya's insurance costs 600, paid once a year. How much should she set aside each month to have it ready?",
+        "explanation": "600 ÷ 12 = 50. Costs that come once a year are easy to forget. Save for them monthly and they stop being a surprise.",
+        "hints": [
+          "Spread 600 over 12 months."
+        ]
+      },
+      "ro": {
+        "title": "Factura anuală",
+        "question": "Asigurarea Mayei costă 600, plătiți o dată pe an. Cât ar trebui să pună deoparte în fiecare lună ca să aibă banii pregătiți?",
+        "explanation": "600 ÷ 12 = 50. Costurile care vin o dată pe an se uită ușor. Dacă strângi lunar pentru ele, nu te mai iau prin surprindere.",
+        "hints": [
+          "Împarte 600 la 12 luni."
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Your turn",
+        "text": "<p>Pick one fixed cost: phone, internet, insurance or a subscription. Find what you pay now and when it renews, then set a reminder to compare prices.</p><p>Tomorrow: how to tell what you need from what you want.</p>"
+      },
+      "ro": {
+        "title": "Rândul tău",
+        "text": "<p>Alege un cost fix: telefon, internet, asigurare sau un abonament. Vezi cât plătești acum și când se reînnoiește, apoi pune-ți un memento să compari prețurile.</p><p>Mâine: cum deosebești ce-ți trebuie de ce-ți dorești.</p>"
+      }
+    }
+  ]
+}

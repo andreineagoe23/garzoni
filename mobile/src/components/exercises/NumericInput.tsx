@@ -70,7 +70,7 @@ export default function NumericInput({
   const prompt = data.prompt ? String(data.prompt) : null;
   const placeholder = data.placeholder
     ? String(data.placeholder)
-    : "Enter a number";
+    : t("exercises.inputs.numberPlaceholder");
   const unit = data.unit ? String(data.unit) : null;
   const explanation = data.explanation ? String(data.explanation) : null;
   const expectedRaw = data.expected_value ?? data.correct_answer;

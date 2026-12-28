@@ -1,0 +1,126 @@
+{
+  "course": "Understanding Income & Expenses",
+  "slug": "needs-vs-wants",
+  "sections": [
+    {
+      "content_type": "text",
+      "en": {
+        "title": "One receipt, two kinds of spending",
+        "text": "<p>Needs are what you must pay for to live and work: a home, basic food, getting to your job. Wants make life nicer, but you could go without them.</p><p>It sounds simple until you look at a real receipt. Here's one of Maya's.</p>"
+      },
+      "ro": {
+        "title": "Un bon, două feluri de cheltuieli",
+        "text": "<p>Nevoile sunt lucrurile pe care trebuie să le plătești ca să trăiești și să lucrezi: o locuință, mâncarea de bază, drumul la serviciu. Dorințele îți fac viața mai plăcută, dar te-ai descurca și fără ele.</p><p>Pare simplu până te uiți la un bon adevărat. Uite unul de-al Mayei.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 2,
+      "en": {
+        "title": "Need, want or both?",
+        "question": "Maya's food shop came to 60. Bread, eggs and vegetables were 45. Wine and snacks were 15. How should she count it?",
+        "options": [
+          "All 60 as a need, because it's all food",
+          "All 60 as a want, because she chose it",
+          "45 as a need and 15 as a want",
+          "Leave it out, because food is essential"
+        ],
+        "explanation": "One payment can be both. Splitting it shows what she could cut without going hungry.",
+        "hints": [
+          "Does she have to buy everything on the receipt?"
+        ]
+      },
+      "ro": {
+        "title": "Nevoie, dorință sau ambele?",
+        "question": "Cumpărăturile Mayei au costat 60. Pâinea, ouăle și legumele au fost 45. Vinul și gustările, 15. Cum ar trebui să le socotească?",
+        "options": [
+          "Toți 60 ca nevoie, pentru că e mâncare",
+          "Toți 60 ca dorință, pentru că a ales ea",
+          "45 ca nevoie și 15 ca dorință",
+          "Nu le pune la socoteală, mâncarea e esențială"
+        ],
+        "explanation": "O singură plată poate fi și una, și alta. Dacă o împarte, vede ce ar putea tăia fără să rămână flămândă.",
+        "hints": [
+          "Chiar trebuia să cumpere tot ce e pe bon?"
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "The habit trap",
+        "text": "<p>Buy something every week and it starts to feel like a need: a regular delivery, a bigger phone plan, a second streaming service.</p><p>Here's a quick test. If you stopped paying for a month, would something break, or would you just miss it?</p>"
+      },
+      "ro": {
+        "title": "Capcana obișnuinței",
+        "text": "<p>Dacă cumperi ceva în fiecare săptămână, începe să pară o nevoie: mâncarea comandată, un abonament mai mare la telefon, al doilea serviciu de streaming.</p><p>Uite un test rapid. Dacă n-ai mai plăti o lună, ai avea o problemă reală sau doar ți-ar lipsi?</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 0,
+      "en": {
+        "title": "Try the test",
+        "question": "Which of these would be a real problem if Maya stopped paying for a month?",
+        "options": [
+          "The bus pass she uses to get to work",
+          "The gym she goes to twice a week",
+          "The music app she uses every day",
+          "The takeaway she orders every Friday"
+        ],
+        "explanation": "Without the bus pass she can't get to work, so it's a need. The others are wants. That doesn't make them wrong. They're just the first place to look when money is tight.",
+        "hints": [
+          "What does she need to keep earning?"
+        ]
+      },
+      "ro": {
+        "title": "Încearcă testul",
+        "question": "Care dintre ele ar deveni o problemă reală dacă Maya n-ar mai plăti o lună?",
+        "options": [
+          "Abonamentul de autobuz până la serviciu",
+          "Sala la care merge de două ori pe săptămână",
+          "Aplicația de muzică pe care o ascultă zilnic",
+          "Mâncarea pe care o comandă în fiecare vineri"
+        ],
+        "explanation": "Fără abonamentul de autobuz nu ajunge la serviciu, deci e o nevoie. Celelalte sunt dorințe. Nu e nimic greșit la ele. Sunt doar primul loc în care te uiți când banii sunt puțini.",
+        "hints": [
+          "De ce are nevoie ca să câștige în continuare?"
+        ]
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "numeric",
+      "expected_value": 180,
+      "en": {
+        "title": "Keep some, save some",
+        "question": "Maya spends 200 a month on wants. She decides to keep 140 of it and save the rest. How much has she saved after three months?",
+        "explanation": "200 − 140 = 60 a month, and 60 × 3 = 180. She kept most of what she enjoys and still saved. A limit you can live with lasts longer than cutting everything.",
+        "hints": [
+          "First find what she saves in one month."
+        ]
+      },
+      "ro": {
+        "title": "Păstrezi o parte, economisești o parte",
+        "question": "Maya cheltuiește 200 pe lună pe dorințe. Hotărăște să păstreze 140 și să economisească restul. Cât a strâns după trei luni?",
+        "explanation": "200 − 140 = 60 pe lună, iar 60 × 3 = 180. A păstrat aproape tot ce-i place și tot a economisit. O limită cu care poți trăi ține mai mult decât dacă tai tot.",
+        "hints": [
+          "Află întâi cât economisește într-o lună."
+        ]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Your turn",
+        "text": "<p>Look at your last five payments. Label each one: need, want or both. Then pick one want and set a limit for this week.</p><p>Tomorrow you'll put it all together in your first money review.</p>"
+      },
+      "ro": {
+        "title": "Rândul tău",
+        "text": "<p>Uită-te la ultimele cinci plăți. Notează la fiecare: nevoie, dorință sau ambele. Apoi alege o dorință și pune-i o limită pentru săptămâna asta.</p><p>Mâine le pui pe toate cap la cap, în prima ta evaluare a banilor.</p>"
+      }
+    }
+  ]
+}
