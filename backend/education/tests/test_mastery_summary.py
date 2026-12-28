@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 
 from education.models import (
     Course,
+    CourseTranslation,
     Exercise,
     Lesson,
     LessonSection,
@@ -65,6 +66,26 @@ class MasterySummaryTests(TestCase):
             text_content="Hello",
         )
         return path, course, lesson
+
+    def test_course_titles_follow_the_app_language(self):
+        path, course, _ = self._course_with_lesson("Budgeting")
+        CourseTranslation.objects.create(
+            course=course, language="ro", title="Buget", description=""
+        )
+        Mastery.objects.create(user=self.user, course=course, skill="Budgeting", proficiency=40)
+        UserProgress.objects.create(user=self.user, course=course, flow_current_index=1)
+
+        def titles(language):
+            headers = {"HTTP_X_APP_LANGUAGE": language}
+            mastery = self.client.get("/api/mastery-summary/", **headers).json()["masteries"][0]
+            summary = self.client.get("/api/userprogress/progress_summary/", **headers).json()
+            self.assertEqual(mastery["skill"], "Budgeting")
+            return mastery["course_title"], summary["resume"]["course_title"]
+
+        # The summary is cached between these calls; the language must not stick.
+        self.assertEqual(titles("ro"), ("Buget", "Buget"))
+        self.assertEqual(titles("en"), ("Budgeting", "Budgeting"))
+        self.assertEqual(titles("ro"), ("Buget", "Buget"))
 
     def test_returns_due_first_with_review_action(self):
         now = timezone.now()

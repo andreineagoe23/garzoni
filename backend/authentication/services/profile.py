@@ -196,7 +196,7 @@ def build_activity_heatmap(user, days: int = 60) -> list:
 
 def _profile_cache_key(user, first_day) -> str:
     """The one key both the read and the invalidation use. Bump when the payload shape changes."""
-    return f"user_profile_summary:v6:{user.id}:{first_day.isoformat()}"
+    return f"user_profile_summary:v7:{user.id}:{first_day.isoformat()}"
 
 
 def build_profile_payload(user, profile: UserProfile):
@@ -253,6 +253,7 @@ def build_profile_payload(user, profile: UserProfile):
         "stripe_subscription_id": getattr(profile, "stripe_subscription_id", None) or None,
         "trial_end": profile.trial_end,
         "is_questionnaire_completed": questionnaire_completed,
+        "first_lesson_at": profile.first_lesson_at,
         "user_data": {
             "username": display["username"],
             "first_name": display["first_name"],
@@ -326,6 +327,7 @@ def build_profile_payload(user, profile: UserProfile):
         "completed_today": bool(
             streak_val and profile.last_completed_date == profile.local_today()
         ),
+        "restorable_streak": profile.restorable_streak(),
     }
     payload["streak_meta"] = streak_meta
     payload["daily_goal"] = daily_goal

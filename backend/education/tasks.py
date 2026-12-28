@@ -225,6 +225,8 @@ def reset_inactive_streaks(self):
         UserProfile.objects.filter(pk=profile.pk).update(
             streak=0,
             last_completed_date=None,
+            lost_streak=previous_streak,
+            lost_streak_last_date=last,
         )
         # Only a streak that broke since the last run earns the "streak ended"
         # message, not one found long dead.

@@ -69,6 +69,51 @@ def _correct_choice_text(options: list[str], data: dict[str, Any]) -> str | None
     return options[0]
 
 
+def _translated_quiz_fields(
+    section: LessonSection, translation, choice_count: int
+) -> dict[str, Any] | None:
+    """Quiz fields from a section translation, or None when its options don't line up."""
+    data = section.exercise_data if isinstance(section.exercise_data, dict) else {}
+    raw = data.get("options") if isinstance(data.get("options"), list) else []
+    correct_idx = data.get("correctAnswer")
+    tr_data = translation.exercise_data if translation else None
+    tr_raw = tr_data.get("options") if isinstance(tr_data, dict) else None
+    if (
+        not isinstance(correct_idx, int)
+        or isinstance(correct_idx, bool)
+        or not isinstance(tr_raw, list)
+        or len(tr_raw) != len(raw)
+        or not 0 <= correct_idx < len(tr_raw)
+    ):
+        return None
+    options = _mc_options_from_exercise_data(tr_data)
+    if len(options) != choice_count:
+        return None
+    fields: dict[str, Any] = {
+        "choices": [{"text": text} for text in options],
+        "correct_answer": (_normalize_option(tr_raw[correct_idx]) or "")[:200],
+    }
+    question = tr_data.get("question")
+    if isinstance(question, str) and question.strip():
+        fields["question"] = _strip_html(question)[:2000]
+    return fields
+
+
+def _add_missing_translations(quiz: Quiz, section: LessonSection) -> None:
+    """Give a checkpoint the wording its section already has in other languages."""
+    from education.models import QuizTranslation
+
+    have = set(quiz.translations.values_list("language", flat=True))
+    for tr in section.translations.exclude(language__in=have):
+        fields = _translated_quiz_fields(section, tr, len(quiz.choices or []))
+        if fields and fields.get("question") and fields["correct_answer"]:
+            QuizTranslation.objects.get_or_create(
+                quiz=quiz,
+                language=tr.language,
+                defaults={"title": (tr.title or quiz.title)[:200], **fields},
+            )
+
+
 def get_or_create_quiz_from_mc_section(section: LessonSection) -> Quiz | None:
     """
     Build a single Quiz row from a lesson section's multiple-choice exercise_data.
@@ -117,6 +162,7 @@ def get_or_create_quiz_from_mc_section(section: LessonSection) -> Quiz | None:
                 touch = True
             if touch:
                 quiz.save(update_fields=["lesson", "course"])
+        _add_missing_translations(quiz, section)
     return quiz
 
 
@@ -152,11 +198,6 @@ def resync_quiz_from_section(section: LessonSection) -> str | None:
     if not correct_text:
         return None
 
-    raw_options = data.get("options") if isinstance(data.get("options"), list) else []
-    correct_idx = data.get("correctAnswer")
-    if not isinstance(correct_idx, int) or isinstance(correct_idx, bool):
-        correct_idx = None
-
     old_choices = quiz.choices or []
     new_choices = []
     for i, text in enumerate(options):
@@ -181,33 +222,13 @@ def resync_quiz_from_section(section: LessonSection) -> str | None:
     note = None
     for qt in QuizTranslation.objects.filter(quiz=quiz):
         tr = LessonSectionTranslation.objects.filter(section=section, language=qt.language).first()
-        tr_data = tr.exercise_data if tr and isinstance(tr.exercise_data, dict) else None
-        tr_raw = tr_data.get("options") if tr_data else None
-        rebuilt = False
-        if (
-            correct_idx is not None
-            and isinstance(tr_raw, list)
-            and len(tr_raw) == len(raw_options)
-            and correct_idx < len(tr_raw)
-        ):
-            tr_options: list[str] = []
-            for item in tr_raw:
-                text = _normalize_option(item)
-                if text and text not in tr_options:
-                    tr_options.append(text)
-            if len(tr_options) == len(new_choices):
-                qt.choices = [{"text": text} for text in tr_options]
-                qt.correct_answer = (_normalize_option(tr_raw[correct_idx]) or "")[:200]
-                tr_question = tr_data.get("question")
-                if isinstance(tr_question, str) and tr_question.strip():
-                    qt.question = _strip_html(tr_question)[:2000]
-                qt.save(update_fields=["question", "choices", "correct_answer"])
-                rebuilt = True
-        if not rebuilt:
-            qt.choices = []
-            qt.correct_answer = ""
-            qt.save(update_fields=["choices", "correct_answer"])
+        fields = _translated_quiz_fields(section, tr, len(new_choices))
+        if fields is None:
+            fields = {"choices": [], "correct_answer": ""}
             note = f"blanked {qt.language} quiz translation"
+        for name, value in fields.items():
+            setattr(qt, name, value)
+        qt.save(update_fields=list(fields))
     return note
 
 

@@ -49,6 +49,10 @@ PROJECTION_SCENARIOS = (
 
 PROJECTION_HORIZONS_YEARS = (1, 3, 5, 10)
 
+# Holdings are priced from USD market quotes. There is no exchange-rate source, so
+# they are never added to amounts in the user's spending currency.
+HOLDINGS_CURRENCY = "USD"
+
 
 @dataclass
 class DashboardContext:
@@ -62,6 +66,16 @@ class DashboardContext:
     real_holdings_count: int
     monthly_contribution: Decimal
     currency: str
+    net_worth_currency: str
+
+    @property
+    def currencies_differ(self) -> bool:
+        return self.net_worth > 0 and self.net_worth_currency != self.currency
+
+    @property
+    def projected_contribution(self) -> Decimal:
+        """Savings that can be added to net worth: none when the currencies differ."""
+        return Decimal("0") if self.currencies_differ else self.monthly_contribution
 
 
 def _to_float(value: Optional[Decimal | float | int]) -> float:
@@ -82,6 +96,11 @@ def _decimal(value: Optional[Decimal | float | int]) -> Decimal:
         return Decimal(str(value))
     except Exception:
         return Decimal("0")
+
+
+def _holdings_currency(portfolio_value: Decimal, spending_currency: str) -> str:
+    """With nothing held, a zero balance reads best in the user's own currency."""
+    return HOLDINGS_CURRENCY if portfolio_value > 0 else spending_currency
 
 
 def _portfolio_block(user) -> Dict[str, Any]:
@@ -142,6 +161,7 @@ def _portfolio_block(user) -> Dict[str, Any]:
     ]
 
     return {
+        "currency": HOLDINGS_CURRENCY,
         "total_value": _to_float(total_value),
         "total_cost": _to_float(total_cost),
         "total_gain_loss": _to_float(total_value - total_cost),
@@ -329,7 +349,7 @@ def _build_narrative(ctx: DashboardContext, surface: str = "web") -> str:
     nw = ctx.net_worth
     if nw > 0:
         pieces.append(
-            f"Your tracked net worth is {nw:,.0f} {ctx.currency}, "
+            f"Your tracked net worth is {nw:,.0f} {ctx.net_worth_currency}, "
             f"powered by {ctx.real_holdings_count} real holding(s)."
         )
     else:
@@ -395,6 +415,7 @@ def context_hash(ctx: DashboardContext) -> str:
         "holdings": ctx.real_holdings_count,
         "mc": round(float(ctx.monthly_contribution), 2),
         "cur": ctx.currency,
+        "nw_cur": ctx.net_worth_currency,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:32]
 
@@ -404,7 +425,7 @@ def narrative_cache_key(user_id: int, ctx_hash: str) -> str:
 
 
 def dashboard_cache_key(user_id: int, surface: str) -> str:
-    return f"cfo_dash:v1:{user_id}:{surface}"
+    return f"cfo_dash:v2:{user_id}:{surface}"
 
 
 def invalidate_cfo_dashboard_cache(user_id: int) -> None:
@@ -432,7 +453,7 @@ def generate_ai_narrative(user, ctx: DashboardContext) -> Optional[str]:
             "investment advice — frame it as coaching, not recommendations."
         )
         context_lines = [
-            f"net_worth={ctx.net_worth:.2f} {ctx.currency}",
+            f"net_worth={ctx.net_worth:.2f} {ctx.net_worth_currency}",
             f"monthly_contribution={ctx.monthly_contribution:.2f} {ctx.currency}",
             f"savings_rate_pct={ctx.savings_rate}",
             f"goal_count={ctx.goal_count}",
@@ -521,9 +542,8 @@ def build_dashboard(user, surface: str = "web") -> Dict[str, Any]:
 
     goals_block = _goals_block(user, monthly_contribution)
     currency = spending_block.get("currency") or DEFAULT_CURRENCY
-    net_worth = _net_worth_block(portfolio_value, currency, user)
-
-    projections = _projections_block(portfolio_value, monthly_contribution)
+    net_worth_currency = _holdings_currency(portfolio_value, currency)
+    net_worth = _net_worth_block(portfolio_value, net_worth_currency, user)
 
     ctx = DashboardContext(
         net_worth=portfolio_value,
@@ -534,7 +554,13 @@ def build_dashboard(user, surface: str = "web") -> Dict[str, Any]:
         real_holdings_count=portfolio["holdings_count"],
         monthly_contribution=monthly_contribution,
         currency=currency,
+        net_worth_currency=net_worth_currency,
     )
+    projections = {
+        **_projections_block(portfolio_value, ctx.projected_contribution),
+        "currency": net_worth_currency,
+        "contribution_excluded": ctx.currencies_differ and monthly_contribution > 0,
+    }
     ai_block = resolve_narrative(user, ctx, surface=surface)
 
     return {
@@ -575,6 +601,7 @@ def build_dashboard_context(user) -> DashboardContext:
         else Decimal("0")
     )
     goals_block = _goals_block(user, monthly_contribution)
+    currency = spending_block.get("currency") or DEFAULT_CURRENCY
     return DashboardContext(
         net_worth=portfolio_value,
         savings_rate=spending_block.get("savings_rate_pct"),
@@ -583,5 +610,6 @@ def build_dashboard_context(user) -> DashboardContext:
         on_track_goals=goals_block["on_track_count"],
         real_holdings_count=portfolio["holdings_count"],
         monthly_contribution=monthly_contribution,
-        currency=spending_block.get("currency") or DEFAULT_CURRENCY,
+        currency=currency,
+        net_worth_currency=_holdings_currency(portfolio_value, currency),
     )

@@ -560,6 +560,7 @@ def dispatch_cfo_tool(tool_name: str, arguments: Dict, user) -> Dict:
 
 def _cfo_portfolio_tool(user) -> Dict:
     from decimal import Decimal
+    from budgeting.services.dashboard import HOLDINGS_CURRENCY
     from finance.models import PortfolioEntry
 
     entries = list(PortfolioEntry.objects.filter(user=user, is_paper_trade=False))
@@ -591,6 +592,7 @@ def _cfo_portfolio_tool(user) -> Dict:
     risk = int(round(float((Decimal("1") - hhi) * Decimal("100")))) if total > 0 else 0
     risk = max(0, min(100, risk))
     return {
+        "currency": HOLDINGS_CURRENCY,
         "total_value": float(total),
         "total_cost": float(cost),
         "total_gain_loss": float(total - cost),
@@ -682,8 +684,38 @@ def _cfo_net_worth_tool(user) -> Dict:
     ctx = build_dashboard_context(user)
     return {
         "net_worth": float(ctx.net_worth),
-        "currency": ctx.currency,
+        "currency": ctx.net_worth_currency,
         "real_holdings_count": ctx.real_holdings_count,
+    }
+
+
+def _projection_basis(ctx, about_savings: bool) -> Dict:
+    """What a projection can start from. Investments and savings in different
+    currencies are never summed; the question decides which one is projected."""
+    if not ctx.currencies_differ:
+        return {
+            "starting": ctx.net_worth,
+            "monthly": ctx.monthly_contribution,
+            "currency": ctx.currency,
+        }
+    if about_savings:
+        return {
+            "starting": ctx.net_worth * 0,
+            "monthly": ctx.monthly_contribution,
+            "currency": ctx.currency,
+            "note": (
+                f"Savings only, in {ctx.currency}. Investments are in "
+                f"{ctx.net_worth_currency} and are not included; no exchange rate is available."
+            ),
+        }
+    return {
+        "starting": ctx.net_worth,
+        "monthly": ctx.projected_contribution,
+        "currency": ctx.net_worth_currency,
+        "note": (
+            f"Investments only, in {ctx.net_worth_currency}. Monthly savings are in "
+            f"{ctx.currency} and are not included; no exchange rate is available."
+        ),
     }
 
 
@@ -696,9 +728,10 @@ def _cfo_projection_tool(args: Dict, user) -> Dict:
     )
 
     ctx = build_dashboard_context(user)
+    basis = _projection_basis(ctx, about_savings="monthly_contribution" in args)
     try:
-        starting = Decimal(str(args.get("starting_balance", float(ctx.net_worth))))
-        monthly = Decimal(str(args.get("monthly_contribution", float(ctx.monthly_contribution))))
+        starting = Decimal(str(args.get("starting_balance", float(basis["starting"]))))
+        monthly = Decimal(str(args.get("monthly_contribution", float(basis["monthly"]))))
         rate_pct = Decimal(str(args.get("annual_rate_pct", 7)))
         years = int(args.get("years", 10))
     except Exception as exc:
@@ -715,7 +748,8 @@ def _cfo_projection_tool(args: Dict, user) -> Dict:
         "future_value": float(fv),
         "total_contributed": float(total_contrib),
         "investment_gain": float(fv - starting - total_contrib),
-        "currency": ctx.currency,
+        "currency": basis["currency"],
+        **({"note": basis["note"]} if "note" in basis else {}),
     }
 
 
@@ -732,34 +766,29 @@ def _cfo_scenario_tool(args: Dict, user) -> Dict:
     kind = args.get("kind")
     years = int(args.get("years") or 10)
     years = max(1, min(years, 30))
+    basis = _projection_basis(ctx, about_savings=kind == "extra_savings")
+    starting, monthly = basis["starting"], basis["monthly"]
     out: Dict = {
         "kind": kind,
-        "currency": ctx.currency,
+        "currency": basis["currency"],
+        **({"note": basis["note"]} if "note" in basis else {}),
         "years": years,
         "baseline": {},
         "scenario": {},
     }
     if kind == "extra_savings":
         extra = Decimal(str(args.get("extra_monthly", 0)))
-        new_monthly = ctx.monthly_contribution + extra
+        new_monthly = monthly + extra
         for name, rate in PROJECTION_SCENARIOS:
-            out["baseline"][name] = float(
-                _project_future_value(ctx.net_worth, ctx.monthly_contribution, rate, years)
-            )
-            out["scenario"][name] = float(
-                _project_future_value(ctx.net_worth, new_monthly, rate, years)
-            )
+            out["baseline"][name] = float(_project_future_value(starting, monthly, rate, years))
+            out["scenario"][name] = float(_project_future_value(starting, new_monthly, rate, years))
         out["extra_monthly"] = float(extra)
     elif kind == "market_drop":
         drop_pct = Decimal(str(args.get("drop_pct", 20)))
-        adj = ctx.net_worth * (Decimal("1") - drop_pct / Decimal("100"))
+        adj = starting * (Decimal("1") - drop_pct / Decimal("100"))
         for name, rate in PROJECTION_SCENARIOS:
-            out["baseline"][name] = float(
-                _project_future_value(ctx.net_worth, ctx.monthly_contribution, rate, years)
-            )
-            out["scenario"][name] = float(
-                _project_future_value(adj, ctx.monthly_contribution, rate, years)
-            )
+            out["baseline"][name] = float(_project_future_value(starting, monthly, rate, years))
+            out["scenario"][name] = float(_project_future_value(adj, monthly, rate, years))
         out["drop_pct"] = float(drop_pct)
         out["post_drop_value"] = float(adj)
     else:

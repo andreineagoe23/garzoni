@@ -15,6 +15,7 @@ import logging
 from datetime import date
 
 from onboarding.answers import answer_values, primary_answer
+from onboarding.i18n import goal_label, outcome_sentence
 
 logger = logging.getLogger(__name__)
 
@@ -118,7 +119,7 @@ def add_months(base: date, months: int) -> date:
     return date(year, month, day)
 
 
-def build_stated_goals(profile, answers):
+def build_stated_goals(profile, answers, language="en"):
     """List of ``{"key", "label"}`` from profile.goal_types, falling back to
     the questionnaire's primary_goal / biggest_challenge answers."""
     source = []
@@ -138,7 +139,7 @@ def build_stated_goals(profile, answers):
         if not key or key in seen:
             continue
         seen.add(key)
-        goals.append({"key": key, "label": humanize_goal(key)})
+        goals.append({"key": key, "label": goal_label(key, humanize_goal(key), language)})
     return goals
 
 
@@ -155,7 +156,7 @@ def resolve_risk_comfort(profile):
     return value or None
 
 
-def build_projected_outcome(stated_goals, timeframe, today=None):
+def build_projected_outcome(stated_goals, timeframe, today=None, language="en"):
     """{"text", "target_date"} sentence anchored on the primary goal + timeframe.
 
     Returns None only when there is neither a goal nor a timeframe to anchor on.
@@ -170,6 +171,7 @@ def build_projected_outcome(stated_goals, timeframe, today=None):
     target = add_months(today, months)
     clause = OUTCOME_CLAUSES.get(primary_key, DEFAULT_OUTCOME_CLAUSE)
     text = f"By {target.strftime('%B %Y')}, you'll {clause}."
+    text = outcome_sentence(primary_key, target, text, language)
     return {"text": text, "target_date": target.isoformat()}
 
 
@@ -181,7 +183,32 @@ def recommend_tier(profile, stated_goals):
     return "plus"
 
 
-def build_curated_lessons(user, profile, limit=3):
+def _translate_lessons(lessons, language):
+    from education.models import Course, LessonTranslation
+
+    if language == "en" or not lessons:
+        return lessons
+    titles = dict(
+        LessonTranslation.objects.filter(
+            lesson_id__in=[row["id"] for row in lessons], language=language
+        ).values_list("lesson_id", "title")
+    )
+    topics = dict(
+        Course.objects.filter(
+            id__in=[row["course_id"] for row in lessons], path__translations__language=language
+        ).values_list("id", "path__translations__title")
+    )
+    return [
+        {
+            **row,
+            "title": titles.get(row["id"]) or row["title"],
+            "topic": topics.get(row["course_id"]) or row["topic"],
+        }
+        for row in lessons
+    ]
+
+
+def build_curated_lessons(user, profile, limit=3, language="en"):
     """First ``limit`` lessons of the user's personalized path.
 
     Reuses the persisted personalized path (``profile.recommended_courses``,
@@ -258,8 +285,8 @@ def build_curated_lessons(user, profile, limit=3):
                     }
                 )
                 if len(lessons) >= limit:
-                    return lessons
-        return lessons
+                    return _translate_lessons(lessons, language)
+        return _translate_lessons(lessons, language)
     except Exception as exc:  # never let curated lessons break the endpoint
         logger.warning(
             "plan_summary curated_lessons failed user=%s err=%s", getattr(user, "id", None), exc
@@ -267,14 +294,16 @@ def build_curated_lessons(user, profile, limit=3):
         return []
 
 
-def build_plan_summary(user, profile, answers, today=None):
+def build_plan_summary(user, profile, answers, today=None, language="en"):
     """Assemble the full plan-summary payload (see module docstring)."""
     answers = answers or {}
-    stated_goals = build_stated_goals(profile, answers)
+    stated_goals = build_stated_goals(profile, answers, language)
     timeframe = resolve_timeframe(profile, answers)
     risk_comfort = resolve_risk_comfort(profile)
-    curated_lessons = build_curated_lessons(user, profile)
-    projected_outcome = build_projected_outcome(stated_goals, timeframe, today=today)
+    curated_lessons = build_curated_lessons(user, profile, language=language)
+    projected_outcome = build_projected_outcome(
+        stated_goals, timeframe, today=today, language=language
+    )
     recommended_tier = recommend_tier(profile, stated_goals)
 
     return {

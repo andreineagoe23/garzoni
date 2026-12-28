@@ -32,6 +32,7 @@ from education.services.ai_tutor import (
 from education.models import (
     Path,
     Course,
+    CourseTranslation,
     Lesson,
     LessonSection,
     Quiz,
@@ -45,6 +46,7 @@ from education.models import (
     MasterySnapshot,
 )
 from education.serializers import (
+    quiz_translation_is_usable,
     PathSerializer,
     PathListSerializer,
     CourseSerializer,
@@ -56,7 +58,12 @@ from education.serializers import (
     ExerciseSerializer,
 )
 from education.permissions import IsStaffOrSuperuser
-from education.utils import log_admin_action, resolve_path_access_tier
+from education.utils import (
+    DEFAULT_LANGUAGE,
+    get_request_language,
+    log_admin_action,
+    resolve_path_access_tier,
+)
 from education.exercise_visibility import (
     apply_learner_exercise_filters,
     learner_can_access_exercise,
@@ -678,14 +685,26 @@ class QuizViewSet(viewsets.ModelViewSet):
             if quiz.course and quiz.course.path:
                 if not _user_can_access_path(request.user, quiz.course.path):
                     return _path_access_denied_response(quiz.course.path)
-            if quiz.correct_answer == selected_answer:
+            # The learner picks from the wording they were shown, so a translated quiz
+            # is answered with the translated option.
+            accepted = {quiz.correct_answer} | {
+                tr.correct_answer
+                for tr in quiz.translations.all()
+                if quiz_translation_is_usable(quiz, tr)
+            }
+            romanian = get_request_language(request) == "ro"
+            if selected_answer in accepted:
                 _qc, created_quiz = QuizCompletion.objects.get_or_create(
                     user=request.user, quiz=quiz
                 )
                 if not created_quiz:
                     return Response(
                         {
-                            "message": "Quiz already completed.",
+                            "message": (
+                                "Ai terminat deja acest quiz."
+                                if romanian
+                                else "Quiz already completed."
+                            ),
                             "correct": True,
                             "already_completed": True,
                             "earned_money": 0,
@@ -731,7 +750,7 @@ class QuizViewSet(viewsets.ModelViewSet):
 
                 return Response(
                     {
-                        "message": "Quiz completed!",
+                        "message": "Quiz terminat!" if romanian else "Quiz completed!",
                         "correct": True,
                         "already_completed": False,
                         "earned_money": float(COINS_QUIZ_PASS),
@@ -751,7 +770,11 @@ class QuizViewSet(viewsets.ModelViewSet):
                     mastery.save(update_fields=["proficiency", "due_at", "last_reviewed"])
                 return Response(
                     {
-                        "message": "Incorrect answer. Please try again.",
+                        "message": (
+                            "Răspuns greșit. Mai încearcă."
+                            if romanian
+                            else "Incorrect answer. Please try again."
+                        ),
                         "correct": False,
                     },
                     status=status.HTTP_200_OK,
@@ -832,7 +855,7 @@ class UserProgressViewSet(viewsets.ModelViewSet):
         _cache_key = f"progress_summary_{user.id}"
         _cached = cache.get(_cache_key)
         if _cached is not None:
-            return Response(_cached)
+            return Response(_localize_resume(_cached, request))
 
         allowed_ids = list(_allowed_path_ids(user))
         if not allowed_ids:
@@ -970,7 +993,7 @@ class UserProgressViewSet(viewsets.ModelViewSet):
             "has_used_tool": has_used_tool,
         }
         cache.set(_cache_key, _payload, 60)
-        return Response(_payload)
+        return Response(_localize_resume(_payload, request))
 
     @action(detail=False, methods=["post"], url_path="complete_section")
     def complete_section(self, request):
@@ -2502,6 +2525,30 @@ def reset_exercise(request):
         return Response({"error": "Section not found."}, status=404)
 
 
+def _localize_course_titles(items, request):
+    """Swap each item's ``course_title`` for its translation in the request language."""
+    ids = {item["course_id"] for item in items if item.get("course_id")}
+    language = get_request_language(request)
+    if not ids or language == DEFAULT_LANGUAGE:
+        return items
+    titles = dict(
+        CourseTranslation.objects.filter(course_id__in=ids, language=language)
+        .exclude(title="")
+        .values_list("course_id", "title")
+    )
+    return [
+        {**item, "course_title": titles.get(item.get("course_id"), item.get("course_title"))}
+        for item in items
+    ]
+
+
+def _localize_resume(payload, request):
+    """The summary is cached once per user, so its title is translated on the way out."""
+    if not payload.get("resume"):
+        return payload
+    return {**payload, "resume": _localize_course_titles([payload["resume"]], request)[0]}
+
+
 def _review_queue_payload(request):
     """Build review queue list with one batched exercise query (avoids N+1 per due course)."""
     now = timezone.now()
@@ -2550,7 +2597,7 @@ def _review_queue_payload(request):
                 "level_label": _mastery_level_label(mastery.proficiency),
             }
         )
-    return queue
+    return _localize_course_titles(queue, request)
 
 
 @api_view(["GET"])
@@ -2666,7 +2713,7 @@ def mastery_summary(request):
 
     items.sort(key=lambda item: (-item["weakness_score"], item["skill"]))
 
-    return Response({"masteries": items})
+    return Response({"masteries": _localize_course_titles(items, request)})
 
 
 def _route_for_next_step(next_step: dict, skill: str | None = None) -> str:

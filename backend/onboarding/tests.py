@@ -366,6 +366,26 @@ class PlanSummaryEndpointTest(APITestCase):
         # advanced investing experience => pro
         self.assertEqual(data["recommended_tier"], "pro")
 
+    def test_payload_follows_the_app_language(self):
+        from education.models import LessonTranslation, PathTranslation
+
+        path, course, lessons = self._make_path_with_lessons(num_lessons=2)
+        PathTranslation.objects.create(path=path, language="ro", title="Buget", description="")
+        LessonTranslation.objects.create(lesson=lessons[0], language="ro", title="Lecția 1")
+        self.profile.goal_types = ["debt"]
+        self.profile.timeframe = "6_months"
+        self.profile.recommended_courses = [course.id]
+        self.profile.save()
+
+        data = self.client.get(self.URL, HTTP_X_APP_LANGUAGE="ro").json()
+
+        self.assertEqual(data["stated_goals"], [{"key": "debt", "label": "Fără datorii"}])
+        self.assertRegex(data["projected_outcome"]["text"], r"^Până în [a-z]+ \d{4}, vei avea")
+        self.assertEqual(
+            [(row["title"], row["topic"]) for row in data["curated_lessons"]],
+            [("Lecția 1", "Buget"), ("Lesson 2", "Buget")],
+        )
+
     def test_abandoned_questionnaire_returns_nulls_not_500(self):
         # No profile fields, no answers, no accessible content
         response = self.client.get(self.URL)
@@ -410,3 +430,35 @@ class PlanSummaryEndpointTest(APITestCase):
         self.profile.save()
         response = self.client.get(self.URL)
         self.assertEqual(response.json()["recommended_tier"], "pro")
+
+
+class OnboardingRomanianTest(APITestCase):
+    def test_question_is_sent_in_the_app_language(self):
+        user = User.objects.create_user(username="ro-user", password=TEST_USER_PASSWORD)
+        self.client.force_authenticate(user=user)
+        self.client.get("/api/questionnaire/progress/")
+
+        url = "/api/questionnaire/next-question/"
+        romanian = self.client.get(url, HTTP_X_APP_LANGUAGE="ro").json()["question"]
+        english = self.client.get(url).json()["question"]
+
+        self.assertEqual(romanian["text"], "Care e principalul tău obiectiv financiar acum?")
+        self.assertEqual(english["text"], "What's your top money goal right now?")
+        # The stored answer is the option value, so it must not change with the language.
+        self.assertEqual(
+            [o["value"] for o in romanian["options"]], [o["value"] for o in english["options"]]
+        )
+
+    def test_every_question_goal_and_outcome_has_romanian_copy(self):
+        from onboarding import i18n
+        from onboarding.plan_summary import GOAL_LABELS, OUTCOME_CLAUSES
+        from onboarding.views import DEFAULT_QUESTIONNAIRE_STRUCTURE
+
+        for section in DEFAULT_QUESTIONNAIRE_STRUCTURE["sections"]:
+            self.assertIn(section["title"], i18n._RO)
+            for question in section["questions"]:
+                self.assertIn(question["text"], i18n._RO)
+                for option in question["options"]:
+                    self.assertIn(option["label"], i18n._RO)
+        self.assertEqual(set(i18n._RO_GOALS), set(GOAL_LABELS))
+        self.assertEqual(set(i18n._RO_OUTCOMES), set(OUTCOME_CLAUSES))

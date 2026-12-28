@@ -11,6 +11,8 @@ from rest_framework.views import APIView
 from django.db.models import Q
 from datetime import timedelta
 
+from education.utils import get_request_language
+from onboarding.i18n import localize_questionnaire
 from onboarding.models import QuestionnaireProgress, QuestionnaireVersion
 from onboarding.serializers import (
     QuestionnaireProgressSerializer,
@@ -358,8 +360,9 @@ class QuestionnaireNextQuestionView(APIView):
             len(current_section.get("questions", [])) if current_section else 0
         )
 
+        language = get_request_language(request)
         response_data = {
-            "question": question,
+            "question": localize_questionnaire(question, language),
             "section_index": section_idx,
             "question_index": question_idx,
             "total_sections": len(sections),
@@ -371,7 +374,7 @@ class QuestionnaireNextQuestionView(APIView):
         }
 
         if section_summary:
-            response_data["section_summary"] = section_summary
+            response_data["section_summary"] = localize_questionnaire(section_summary, language)
 
         serializer = QuestionnaireNextQuestionResponseSerializer(response_data)
         return Response(serializer.data)
@@ -649,7 +652,9 @@ class PlanSummaryView(APIView):
         answers = (progress.answers if progress else {}) or {}
 
         try:
-            payload = build_plan_summary(user, profile, answers)
+            payload = build_plan_summary(
+                user, profile, answers, language=get_request_language(request)
+            )
         except Exception as exc:
             logger.warning("plan_summary build failed user=%s err=%s", user.id, exc)
             from onboarding.plan_summary import paywall_placement

@@ -147,3 +147,70 @@ class ResetInactiveStreaksTests(TestCase):
                 invalidate_profile_cache(self.user)
                 body = client.get("/api/userprofile/").json()
                 self.assertIs(body["streak_meta"]["completed_today"], expected)
+
+
+class RestoreLostStreakTests(TestCase):
+    def setUp(self):
+        from rest_framework.test import APIClient
+
+        self.user = User.objects.create_user(username="restoreuser", password="test-pass-123!")
+        self.today = self.user.profile.local_today()
+        self.client = APIClient()
+        self.client.force_authenticate(self.user)
+
+    def _break_streak(self, days_ago, coins=10):
+        UserProfile.objects.filter(user=self.user).update(
+            streak=6, last_completed_date=self.today - timedelta(days=days_ago), earned_money=coins
+        )
+        with patch("authentication.tasks.send_streak_broken_email"):
+            reset_inactive_streaks.apply()
+
+    def _restore(self):
+        self.user.refresh_from_db()  # force_authenticate keeps one user object across requests
+        return self.client.post("/api/streak-items/", {"item_type": "streak_freeze"}, format="json")
+
+    def _profile(self):
+        return UserProfile.objects.get(user=self.user)
+
+    def _payload(self):
+        self.user.refresh_from_db()
+        return self.client.get("/api/userprofile/").json()
+
+    def test_coins_bring_back_yesterdays_break(self):
+        self._break_streak(days_ago=2)
+        self.assertEqual(self._profile().streak, 0)
+        meta = self._payload()["streak_meta"]
+        self.assertEqual(meta["restorable_streak"], 6)
+
+        resp = self._restore()
+
+        self.assertEqual(resp.status_code, 200, resp.data)
+        self.assertEqual(resp.data["streak"], 6)
+        profile = self._profile()
+        self.assertEqual(profile.last_completed_date, self.today - timedelta(days=1))
+        self.assertEqual(profile.earned_money, 0)
+        body = self._payload()
+        self.assertEqual(body["streak"], 6)
+        self.assertEqual(body["streak_meta"]["restorable_streak"], 0)
+
+    def test_a_lesson_done_first_still_counts(self):
+        self._break_streak(days_ago=2)
+        self._profile().update_streak()
+        self.assertEqual(self._profile().streak, 1)
+
+        self.assertEqual(self._restore().data["streak"], 7)
+        self.assertEqual(self._profile().last_completed_date, self.today)
+
+    def test_two_missed_days_are_too_late_and_cost_nothing(self):
+        self._break_streak(days_ago=3)
+
+        self.assertEqual(self._restore().status_code, 400)
+        profile = self._profile()
+        self.assertEqual(profile.streak, 0)
+        self.assertEqual(profile.earned_money, 10)
+
+    def test_restores_only_once(self):
+        self._break_streak(days_ago=2, coins=20)
+        self.assertEqual(self._restore().status_code, 200)
+        self.assertEqual(self._restore().status_code, 400)
+        self.assertEqual(self._profile().earned_money, 10)

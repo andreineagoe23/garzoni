@@ -794,3 +794,74 @@ class CfoIntegrationTests(TestCase):
         ctx = build_dashboard_context(self.user)
         # Before the fix this was 0: the CFO only ever asked for *this* month.
         self.assertEqual(ctx.currency, "GBP")
+
+
+class CfoCurrencyTests(TestCase):
+    """Holdings are in USD, spending in pounds: the CFO must not mix the two."""
+
+    def setUp(self):
+        from finance.models import PortfolioEntry
+
+        self.user = User.objects.create_user("cfofx", "cfofx@example.com", "pw12345!")
+        self.add_income = lambda: Transaction.objects.create(
+            user=self.user,
+            amount=Decimal("500.00"),
+            currency="GBP",
+            description="SALARY",
+            posted_at=date.today(),
+            source=Transaction.Source.CSV,
+        )
+        self.add_holding = lambda: PortfolioEntry.objects.create(
+            user=self.user,
+            asset_type="stock",
+            symbol="AAPL",
+            quantity=Decimal("10"),
+            purchase_price=Decimal("100"),
+            current_price=Decimal("120"),
+            purchase_date=date.today(),
+            is_paper_trade=False,
+        )
+
+    def _dashboard(self):
+        from budgeting.services.dashboard import build_dashboard
+
+        return build_dashboard(self.user)
+
+    def test_holdings_stay_in_dollars_and_leave_pounds_out(self):
+        self.add_income()
+        self.add_holding()
+        data = self._dashboard()
+        self.assertEqual(data["currency"], "GBP")
+        self.assertEqual(data["portfolio"]["currency"], "USD")
+        self.assertEqual(data["net_worth"]["currency"], "USD")
+        self.assertEqual(data["projections"]["currency"], "USD")
+        self.assertEqual(data["projections"]["starting_balance"], 1200.0)
+        self.assertEqual(data["projections"]["monthly_contribution"], 0.0)
+        self.assertTrue(data["projections"]["contribution_excluded"])
+        self.assertIn("1,200 USD", data["ai_analysis"]["text"])
+
+    def test_without_holdings_savings_are_projected_in_pounds(self):
+        self.add_income()
+        data = self._dashboard()
+        self.assertEqual(data["net_worth"]["currency"], "GBP")
+        self.assertEqual(data["projections"]["currency"], "GBP")
+        self.assertEqual(data["projections"]["monthly_contribution"], 500.0)
+        self.assertFalse(data["projections"]["contribution_excluded"])
+
+    def test_coach_tools_name_the_currency_they_used(self):
+        from support.services.tools import dispatch_cfo_tool
+
+        self.add_income()
+        self.add_holding()
+        self.assertEqual(dispatch_cfo_tool("get_net_worth", {}, self.user)["currency"], "USD")
+        self.assertEqual(
+            dispatch_cfo_tool("get_portfolio_summary", {}, self.user)["currency"], "USD"
+        )
+        drop = dispatch_cfo_tool("run_scenario", {"kind": "market_drop", "drop_pct": 50}, self.user)
+        self.assertEqual((drop["currency"], drop["post_drop_value"]), ("USD", 600.0))
+        saving = dispatch_cfo_tool(
+            "run_scenario", {"kind": "extra_savings", "extra_monthly": 100, "years": 1}, self.user
+        )
+        self.assertEqual(saving["currency"], "GBP")
+        self.assertLess(saving["scenario"]["moderate"], 8000)
+        self.assertIn("not included", saving["note"])

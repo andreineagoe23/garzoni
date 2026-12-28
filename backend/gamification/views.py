@@ -903,7 +903,10 @@ class StreakItemView(APIView):
                     StreakItem.objects.filter(pk=item_obj.pk).update(quantity=F("quantity") + 1)
 
                 locked_profile.refresh_from_db()
-                used = locked_profile.apply_manual_streak_freezes(max_uses=1)
+                used = (
+                    locked_profile.restore_lost_streak()
+                    or locked_profile.apply_manual_streak_freezes(max_uses=1)
+                )
                 if not used:
                     raise _NoGapError()
 
@@ -922,6 +925,9 @@ class StreakItemView(APIView):
         except _NoGapError:
             return Response({"error": "No streak gap to repair."}, status=400)
 
+        from authentication.services.profile import invalidate_profile_cache
+
+        invalidate_profile_cache(user)
         return Response(response_data)
 
 

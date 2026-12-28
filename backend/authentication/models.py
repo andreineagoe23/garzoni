@@ -84,6 +84,9 @@ class UserProfile(models.Model):
     )
     streak = models.IntegerField(default=0)
     last_completed_date = models.DateField(null=True, blank=True)
+    # What the last break took, so a freeze can still give it back the day after.
+    lost_streak = models.PositiveIntegerField(default=0)
+    lost_streak_last_date = models.DateField(null=True, blank=True)
     last_login_date = models.DateField(null=True, blank=True)
     last_reminder_sent = models.DateTimeField(null=True, blank=True)
     # Duolingo-like hearts system (lives)
@@ -273,9 +276,18 @@ class UserProfile(models.Model):
             return
 
         prior_streak = int(self.streak or 0)
+        self.lost_streak = prior_streak
+        self.lost_streak_last_date = self.last_completed_date
         self.streak = 1
         self.last_completed_date = today
-        self.save(update_fields=["streak", "last_completed_date"])
+        self.save(
+            update_fields=[
+                "streak",
+                "last_completed_date",
+                "lost_streak",
+                "lost_streak_last_date",
+            ]
+        )
         if prior_streak > 3 and getattr(self, "user_id", None):
 
             def _notify_streak_broken():
@@ -291,6 +303,37 @@ class UserProfile(models.Model):
                     )
 
             transaction.on_commit(_notify_streak_broken)
+
+    def restorable_streak(self) -> int:
+        """The streak one freeze would bring back: only when a single day was missed."""
+        if not self.lost_streak or not self.lost_streak_last_date:
+            return 0
+        if (self.local_today() - self.lost_streak_last_date).days != 2:
+            return 0
+        return int(self.lost_streak)
+
+    def restore_lost_streak(self) -> bool:
+        """Spend one freeze to undo yesterday's break. Today's lesson, if done, still counts."""
+        from gamification.services.streak_freezes import consume_one_streak_freeze
+
+        lost = self.restorable_streak()
+        if not lost or not consume_one_streak_freeze(self.user):
+            return False
+        today = self.local_today()
+        done_today = self.last_completed_date == today
+        self.streak = lost + 1 if done_today else lost
+        self.last_completed_date = today if done_today else today - timedelta(days=1)
+        self.lost_streak = 0
+        self.lost_streak_last_date = None
+        self.save(
+            update_fields=[
+                "streak",
+                "last_completed_date",
+                "lost_streak",
+                "lost_streak_last_date",
+            ]
+        )
+        return True
 
     def apply_manual_streak_freezes(self, max_uses: int = 1) -> int:
         """Use up to `max_uses` freezes without requiring a lesson completion."""

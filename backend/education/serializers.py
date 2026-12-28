@@ -53,6 +53,17 @@ def _options_aligned(source_data, translated_data) -> bool:
     return len(src or []) == len(tr or [])
 
 
+def quiz_translation_is_usable(quiz, translation) -> bool:
+    """Rewrites blank a translation's choices (and pushes blank the question) until it is
+    re-translated. Serving that shows an empty quiz, so callers fall back to English."""
+    return bool(
+        translation
+        and translation.question
+        and translation.correct_answer
+        and len(translation.choices or []) == len(quiz.choices or [])
+    )
+
+
 # Serializer for quizzes, including fields for course association and question details.
 class QuizSerializer(serializers.ModelSerializer):
     is_completed = serializers.SerializerMethodField()
@@ -84,15 +95,7 @@ class QuizSerializer(serializers.ModelSerializer):
         data = super().to_representation(instance)
         lang = get_request_language(self.context.get("request"))
         trans = _get_translation(instance, lang)
-        # Rewrites blank a translation's choices (and pushes blank the question) until it
-        # is re-translated. Serving that shows an empty quiz, so fall back to English.
-        usable = (
-            trans
-            and trans.question
-            and trans.correct_answer
-            and len(trans.choices or []) == len(instance.choices or [])
-        )
-        if usable:
+        if quiz_translation_is_usable(instance, trans):
             data["title"] = trans.title
             data["question"] = trans.question
             data["choices"] = trans.choices
