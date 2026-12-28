@@ -216,29 +216,6 @@
   align-items: center;
   gap: 8px;
 }
-.mkt .hero-meta {
-  display: flex;
-  gap: 28px;
-  margin-top: 44px;
-}
-.mkt .hero-meta > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.mkt .hero-meta strong {
-  font-family: var(--font-display);
-  font-size: 28px;
-  letter-spacing: -0.5px;
-  font-weight: 400;
-}
-.mkt .hero-meta span {
-  font-size: 12px;
-  color: var(--faint);
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-}
-
 /* device frame (hero) */
 .mkt .hero-device {
   position: relative;

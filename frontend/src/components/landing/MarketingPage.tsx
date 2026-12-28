@@ -169,32 +169,6 @@ function MarketingPage() {
                   Join the waitlist
                 </Link>
               </div>
-              <div className="hero-meta">
-                <div>
-                  <strong>
-                    5.0
-                    <em
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        color: "var(--gold-warm)",
-                        fontStyle: "italic",
-                        fontWeight: 400,
-                      }}
-                    >
-                      ★
-                    </em>
-                  </strong>
-                  <span>App Store</span>
-                </div>
-                <div>
-                  <strong>12k+</strong>
-                  <span>Learners</span>
-                </div>
-                <div>
-                  <strong>84%</strong>
-                  <span>Keep a streak</span>
-                </div>
-              </div>
             </div>
 
             {/* Hero device */}
