@@ -6,7 +6,7 @@ from django.utils.html import strip_tags
 
 from education.models import Lesson
 from education.exercise_quality import correct_index_of, length_problem, slot_distribution
-from education.lesson_section_structure import SECTION_TEMPLATE_9
+from education.lesson_section_structure import SECTION_TEMPLATE_9, SHORT_FORMAT_FIRST_ORDER
 
 # Canonical 9-section layout, derived from the single source of truth.
 TARGET_TYPES = [ctype for _o, _t, ctype, _r in SECTION_TEMPLATE_9]
@@ -31,6 +31,42 @@ def has_valid_youtube_url(url: str | None) -> bool:
     if not url:
         return False
     return bool(YOUTUBE_ID_RE.search(url))
+
+
+def short_format_problems(sections, min_question_len: int) -> list[str]:
+    """Gate for short-format lessons: an early question, then checks that can be graded."""
+    reasons = []
+    exercises = [s for s in sections if s.content_type == "exercise"]
+    if not 5 <= len(sections) <= 7:
+        reasons.append(f"short format expects 5-7 sections, found {len(sections)}")
+    if len(exercises) < 2:
+        reasons.append("short format needs at least 2 exercises")
+    if not any(s.content_type == "exercise" for s in sections[:2]):
+        reasons.append("short format needs an exercise in the first two sections")
+    for s in sections:
+        if s.content_type == "text" and not strip_tags(s.text_content or "").strip():
+            reasons.append(f"text section {s.order} is empty")
+    for s in exercises:
+        data = s.exercise_data if isinstance(s.exercise_data, dict) else {}
+        if len((data.get("question") or "").strip()) < min_question_len:
+            reasons.append(f"exercise section {s.order} question too short")
+        # Short lessons define terms in the explanation, so it is not optional here.
+        if not (data.get("explanation") or "").strip():
+            reasons.append(f"exercise section {s.order} missing explanation")
+        if s.exercise_type == "multiple-choice":
+            options = [str(o) for o in data.get("options") or []]
+            correct = data.get("correctAnswer")
+            if len(options) != 4:
+                reasons.append(f"exercise section {s.order} requires 4 options")
+            elif not isinstance(correct, int) or not 0 <= correct < 4:
+                reasons.append(f"exercise section {s.order} missing integer correctAnswer")
+            elif len(options[correct]) > 1.15 * max(
+                len(o) for i, o in enumerate(options) if i != correct
+            ):
+                reasons.append(f"exercise section {s.order} correct option is visibly the longest")
+        elif s.exercise_type == "numeric" and data.get("expected_value") is None:
+            reasons.append(f"exercise section {s.order} numeric missing expected_value")
+    return reasons
 
 
 class Command(BaseCommand):
@@ -84,6 +120,25 @@ class Command(BaseCommand):
         for lesson in lessons:
             sections = list(lesson.sections.all().order_by("order"))
             reasons = []
+
+            short = [s for s in sections if s.is_published and s.order >= SHORT_FORMAT_FIRST_ORDER]
+            if short:
+                published = [s for s in sections if s.is_published]
+                reasons = short_format_problems(published, min_question_len)
+                failing += bool(reasons)
+                rows.append(
+                    {
+                        "course": lesson.course.title if lesson.course else "",
+                        "lesson_id": lesson.id,
+                        "lesson_title": lesson.title,
+                        "section_types": [s.content_type for s in published],
+                        "status": "fail" if reasons else "pass",
+                        "reasons": reasons,
+                    }
+                )
+                continue
+            # Short-format screens kept hidden after a revert are not part of the nine.
+            sections = [s for s in sections if s.order < SHORT_FORMAT_FIRST_ORDER]
 
             if len(sections) != len(TARGET_TYPES):
                 reasons.append(f"expected {len(TARGET_TYPES)} sections, found {len(sections)}")

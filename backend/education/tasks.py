@@ -344,6 +344,12 @@ def translate_course_async(self, course_id: int):
         return
 
 
+def lesson_source_hash(lesson) -> str:
+    """Same contract as section_source_hash, for the lesson row itself."""
+    detail_clean = _clean_html(lesson.detailed_content)
+    return _source_hash(f"{lesson.title}|{lesson.short_description or ''}|{detail_clean}")
+
+
 @shared_task(bind=True, max_retries=3, default_retry_delay=60)
 def translate_lesson_async(self, lesson_id: int):
     """Translate a single Lesson (+ all its sections) to Romanian in the background."""
@@ -369,8 +375,7 @@ def translate_lesson_async(self, lesson_id: int):
         ctx: Dict[str, Any] = {"course": course_title, "lesson": lesson.title}
 
         detail_clean = _clean_html(lesson.detailed_content)
-        lesson_source = f"{lesson.title}|{lesson.short_description or ''}|{detail_clean}"
-        current_hash = _source_hash(lesson_source)
+        current_hash = lesson_source_hash(lesson)
 
         existing = LessonTranslation.objects.filter(lesson=lesson, language=LANGUAGE_CODE).first()
         if not existing or existing.source_hash != current_hash:
@@ -442,26 +447,34 @@ def translate_section_async(self, section_id: int):
         return
 
 
-def _translate_section(translator, section, ctx: Dict[str, Any]):
-    from education.models import LessonSectionTranslation
+def section_source_hash(section) -> Optional[str]:
+    """Hash of a section's English source, or None for a text section with no text.
 
-    base_ctx = {**ctx, "section_order": section.order, "section_title": section.title}
+    A translation row carrying this hash counts as current, so the save hook leaves it alone.
+    """
     source_parts = [section.title or ""]
-
     if section.content_type == "text":
         text = _clean_html(section.text_content)
         if not text:
-            return
+            return None
         source_parts.append(text)
     elif section.content_type == "exercise":
-        data = section.exercise_data
-        if isinstance(data, dict):
-            source_parts.append(json.dumps(data, sort_keys=True, default=str))
+        if isinstance(section.exercise_data, dict):
+            source_parts.append(json.dumps(section.exercise_data, sort_keys=True, default=str))
     elif section.content_type == "video":
         text = _clean_html(section.text_content or "")
         if text:
             source_parts.append(text)
-    current_hash = _source_hash("|".join(source_parts))
+    return _source_hash("|".join(source_parts))
+
+
+def _translate_section(translator, section, ctx: Dict[str, Any]):
+    from education.models import LessonSectionTranslation
+
+    base_ctx = {**ctx, "section_order": section.order, "section_title": section.title}
+    current_hash = section_source_hash(section)
+    if current_hash is None:
+        return
 
     existing = LessonSectionTranslation.objects.filter(
         section=section, language=LANGUAGE_CODE

@@ -108,6 +108,16 @@ Lessons stay **tight and powerful**. Depth comes from the full curriculum, not f
 
 ---
 
+## Short format (first lessons)
+
+A lesson people meet first can use 5-7 screens instead of nine: a question by screen 2, terms
+defined in the explanations, one concrete action at the end, no video. Content lives in
+`short_lessons/<slug>.json` (en + ro) and `manage.py apply_short_lesson <slug>` publishes it. The
+nine original sections are hidden, not deleted; `--revert` swaps them back.
+`validate_lesson_quality_gates` checks these lessons against their own rules.
+
+---
+
 ## Structural Standards
 
 - Every lesson has exactly 9 sections in this order:

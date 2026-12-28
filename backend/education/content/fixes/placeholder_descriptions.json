@@ -1,0 +1,191 @@
+[
+  {
+    "course": "Real Estate Basics",
+    "slug": "financing-a-property-investment",
+    "title": "Financing a Property Investment",
+    "en": "How a deposit and a mortgage work together to buy a rental, and why borrowing raises both gains and risk.",
+    "ro": "Cum cumperi o proprietate cu avans și credit și de ce banii împrumutați cresc și câștigul, și riscul."
+  },
+  {
+    "course": "Real Estate Basics",
+    "slug": "managing-rental-property-effectively",
+    "title": "Managing Rental Property Effectively",
+    "en": "Keep a rental profitable with clear agreements, regular inspections, quick repairs and tidy records.",
+    "ro": "Contract clar, inspecții regulate, reparații la timp și evidențe în ordine, ca chiria să-ți aducă profit."
+  },
+  {
+    "course": "Market Research and Analysis",
+    "slug": "conducting-due-diligence",
+    "title": "Conducting Due Diligence",
+    "en": "What to check before you invest: the finances, the people behind it and whether your sources are reliable.",
+    "ro": "Ce verifici înainte să investești: cifrele, oamenii din spate și cât de serioase sunt sursele tale."
+  },
+  {
+    "course": "Market Research and Analysis",
+    "slug": "evaluating-market-trends",
+    "title": "Evaluating Market Trends",
+    "en": "Tell a rising, falling or sideways market from a short-term blip by reading price charts over longer periods.",
+    "ro": "Citește graficele pe termen lung și deosebește o tendință reală de o simplă fluctuație de moment."
+  },
+  {
+    "course": "Advanced Real Estate Strategies",
+    "slug": "the-brrrr-method-explained",
+    "title": "The BRRRR Method Explained",
+    "en": "Buy, renovate, rent, refinance, repeat: how investors reuse one deposit, and where the plan can go wrong.",
+    "ro": "Cumperi, renovezi, închiriezi, refinanțezi și o iei de la capăt: cum refolosești același avans și ce riști."
+  },
+  {
+    "course": "Advanced Real Estate Strategies",
+    "slug": "scaling-from-residential-to-commercial",
+    "title": "Scaling From Residential to Commercial",
+    "en": "How offices, shops and warehouses differ from homes: leases, valuation and longer spells without a tenant.",
+    "ro": "Prin ce diferă birourile, magazinele și depozitele de locuințe: contracte, evaluare și luni fără chiriaș."
+  },
+  {
+    "course": "Introduction to Cryptocurrency",
+    "slug": "wallets-and-security-fundamentals",
+    "title": "Wallets and Security Fundamentals",
+    "en": "What public and private keys do, when to use a hot or cold wallet, and how to store your recovery phrase.",
+    "ro": "La ce servesc cheile publice și private, ce portofel alegi și cum îți păstrezi fraza de recuperare."
+  },
+  {
+    "course": "Introduction to Cryptocurrency",
+    "slug": "recognizing-risks-and-scams",
+    "title": "Recognizing Risks and Scams",
+    "en": "Spot fake giveaways, bogus support messages and hyped coins before they cost you your crypto.",
+    "ro": "Recunoaște concursurile false, mesajele de la „suport tehnic” și monedele umflate artificial."
+  },
+  {
+    "course": "Buying, Selling and Storing Crypto",
+    "slug": "using-decentralized-exchanges",
+    "title": "Using Decentralized Exchanges",
+    "en": "How to swap tokens straight from your own wallet, and what to check before you approve a transaction.",
+    "ro": "Cum schimbi tokenuri direct din portofelul tău și ce verifici înainte să aprobi o tranzacție."
+  },
+  {
+    "course": "Buying, Selling and Storing Crypto",
+    "slug": "understanding-crypto-taxes",
+    "title": "Understanding Crypto Taxes",
+    "en": "Why selling, swapping or spending crypto can trigger tax, and which records to keep for each transaction.",
+    "ro": "De ce poți datora impozit când vinzi, schimbi sau cheltuiești crypto și ce evidențe merită să păstrezi."
+  },
+  {
+    "course": "Advanced Cryptocurrency Concepts",
+    "slug": "how-smart-contracts-work",
+    "title": "How Smart Contracts Work",
+    "en": "How code on a blockchain carries out agreements by itself, and why it is only as safe as the way it is written.",
+    "ro": "Cum un program de pe blockchain execută singur o înțelegere și de ce e sigur doar dacă e scris bine."
+  },
+  {
+    "course": "Advanced Cryptocurrency Concepts",
+    "slug": "staking-and-yield-farming-compared",
+    "title": "Staking and Yield Farming Compared",
+    "en": "Two ways to earn rewards on crypto you hold, how they work and why the highest rate is often the riskiest.",
+    "ro": "Două moduri de a câștiga din crypto pe care le deții și de ce randamentul cel mai mare ascunde riscuri."
+  },
+  {
+    "course": "Introduction to Forex Trading",
+    "slug": "the-psychology-of-trading",
+    "title": "The Psychology of Trading",
+    "en": "How fear and greed push traders off their plan, and simple rules that stop you chasing your losses.",
+    "ro": "Cum te abat teama și lăcomia de la plan și ce reguli simple te opresc să alergi după pierderi."
+  },
+  {
+    "course": "Fundamentals of Forex Trading Strategies",
+    "slug": "backtesting-a-trading-strategy",
+    "title": "Backtesting a Trading Strategy",
+    "en": "Test a trading idea on past prices before risking real money, without tweaking it until it looks perfect.",
+    "ro": "Testează o strategie pe prețuri din trecut înainte să riști bani reali, fără s-o ajustezi până pare perfectă."
+  },
+  {
+    "course": "Fundamentals of Forex Trading Strategies",
+    "slug": "building-a-structured-trading-routine",
+    "title": "Building a Structured Trading Routine",
+    "en": "Set fixed trading hours, a checklist before each trade and a short review after, so you trade less on impulse.",
+    "ro": "Ore fixe, o listă de verificare și o scurtă analiză la final, ca să nu mai tranzacționezi din impuls."
+  },
+  {
+    "course": "Risk Management in Forex",
+    "slug": "using-a-trading-journal-effectively",
+    "title": "Using a Trading Journal Effectively",
+    "en": "What to write down for every trade, wins included, and how a weekly review shows you your own patterns.",
+    "ro": "Ce notezi la fiecare tranzacție, inclusiv la cele câștigate, și cum îți descoperi tiparele săptămânal."
+  },
+  {
+    "course": "Risk Management in Forex",
+    "slug": "understanding-and-managing-drawdowns",
+    "title": "Understanding and Managing Drawdowns",
+    "en": "Measure how far your account falls from its peak, why recovery takes a bigger gain, and set loss limits.",
+    "ro": "Cât scade contul față de maxim, de ce îți trebuie un câștig mai mare ca să revii și ce limite îți pui."
+  },
+  {
+    "course": "Budgeting Beyond Basics",
+    "slug": "managing-finances-as-a-couple",
+    "title": "Managing Finances as a Couple",
+    "en": "Talk about money without rows, split bills fairly and choose which accounts to share and which to keep apart.",
+    "ro": "Vorbiți despre bani fără certuri, împărțiți corect cheltuielile și alegeți ce conturi aveți în comun."
+  },
+  {
+    "course": "Smart Spending",
+    "slug": "avoiding-lifestyle-inflation",
+    "title": "Avoiding Lifestyle Inflation",
+    "en": "Why a pay rise can vanish into higher spending, and how to save most of it while still enjoying some.",
+    "ro": "De ce dispare o mărire de salariu în cheltuieli noi și cum economisești mare parte din ea fără să te privezi."
+  },
+  {
+    "course": "Smart Spending",
+    "slug": "aligning-spending-with-personal-values",
+    "title": "Aligning Spending With Personal Values",
+    "en": "Work out what matters most to you, then move money there from the purchases you barely notice.",
+    "ro": "Află ce contează cu adevărat pentru tine și mută acolo banii din cumpărăturile făcute din obișnuință."
+  },
+  {
+    "course": "Maximizing Savings",
+    "slug": "using-sinking-funds-effectively",
+    "title": "Using Sinking Funds Effectively",
+    "en": "Split big bills you know are coming, like insurance or holidays, into small monthly amounts set aside early.",
+    "ro": "Împarte cheltuielile mari pe care le știi dinainte, ca asigurarea sau vacanța, în sume mici, lunare."
+  },
+  {
+    "course": "Maximizing Savings",
+    "slug": "running-a-structured-no-spend-period",
+    "title": "Running a Structured No-Spend Period",
+    "en": "Plan a week or more without non-essential spending: set the rules, track what you save and learn your habits.",
+    "ro": "Planifică o săptămână sau mai mult fără cheltuieli neesențiale: stabilești reguli și vezi cât economisești."
+  },
+  {
+    "course": "Building Wealth",
+    "slug": "assets-and-liabilities-explained",
+    "title": "Assets and Liabilities Explained",
+    "en": "Learn what puts money in your pocket and what takes it out, then work out your own net worth.",
+    "ro": "Află ce îți aduce bani și ce ți-i ia din buzunar, apoi calculează-ți averea netă: ce ai minus ce datorezi."
+  },
+  {
+    "course": "Cultivating Financial Discipline",
+    "slug": "automating-positive-financial-behaviors",
+    "title": "Automating Positive Financial Behaviors",
+    "en": "Set up payday transfers so bills and savings are covered first and what is left is yours to spend.",
+    "ro": "Programează plăți automate în ziua de salariu: întâi facturile și economiile, iar restul e al tău."
+  },
+  {
+    "course": "Cultivating Financial Discipline",
+    "slug": "strengthening-self-control-with-money",
+    "title": "Strengthening Self-Control With Money",
+    "en": "Find what triggers your impulse buys and add small obstacles, like a 24-hour wait, that make them easier to skip.",
+    "ro": "Descoperă ce te face să cumperi din impuls și pune-ți mici piedici, cum ar fi o pauză de 24 de ore."
+  },
+  {
+    "course": "Resilience in Financial Setbacks",
+    "slug": "building-a-financial-safety-net",
+    "title": "Building a Financial Safety Net",
+    "en": "Work out your essential monthly costs and build an emergency fund of three to six months, a little at a time.",
+    "ro": "Calculează-ți cheltuielile esențiale și strânge treptat un fond de urgență pentru trei până la șase luni."
+  },
+  {
+    "course": "Resilience in Financial Setbacks",
+    "slug": "recovering-after-a-financial-crisis",
+    "title": "Recovering After a Financial Crisis",
+    "en": "What to do first after a job loss or money shock: list what you owe, protect the essentials, then rebuild.",
+    "ro": "Primii pași după ce pierzi jobul sau ai un șoc financiar: vezi ce datorezi, acoperă esențialul, reconstruiește."
+  }
+]

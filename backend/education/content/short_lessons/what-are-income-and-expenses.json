@@ -1,0 +1,114 @@
+{
+  "course": "Understanding Income & Expenses",
+  "slug": "what-are-income-and-expenses",
+  "sections": [
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Your two numbers",
+        "text": "<p>Every budget comes down to two numbers: what comes in and what goes out. What comes in is your income. What goes out is your expenses.</p><p>The gap between them decides whether your money grows or shrinks. Let's work it out for Maya, then start on yours.</p>"
+      },
+      "ro": {
+        "title": "Cele două cifre ale tale",
+        "text": "<p>Orice buget se reduce la două cifre: cât intră și cât iese. Ce intră este venitul tău. Ce iese sunt cheltuielile tale.</p><p>Diferența dintre ele decide dacă banii tăi cresc sau scad. Hai s-o calculăm pentru Maya, apoi începem cu a ta.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 1,
+      "en": {
+        "title": "Which number counts?",
+        "question": "Maya's salary is 2,500 a month. After tax, 2,000 lands in her account. Which number should she plan her spending around?",
+        "options": [
+          "2,500, because that is her full salary",
+          "2,000, because that is what she gets",
+          "2,250, the middle of the two",
+          "Either one, if she tracks it"
+        ],
+        "explanation": "2,000 is what she can actually spend. Pay before tax is called gross income. What reaches her account is net income. Plan around net.",
+        "hints": ["Look at what reaches her account."]
+      },
+      "ro": {
+        "title": "Care cifră contează?",
+        "question": "Maya are un salariu de 2.500 pe lună. După taxe, în cont îi intră 2.000. Pe ce sumă ar trebui să-și planifice cheltuielile?",
+        "options": [
+          "2.500, pentru că ăsta e salariul întreg",
+          "2.000, pentru că atât primește de fapt",
+          "2.250, media dintre cele două",
+          "Oricare, dacă își notează cheltuielile"
+        ],
+        "explanation": "2.000 este suma pe care o poate cheltui cu adevărat. Salariul înainte de taxe se numește venit brut. Ce ajunge în cont este venitul net. Planifică pornind de la net.",
+        "hints": ["Uită-te la ce ajunge în contul ei."]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Two kinds of expenses",
+        "text": "<p>Some costs stay the same each month: rent, insurance, a phone plan. These are fixed. Others move with your choices: food, clothes, going out. These are variable.</p><p>When money is tight, variable costs are the ones you can change this week.</p>"
+      },
+      "ro": {
+        "title": "Două feluri de cheltuieli",
+        "text": "<p>Unele costuri sunt la fel în fiecare lună: chiria, asigurarea, abonamentul la telefon. Acestea sunt fixe. Altele depind de alegerile tale: mâncare, haine, ieșiri. Acestea sunt variabile.</p><p>Când banii sunt puțini, cheltuielile variabile sunt cele pe care le poți schimba chiar săptămâna asta.</p>"
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "numeric",
+      "expected_value": 150,
+      "en": {
+        "title": "Find the gap",
+        "question": "Maya receives 2,000 a month. Rent and bills take 1,200. Food, transport and going out take 650. How much is left?",
+        "explanation": "2,000 − 1,200 − 650 = 150. That is her gap: money for savings or paying off debt.",
+        "hints": ["Start with 2,000 and take away both amounts."]
+      },
+      "ro": {
+        "title": "Calculează diferența",
+        "question": "Maya primește 2.000 pe lună. Chiria și facturile iau 1.200. Mâncarea, transportul și ieșirile iau 650. Cât îi rămâne?",
+        "explanation": "2.000 − 1.200 − 650 = 150. Asta e diferența ei: bani pentru economii sau pentru plata datoriilor.",
+        "hints": ["Pornește de la 2.000 și scade ambele sume."]
+      }
+    },
+    {
+      "content_type": "exercise",
+      "exercise_type": "multiple-choice",
+      "correct": 2,
+      "en": {
+        "title": "The pay rise",
+        "question": "Maya gets a raise of 300 a month, then moves to a flat that costs 300 more. What happens to her gap?",
+        "options": [
+          "It grows to 450 a month",
+          "It shrinks to zero",
+          "It stays at 150 a month",
+          "It doubles to 300 a month"
+        ],
+        "explanation": "Her income and her fixed costs both went up by 300. A raise only helps if your costs don't rise with it.",
+        "hints": ["Add 300 to both sides."]
+      },
+      "ro": {
+        "title": "Mărirea de salariu",
+        "question": "Maya primește o mărire de 300 pe lună, apoi se mută într-un apartament care costă cu 300 mai mult. Ce se întâmplă cu diferența ei?",
+        "options": [
+          "Crește la 450 pe lună",
+          "Scade la zero",
+          "Rămâne 150 pe lună",
+          "Se dublează la 300 pe lună"
+        ],
+        "explanation": "Și venitul, și cheltuielile fixe au crescut cu 300. O mărire te ajută doar dacă nu-ți cresc și cheltuielile odată cu ea.",
+        "hints": ["Adaugă 300 de ambele părți."]
+      }
+    },
+    {
+      "content_type": "text",
+      "en": {
+        "title": "Your turn",
+        "text": "<p>Open your banking app and find the last time you were paid. That amount is your net income, the first of your two numbers.</p><p>Tomorrow, you'll find the second: where it all goes.</p>"
+      },
+      "ro": {
+        "title": "Rândul tău",
+        "text": "<p>Deschide aplicația băncii și caută ultima dată când ai fost plătit. Suma aceea este venitul tău net, prima dintre cele două cifre.</p><p>Mâine o afli pe a doua: unde se duc toți banii.</p>"
+      }
+    }
+  ]
+}

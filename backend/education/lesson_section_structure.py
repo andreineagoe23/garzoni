@@ -19,6 +19,10 @@ SECTION_TEMPLATE_9 = [
     (9, "Watch & Learn", "video", None),
 ]
 
+# Short-format lessons (education/content/short_lessons) add their screens from this order
+# up and unpublish the original nine, so switching back is only a publish toggle.
+SHORT_FORMAT_FIRST_ORDER = 11
+
 # Section order -> cognitive progression tag (text sections only)
 COGNITIVE_ROLE_BY_ORDER = {
     order: role for order, _title, _ctype, role in SECTION_TEMPLATE_9 if role
