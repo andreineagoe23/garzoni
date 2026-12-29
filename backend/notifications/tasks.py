@@ -544,7 +544,7 @@ def send_ai_nudge_task(self, user_pk: int) -> str:
                 "customer_name": user.first_name or user.username or "there",
             },
             smtp_subject="A quick nudge from Garzoni",
-            smtp_template="emails/reminder_monthly.html",
+            smtp_template="emails/ai_nudge.html",
             smtp_context={"nudge_text": nudge_text},
             purpose="ai_nudge",
         )

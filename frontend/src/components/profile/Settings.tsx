@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import apiClient from "services/httpClient";
+import { requestPasswordReset } from "services/authService";
 import { Link, useNavigate } from "react-router-dom";
 import PageContainer from "components/common/PageContainer";
 import { useAuth } from "contexts/AuthContext";
@@ -27,6 +28,10 @@ function Settings() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
+  const [hasPassword, setHasPassword] = useState(true);
+  // The saved address, not the one being edited in the form.
+  const [accountEmail, setAccountEmail] = useState("");
+  const [sendingPasswordLink, setSendingPasswordLink] = useState(false);
   const [loading, setLoading] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [animationsEnabled, setAnimationsEnabled] = useState(true);
@@ -63,6 +68,9 @@ function Settings() {
             true
           )
         );
+        setHasPassword(
+          (data as { has_password?: boolean }).has_password !== false
+        );
         const prefs = (data as { email_preferences?: Record<string, unknown> })
           .email_preferences;
         setEmailPreferences({
@@ -73,6 +81,7 @@ function Settings() {
           marketing: Boolean(prefs?.marketing ?? false),
           push_notifications: Boolean(prefs?.push_notifications ?? true),
         });
+        setAccountEmail(String((profile as UserProfile).email || ""));
         setProfileData({
           username: String((profile as UserProfile).username || ""),
           email: String((profile as UserProfile).email || ""),
@@ -113,6 +122,7 @@ function Settings() {
         animations_enabled: animationsEnabled,
       });
 
+      setAccountEmail(profileData.email);
       setSuccessMessage(t("settings.success.updated"));
       setTimeout(() => setSuccessMessage(""), 3000);
 
@@ -177,6 +187,22 @@ function Settings() {
     }
   };
 
+  const handleSendPasswordLink = async () => {
+    setSuccessMessage("");
+    setErrorMessage("");
+    setSendingPasswordLink(true);
+    try {
+      await requestPasswordReset(accountEmail);
+      setSuccessMessage(
+        t("settings.password.addSent", { email: accountEmail })
+      );
+    } catch {
+      setErrorMessage(t("auth.forgotPassword.error"));
+    } finally {
+      setSendingPasswordLink(false);
+    }
+  };
+
   const handleDeleteAccount = async () => {
     setErrorMessage("");
     if (!isConfirmingDelete) {
@@ -184,14 +210,14 @@ function Settings() {
       return;
     }
 
-    if (!deletePassword) {
+    if (hasPassword && !deletePassword) {
       setErrorMessage(t("settings.errors.deletePassword"));
       return;
     }
 
     try {
       await apiClient.delete("/delete-account/", {
-        data: { password: deletePassword },
+        data: hasPassword ? { password: deletePassword } : {},
       });
 
       logoutUser();
@@ -448,56 +474,83 @@ function Settings() {
             <section className="space-y-6">
               <header>
                 <h4 className="text-lg font-semibold text-content-primary">
-                  {t("settings.password.title")}
+                  {t(
+                    hasPassword
+                      ? "settings.password.title"
+                      : "settings.password.addTitle"
+                  )}
                 </h4>
                 <p className="text-sm text-content-muted">
-                  {t("settings.password.subtitle")}
+                  {t(
+                    hasPassword
+                      ? "settings.password.subtitle"
+                      : accountEmail
+                        ? "settings.password.addBody"
+                        : "settings.password.addNoEmail"
+                  )}
                 </p>
               </header>
 
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="space-y-2 md:col-span-2">
-                  <label className="text-sm font-medium text-content-muted">
-                    {t("settings.password.current")}
-                  </label>
-                  <input
-                    type="password"
-                    value={currentPassword}
-                    onChange={(event) => setCurrentPassword(event.target.value)}
-                    className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--input-bg,#ffffff)] px-4 py-3 text-content-primary shadow-sm transition focus:border-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/30"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-content-muted">
-                    {t("settings.password.new")}
-                  </label>
-                  <input
-                    type="password"
-                    value={newPassword}
-                    onChange={(event) => setNewPassword(event.target.value)}
-                    className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--input-bg,#ffffff)] px-4 py-3 text-content-primary shadow-sm transition focus:border-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/30"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-content-muted">
-                    {t("settings.password.confirm")}
-                  </label>
-                  <input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(event) => setConfirmPassword(event.target.value)}
-                    className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--input-bg,#ffffff)] px-4 py-3 text-content-primary shadow-sm transition focus:border-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/30"
-                  />
-                </div>
-              </div>
+              {hasPassword ? (
+                <>
+                  <div className="grid gap-6 md:grid-cols-2">
+                    <div className="space-y-2 md:col-span-2">
+                      <label className="text-sm font-medium text-content-muted">
+                        {t("settings.password.current")}
+                      </label>
+                      <input
+                        type="password"
+                        value={currentPassword}
+                        onChange={(event) =>
+                          setCurrentPassword(event.target.value)
+                        }
+                        className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--input-bg,#ffffff)] px-4 py-3 text-content-primary shadow-sm transition focus:border-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/30"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-content-muted">
+                        {t("settings.password.new")}
+                      </label>
+                      <input
+                        type="password"
+                        value={newPassword}
+                        onChange={(event) => setNewPassword(event.target.value)}
+                        className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--input-bg,#ffffff)] px-4 py-3 text-content-primary shadow-sm transition focus:border-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/30"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-content-muted">
+                        {t("settings.password.confirm")}
+                      </label>
+                      <input
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(event) =>
+                          setConfirmPassword(event.target.value)
+                        }
+                        className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--input-bg,#ffffff)] px-4 py-3 text-content-primary shadow-sm transition focus:border-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/30"
+                      />
+                    </div>
+                  </div>
 
-              <button
-                type="button"
-                onClick={handleChangePassword}
-                className="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-card)] px-4 py-2.5 text-sm font-semibold text-content-muted shadow-sm transition hover:border-[color:var(--accent,#ffd700)] hover:text-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/40"
-              >
-                {t("settings.password.update")}
-              </button>
+                  <button
+                    type="button"
+                    onClick={handleChangePassword}
+                    className="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-card)] px-4 py-2.5 text-sm font-semibold text-content-muted shadow-sm transition hover:border-[color:var(--accent,#ffd700)] hover:text-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/40"
+                  >
+                    {t("settings.password.update")}
+                  </button>
+                </>
+              ) : accountEmail ? (
+                <button
+                  type="button"
+                  disabled={sendingPasswordLink}
+                  onClick={handleSendPasswordLink}
+                  className="inline-flex items-center justify-center rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-card)] px-4 py-2.5 text-sm font-semibold text-content-muted shadow-sm transition hover:border-[color:var(--accent,#ffd700)] hover:text-[color:var(--accent,#ffd700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent,#ffd700)]/40 disabled:opacity-60"
+                >
+                  {t("settings.password.addSend")}
+                </button>
+              ) : null}
 
               <div className="flex flex-wrap items-center gap-3 text-xs text-content-muted">
                 <button
@@ -552,15 +605,23 @@ function Settings() {
               ) : (
                 <div className="space-y-4 rounded-xl border border-[color:var(--color-state-error)]/30 bg-[color:var(--color-state-error)]/5 p-4 shadow-inner shadow-[color:var(--color-state-error)]/10">
                   <p className="text-sm text-[color:var(--color-state-error)]">
-                    {t("settings.danger.confirmNote")}
+                    {t(
+                      hasPassword
+                        ? "settings.danger.confirmNote"
+                        : "settings.danger.confirmNoteNoPassword"
+                    )}
                   </p>
-                  <input
-                    type="password"
-                    value={deletePassword}
-                    onChange={(event) => setDeletePassword(event.target.value)}
-                    placeholder={t("settings.danger.passwordPlaceholder")}
-                    className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-card)] px-4 py-2.5 text-content-primary shadow-sm focus:border-[color:var(--color-state-error)] focus:outline-none focus:ring-2 focus:ring-[color:var(--color-state-error)]/30"
-                  />
+                  {hasPassword && (
+                    <input
+                      type="password"
+                      value={deletePassword}
+                      onChange={(event) =>
+                        setDeletePassword(event.target.value)
+                      }
+                      placeholder={t("settings.danger.passwordPlaceholder")}
+                      className="w-full rounded-lg border border-[color:var(--color-border-default)] bg-[color:var(--color-surface-card)] px-4 py-2.5 text-content-primary shadow-sm focus:border-[color:var(--color-state-error)] focus:outline-none focus:ring-2 focus:ring-[color:var(--color-state-error)]/30"
+                    />
+                  )}
                   <div className="flex flex-wrap gap-3">
                     <button
                       type="button"

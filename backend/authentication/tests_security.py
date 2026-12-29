@@ -63,6 +63,90 @@ class PasswordChangeRevokesSessionsTest(APITestCase):
 
 
 @_LOCMEM_CACHE
+class AccountWithoutPasswordTest(APITestCase):
+    """Google/Apple accounts have no password: they add one by email, not in-session."""
+
+    def setUp(self):
+        self.user = User.objects.create_user(username="social", email="social@example.com")
+        self.assertFalse(self.user.has_usable_password())
+        UserProfile.objects.get_or_create(user=self.user)
+        self.client.force_authenticate(user=self.user)
+
+    def test_settings_say_whether_the_account_has_a_password(self):
+        self.assertIs(self.client.get("/api/user/settings/").data["has_password"], False)
+        self.user.set_password("Some-pass-123!")
+        self.user.save()
+        self.assertIs(self.client.get("/api/user/settings/").data["has_password"], True)
+
+    def test_change_password_cannot_set_the_first_password(self):
+        response = self.client.post(
+            "/api/change-password/",
+            {
+                "current_password": "",
+                "new_password": "New-pass-456!",
+                "confirm_password": "New-pass-456!",
+            },
+            format="json",
+            HTTP_ACCEPT_LANGUAGE="ro",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["code"], "no_password")
+        self.assertIn("nu are încă parolă", response.json()["error"])
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.has_usable_password())
+
+    def test_the_emailed_link_sets_the_first_password(self):
+        with (
+            patch("authentication.views_password.send_password_reset_email_task") as task,
+            patch("authentication.views_password.threading.Thread") as thread,
+            self.captureOnCommitCallbacks(execute=True),
+        ):
+            thread.side_effect = lambda target, daemon: Mock(start=target)
+            response = self.client.post(
+                "/api/password-reset/", {"email": self.user.email}, format="json"
+            )
+        self.assertEqual(response.status_code, 200)
+        uid, token = task.delay.call_args.args[1].rstrip("/").split("/")[-2:]
+
+        response = self.client.post(
+            f"/api/password-reset-confirm/{uid}/{token}/",
+            {"new_password": "New-pass-456!", "confirm_password": "New-pass-456!"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("New-pass-456!"))
+
+
+@_LOCMEM_CACHE
+@patch("notifications.profile_sync.NotificationProfileSync.delete_user")
+class DeleteAccountPasswordTest(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="bye", email="bye@example.com", password="Right-pass-123!"
+        )
+        UserProfile.objects.get_or_create(user=self.user)
+        # A real token: middleware then sees the same user object the view deletes.
+        access = RefreshToken.for_user(self.user).access_token
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {access}")
+
+    def _delete(self, body):
+        return self.client.delete("/api/delete-account/", body, format="json").status_code
+
+    def test_wrong_password_keeps_the_account(self, _sync):
+        self.assertEqual(self._delete({"password": "nope"}), 400)
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_right_password_deletes(self, _sync):
+        self.assertEqual(self._delete({"password": "Right-pass-123!"}), 200)
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_app_deletes_without_sending_a_password(self, _sync):
+        self.assertEqual(self._delete({}), 200)
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+
+
+@_LOCMEM_CACHE
 class RecaptchaMobileBypassTest(APITestCase):
     """A spoofable client_type=mobile flag must not let a *present* token skip verification."""
 

@@ -2875,7 +2875,12 @@
       "fillAll": "Fill in all fields.",
       "newMinLength": "New password must be at least 8 characters.",
       "newMismatch": "New passwords do not match.",
-      "couldNotChange": "Could not change password."
+      "couldNotChange": "Could not change password.",
+      "addTitle": "Add a password",
+      "addBody": "You sign in with Google or Apple, so this account has no password. If you also want to sign in with your email, we can send you a link to set one.",
+      "addSend": "Email me a link",
+      "addSent": "We sent a link to {{email}}. Open it to set your password, then sign in again.",
+      "addNoEmail": "This account has no email address, so we can't send you a link."
     },
     "privacy": {
       "settings": "Privacy Settings",
@@ -2888,6 +2893,7 @@
       "subtitle": "Permanently remove your account and all associated data.",
       "deleteAccount": "Delete My Account",
       "confirmNote": "This action cannot be undone. Please enter your password to confirm.",
+      "confirmNoteNoPassword": "This action cannot be undone. Your account and all its data will be deleted.",
       "passwordPlaceholder": "Enter your password",
       "confirmDeletion": "Confirm Deletion"
     },
@@ -3482,6 +3488,7 @@
       "dragPrompt": "Tap items in the correct order",
       "wrongOrder": "That’s not the right order. Try again.",
       "cellsWrong": "Some cells are incorrect. Try again.",
+      "budgetProgress": "Budget: {{current}} / {{total}}",
       "budgetTotalHint": "Total must equal {{total}}. Current: {{current}}",
       "notQuiteTryAgain": "Not quite. Try again.",
       "alreadyAnswered": "You've already answered this one.",

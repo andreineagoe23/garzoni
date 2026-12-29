@@ -113,6 +113,8 @@ class UserSettingsView(generics.GenericAPIView):
                 # always resolved to "on" client-side.
                 "push_notifications": email_prefs.push_notifications,
                 "email_preferences": UserEmailPreferenceSerializer(email_prefs).data,
+                # False for Google/Apple accounts that never set one.
+                "has_password": request.user.has_usable_password(),
                 "profile": {
                     **user_display_dict(request.user, include_email=True),
                     "dark_mode": user_profile.dark_mode,

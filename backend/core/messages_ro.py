@@ -111,6 +111,10 @@ MESSAGES = {
     "An error occurred during token refresh.": "Sesiunea nu a putut fi reînnoită.",
     "Token refresh failed.": "Sesiunea nu a putut fi reînnoită.",
     "Current password is incorrect.": "Parola actuală este greșită.",
+    "This account has no password yet. Use Forgot password on the sign-in screen to add one.": (
+        "Contul acesta nu are încă parolă. Ca să adaugi una, apasă „Ai uitat parola?” "
+        "pe ecranul de conectare."
+    ),
     "New passwords do not match.": "Parolele noi nu se potrivesc.",
     "Passwords do not match.": "Parolele nu se potrivesc.",
     "Password changed successfully.": "Parola a fost schimbată.",

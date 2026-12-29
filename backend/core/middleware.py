@@ -58,6 +58,8 @@ class LastSeenPlatformMiddleware:
         user = getattr(request, "user", None)
         if not user or not getattr(user, "is_authenticated", False):
             return response
+        if user.pk is None:  # the request deleted this account
+            return response
 
         from django.core.cache import cache
 

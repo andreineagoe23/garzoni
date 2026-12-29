@@ -38,6 +38,20 @@ def change_password(request):
     new_password = request.data.get("new_password")
     confirm_password = request.data.get("confirm_password")
 
+    if not user.has_usable_password():
+        # Google/Apple account. A session alone must not be enough to add a
+        # password, so the first one goes through the emailed reset link.
+        return Response(
+            {
+                "error": (
+                    "This account has no password yet. Use Forgot password on the "
+                    "sign-in screen to add one."
+                ),
+                "code": "no_password",
+            },
+            status=400,
+        )
+
     if not user.check_password(current_password):
         return Response({"error": "Current password is incorrect."}, status=400)
 
@@ -106,6 +120,12 @@ def change_password(request):
 def delete_account(request):
     """Delete the currently authenticated user's account."""
     user = request.user
+    # Web asks for the password; the app confirms with a typed phrase and sends none.
+    password = request.data.get("password")
+    if password and user.has_usable_password() and not user.check_password(password):
+        return Response(
+            {"error": "Current password is incorrect.", "code": "wrong_password"}, status=400
+        )
     try:
         from notifications.profile_sync import NotificationProfileSync
 

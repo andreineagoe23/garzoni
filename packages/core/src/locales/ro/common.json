@@ -2875,7 +2875,12 @@
       "fillAll": "Completează toate câmpurile.",
       "newMinLength": "Parola nouă trebuie să aibă cel puțin 8 caractere.",
       "newMismatch": "Parolele noi nu coincid.",
-      "couldNotChange": "Nu s-a putut schimba parola."
+      "couldNotChange": "Nu s-a putut schimba parola.",
+      "addTitle": "Adaugă o parolă",
+      "addBody": "Te conectezi cu Google sau Apple, așa că acest cont nu are parolă. Dacă vrei să te conectezi și cu emailul, îți putem trimite un link ca să setezi una.",
+      "addSend": "Trimite-mi un link",
+      "addSent": "Am trimis un link la {{email}}. Deschide-l ca să setezi parola, apoi conectează-te din nou.",
+      "addNoEmail": "Acest cont nu are o adresă de email, așa că nu îți putem trimite un link."
     },
     "privacy": {
       "settings": "Setări de confidențialitate",
@@ -2888,6 +2893,7 @@
       "subtitle": "Șterge permanent contul și toate datele asociate.",
       "deleteAccount": "Șterge contul meu",
       "confirmNote": "Această acțiune nu poate fi anulată. Introdu parola pentru confirmare.",
+      "confirmNoteNoPassword": "Această acțiune nu poate fi anulată. Contul și toate datele lui vor fi șterse.",
       "passwordPlaceholder": "Introdu parola",
       "confirmDeletion": "Confirmă ștergerea"
     },
@@ -3482,6 +3488,7 @@
       "dragPrompt": "Atinge elementele în ordinea corectă",
       "wrongOrder": "Ordinea nu e corectă. Încearcă din nou.",
       "cellsWrong": "Unele celule sunt greșite. Încearcă din nou.",
+      "budgetProgress": "Buget: {{current}} / {{total}}",
       "budgetTotalHint": "Totalul trebuie să fie {{total}}. Acum: {{current}}",
       "notQuiteTryAgain": "Nu chiar. Încearcă din nou.",
       "alreadyAnswered": "Ai răspuns deja la această întrebare.",

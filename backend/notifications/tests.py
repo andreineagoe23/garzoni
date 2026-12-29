@@ -1,6 +1,7 @@
 from unittest.mock import Mock, patch
 
 from django.contrib.auth.models import User
+from django.core import mail
 from django.test import TestCase, override_settings
 
 from authentication.models import UserEmailPreference, UserProfile
@@ -115,6 +116,28 @@ class AiNudgeTaskTests(TestCase):
         # The key invariant: push was NOT attempted when the user has no token.
         mock_send_push.assert_not_called()
         self.assertIn(result, {"skipped_no_channel", "sent_smtp", "sent_cio"})
+
+    @override_settings(
+        EMAIL_HOST_USER="user", EMAIL_HOST_PASSWORD="unused"
+    )  # pragma: allowlist secret
+    @patch("notifications.tasks.NotificationService.sync_user_profile")
+    @patch("education.services.ai_tutor.generate_push_nudge")
+    def test_nudge_email_renders_its_template(self, mock_generate_nudge, mock_sync):
+        UserProfile.objects.filter(user=self.user).update(expo_push_token="")
+        prefs, _ = UserEmailPreference.objects.get_or_create(user=self.user)
+        prefs.reminders = True
+        prefs.marketing = True
+        prefs.save(update_fields=["reminders", "marketing"])
+        mock_generate_nudge.return_value = "Time for a 5-minute lesson."
+        mock_sync.return_value = (True, None)
+
+        with patch("notifications.service._use_cio_transactional", return_value=False):
+            result = send_ai_nudge_task(user_pk=self.user.pk)
+
+        self.assertEqual(result, "sent_smtp")
+        self.assertEqual(len(mail.outbox), 1)
+        html = mail.outbox[0].alternatives[0][0]
+        self.assertIn("Time for a 5-minute lesson.", html)
 
 
 class ResolveChannelsTests(TestCase):

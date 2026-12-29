@@ -214,7 +214,10 @@ export default function BudgetAllocation({
     <Card>
       {question ? <Text style={styles.question}>{question}</Text> : null}
       <Text style={styles.totalLabel}>
-        Budget: {currentTotal} / {total}
+        {t("exercises.widgets.budgetProgress", {
+          current: currentTotal,
+          total,
+        })}
       </Text>
       {categories.map((cat) => (
         <View key={cat} style={styles.row}>

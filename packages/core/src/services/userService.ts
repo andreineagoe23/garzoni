@@ -763,6 +763,8 @@ export type UserSettingsResponse = {
   push_notifications?: boolean;
   email_reminder_preference?: string;
   email_preferences?: Record<string, unknown>;
+  /** False for Google/Apple accounts that never set a password. */
+  has_password?: boolean;
   profile?: Record<string, unknown>;
 };
 

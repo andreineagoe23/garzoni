@@ -178,6 +178,10 @@ function ExercisesInner() {
   const [feedbackTone, setFeedbackTone] = useState<"success" | "error" | null>(
     null,
   );
+  // The exercise just answered correctly: its explanation stays up until the
+  // learner taps Continue.
+  const [answeredId, setAnsweredId] = useState<number | null>(null);
+  const [summaryDue, setSummaryDue] = useState(false);
   const [summaryVisible, setSummaryVisible] = useState(false);
   const [readyVisible, setReadyVisible] = useState(true);
   const [sessionStats, setSessionStats] = useState({
@@ -204,6 +208,7 @@ function ExercisesInner() {
 
   useEffect(() => {
     hadIncorrectRef.current = false;
+    setAnsweredId(null);
     setFeedbackLine("");
     setFeedbackTone(null);
     setHintIndex(0);
@@ -417,6 +422,7 @@ function ExercisesInner() {
       correctFirstTry: 0,
       startTime: Date.now(),
     });
+    setSummaryDue(false);
     setSummaryVisible(false);
     setReadyVisible(true);
     summaryShownRef.current = false;
@@ -525,7 +531,7 @@ function ExercisesInner() {
       const allTouched = total > 0 && uniq >= total;
       const batchDone = completed >= SESSION_BATCH;
       if (batchDone || allTouched) {
-        queueMicrotask(() => setSummaryVisible(true));
+        queueMicrotask(() => setSummaryDue(true));
       }
       return next;
     });
@@ -533,12 +539,7 @@ function ExercisesInner() {
     void reviewQuery.refetch();
     void profileQuery.refetch();
 
-    // Auto-advance after 1.2s
-    setTimeout(() => {
-      skipToNext();
-      setFeedbackLine("");
-      setFeedbackTone(null);
-    }, 1200);
+    setAnsweredId(pickedId);
   }, [
     filteredList.length,
     fireConfetti,
@@ -547,8 +548,27 @@ function ExercisesInner() {
     profileQuery,
     queryClient,
     reviewQuery,
-    skipToNext,
   ]);
+
+  // With every review done there is nothing to move on to; the caught-up card
+  // below offers the way out.
+  const showContinue =
+    answeredId != null &&
+    answeredId === pickedId &&
+    (summaryDue || !reviewCaughtUp);
+
+  const continuePractice = useCallback(() => {
+    if (summaryDue) {
+      // "More exercises" in the summary moves on; closing it returns here.
+      setSummaryDue(false);
+      setSummaryVisible(true);
+      return;
+    }
+    setAnsweredId(null);
+    setFeedbackLine("");
+    setFeedbackTone(null);
+    skipToNext();
+  }, [skipToNext, summaryDue]);
 
   const onRefresh = useCallback(() => {
     void listQuery.refetch();
@@ -956,6 +976,15 @@ function ExercisesInner() {
                     {feedbackLine}
                   </Text>
                 ) : null}
+
+                {showContinue ? (
+                  <Button
+                    onPress={continuePractice}
+                    style={{ marginTop: spacing.md }}
+                  >
+                    {t("courseDetail.continue")}
+                  </Button>
+                ) : null}
               </GlassCard>
 
               {detailQuery.data ? (
@@ -1053,30 +1082,32 @@ function ExercisesInner() {
                   ))}
                 </View>
               ) : null}
-              <View
-                style={{
-                  flexDirection: "row",
-                  gap: spacing.sm,
-                  marginBottom: spacing.md,
-                }}
-              >
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onPress={skipToPrev}
-                  style={{ flex: 1 }}
+              {showContinue ? null : (
+                <View
+                  style={{
+                    flexDirection: "row",
+                    gap: spacing.sm,
+                    marginBottom: spacing.md,
+                  }}
                 >
-                  {t("exercises.practiceHub.prevExercise")}
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onPress={skipToNext}
-                  style={{ flex: 1 }}
-                >
-                  {t("exercises.practiceHub.skipExercise")}
-                </Button>
-              </View>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onPress={skipToPrev}
+                    style={{ flex: 1 }}
+                  >
+                    {t("exercises.practiceHub.prevExercise")}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onPress={skipToNext}
+                    style={{ flex: 1 }}
+                  >
+                    {t("exercises.practiceHub.skipExercise")}
+                  </Button>
+                </View>
+              )}
             </>
           ) : null}
 
