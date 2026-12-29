@@ -32,6 +32,7 @@ MESSAGES = {
     "User is inactive": "Contul este inactiv.",
     "You do not have permission to perform this action.": "Nu ai permisiunea să faci asta.",
     "Not found.": "Nu am găsit ce căutai.",
+    "Update the app to see the economic calendar.": "Actualizează aplicația ca să vezi calendarul economic.",
     "A server error occurred.": "A apărut o eroare pe server.",
     "Invalid input.": "Date invalide.",
     "This field is required.": "Câmpul este obligatoriu.",

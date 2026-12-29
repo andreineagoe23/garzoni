@@ -18,7 +18,6 @@ from budgeting.services.categorization import CATEGORY_LABELS
 from budgeting.services.statements import ParsedRow
 from core.messages_ro import MESSAGES, ro_count, to_romanian
 from core.renderers import localize_payload
-from finance.mobile_tools_api import _EVENT_NAMES_RO, _economic_calendar_events
 from finance.services.next_steps import _COPY_RO, build_next_steps
 
 RO = {"HTTP_X_APP_LANGUAGE": "ro"}
@@ -133,12 +132,20 @@ class ApiLanguageTest(TestCase):
         self.assertEqual(romanian.json()["detail"], "Trebuie să te conectezi.")
         self.assertEqual(romanian.status_code, english.status_code)
 
-    def test_calendar_and_next_steps(self):
-        self.client.force_authenticate(User.objects.create_user("ro_user"))
-        names = {e["name"] for e in self.client.get("/api/economic-calendar/", **RO).json()}
-        self.assertEqual(names, set(_EVENT_NAMES_RO.values()))
-        self.assertEqual({e["name"] for e in _economic_calendar_events()}, set(_EVENT_NAMES_RO))
+    def test_retired_calendar_never_returns_events(self):
+        self.client.force_authenticate(User.objects.create_user("calendar_user"))
+        response = self.client.get("/api/economic-calendar/", **RO)
+        self.assertEqual(response.status_code, 410)
+        self.assertEqual(
+            response.json(),
+            {
+                "error": "Actualizează aplicația ca să vezi calendarul economic.",
+                "code": "calendar_retired",
+            },
+        )
 
+    def test_next_steps(self):
+        self.client.force_authenticate(User.objects.create_user("ro_user"))
         steps = self.client.get("/api/next-steps/", **RO).json()["steps"]
         self.assertEqual(
             [s["title"] for s in steps],
