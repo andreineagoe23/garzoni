@@ -74,7 +74,7 @@ export default function NewsContextScreen() {
         </View>
         <WebView
           originWhitelist={[
-            "https://widgets.tradingview-widget.com",
+            "https://www.tradingview-widget.com",
             "https://s3.tradingview.com",
           ]}
           source={{ html, baseUrl: "https://s3.tradingview.com" }}
