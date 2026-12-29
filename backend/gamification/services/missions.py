@@ -300,7 +300,10 @@ def swap_mission(user, mission_id):
         today = timezone.localdate()
         swapped_today = MissionCompletion.objects.filter(user=user, swapped_at__date=today).exists()
         if swapped_today:
-            return {"error": "You can only swap one mission per day."}, 400
+            return {
+                "error": "You can only swap one mission per day.",
+                "code": "swap_limit",
+            }, 400
 
         if mission_completion.status == "completed":
             return {"error": "Cannot swap a completed mission."}, 400

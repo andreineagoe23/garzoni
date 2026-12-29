@@ -443,7 +443,7 @@ export default function MissionsScreen() {
         const err = e as {
           response?: {
             status?: number;
-            data?: { error?: string; message?: string };
+            data?: { error?: string; message?: string; code?: string };
           };
         };
         const msg =
@@ -451,10 +451,7 @@ export default function MissionsScreen() {
           err.response?.data?.message ||
           t("missions.errors.swapFailed");
         Toast.show({ type: "error", text1: String(msg) });
-        if (
-          err.response?.status === 400 &&
-          String(msg).includes("only swap one mission per day")
-        ) {
+        if (err.response?.data?.code === "swap_limit") {
           setCanSwap(false);
         }
       }
@@ -662,7 +659,10 @@ export default function MissionsScreen() {
               </AppText>
             ))}
             {isOffline ? (
-              <AppText variant="caption" style={styles.offline}>
+              <AppText
+                variant="caption"
+                style={[styles.offline, { color: c.accentText }]}
+              >
                 {t("missions.summary.offline")}
               </AppText>
             ) : null}
@@ -904,7 +904,7 @@ const styles = StyleSheet.create({
     rowGap: 4,
     marginBottom: spacing.lg,
   },
-  offline: { color: "#d97706", fontWeight: "600" },
+  offline: { fontWeight: "600" },
   grid: { gap: 0 },
   questHead: {
     flexDirection: "row",

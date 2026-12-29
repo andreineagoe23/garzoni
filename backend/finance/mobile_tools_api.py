@@ -10,8 +10,24 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from education.utils import get_request_language
 
-def _economic_calendar_events():
+
+_EVENT_NAMES_RO = {
+    "US CPI (YoY)": "Inflația din SUA, IPC (anual)",
+    "FOMC Meeting Minutes": "Minuta ședinței FOMC (Fed)",
+    "ECB President Speech": "Discursul președintelui BCE",
+    "US Non-Farm Payrolls": "Locuri de muncă noi în SUA, în afara agriculturii",
+    "UK GDP (QoQ)": "PIB-ul Regatului Unit (trimestrial)",
+    "AUD Balance of Trade": "Balanța comercială a Australiei",
+    "US Initial Jobless Claims": "Cereri noi de șomaj în SUA",
+    "BOE Official Bank Rate": "Dobânda de referință a Băncii Angliei",
+    "JPY National CPI": "Inflația din Japonia (IPC)",
+    "German ZEW Economic Sentiment": "Încrederea economică în Germania (ZEW)",
+}
+
+
+def _economic_calendar_events(language="en"):
     """Deterministic sample events anchored on local `date.today()` for dev."""
     today = date.today()
     rows = [
@@ -34,7 +50,7 @@ def _economic_calendar_events():
                 "id": f"macro-{d.isoformat()}-{i}",
                 "date": d.isoformat(),
                 "time": time,
-                "name": name,
+                "name": _EVENT_NAMES_RO.get(name, name) if language == "ro" else name,
                 "impact": impact,
                 "forecast": forecast,
                 "actual": actual,
@@ -48,7 +64,7 @@ class EconomicCalendarMobileView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        return Response(_economic_calendar_events())
+        return Response(_economic_calendar_events(get_request_language(request)))
 
 
 class NextStepsMobileView(APIView):
@@ -60,7 +76,7 @@ class NextStepsMobileView(APIView):
     def get(self, request):
         from finance.services.next_steps import build_next_steps
 
-        return Response(build_next_steps(request.user))
+        return Response(build_next_steps(request.user, get_request_language(request)))
 
 
 class NextStepCompleteMobileView(APIView):

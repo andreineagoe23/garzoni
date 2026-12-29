@@ -39,6 +39,7 @@ from authentication.entitlements import check_and_consume_entitlement, get_user_
 from budgeting.models import StatementImport
 from budgeting.serializers import StatementImportSerializer
 from budgeting.services import statement_ai, statement_analysis
+from budgeting.services.copy_ro import localize_analysis, localize_sample
 from budgeting.services.statement_import import (
     commit_statement,
     get_allowance,
@@ -52,6 +53,7 @@ from budgeting.services.statements import (
 )
 from budgeting.throttles import StatementUploadThrottle
 from core.request_platform import resolve_request_platform
+from education.utils import get_request_language
 from finance.utils import record_funnel_event
 
 logger = logging.getLogger(__name__)
@@ -206,6 +208,7 @@ class StatementPreviewView(APIView):
                 status=status.HTTP_422_UNPROCESSABLE_ENTITY,
             )
 
+        language = get_request_language(request)
         analysis = statement_analysis.analyze(parsed.rows, currency=parsed.currency)
 
         record_funnel_event(
@@ -230,8 +233,8 @@ class StatementPreviewView(APIView):
                 "skipped_rows": parsed.skipped_rows,
                 "warnings": parsed.warnings,
                 "columns": parsed.column_map,
-                "sample": statement_analysis.sample_rows(parsed.rows),
-                "analysis": analysis,
+                "sample": localize_sample(statement_analysis.sample_rows(parsed.rows), language),
+                "analysis": localize_analysis(analysis, language),
                 "allowance": allowance.as_dict(),
             }
         )
@@ -313,7 +316,10 @@ class StatementCommitView(APIView):
         return Response(
             {
                 "import": StatementImportSerializer(statement).data,
-                "analysis": statement_analysis.analyze(parsed.rows, currency=parsed.currency),
+                "analysis": localize_analysis(
+                    statement_analysis.analyze(parsed.rows, currency=parsed.currency),
+                    get_request_language(request),
+                ),
                 "allowance": after.as_dict(),
                 "saved_at": timezone.now().isoformat(),
             },
@@ -346,11 +352,14 @@ class StatementImportViewSet(viewsets.ReadOnlyModelViewSet):
                 {"error": "no_transactions", "message": "This import has no transactions left."},
                 status=status.HTTP_404_NOT_FOUND,
             )
+        language = get_request_language(request)
         return Response(
             {
                 "import": StatementImportSerializer(statement).data,
-                "analysis": analysis,
-                "sample": statement_analysis.sample_saved_import(statement),
+                "analysis": localize_analysis(analysis, language),
+                "sample": localize_sample(
+                    statement_analysis.sample_saved_import(statement), language
+                ),
             }
         )
 
@@ -401,7 +410,9 @@ class StatementInsightView(APIView):
                 status=402,
             )
 
-        text = statement_ai.generate_statement_insight(request.data or {})
+        text = statement_ai.generate_statement_insight(
+            request.data or {}, get_request_language(request)
+        )
         if not text:
             return Response({"available": False, "bullets": []})
 

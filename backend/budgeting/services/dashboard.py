@@ -24,12 +24,16 @@ from django.utils import timezone
 
 from authentication.entitlements import get_user_plan
 from budgeting.models import DEFAULT_CURRENCY, LinkedAccount
+from budgeting.services.copy_ro import category_label
+from budgeting.services.copy_ro import cfo_narrative as cfo_narrative_ro
 from budgeting.services.summaries import (
     PeriodSummary,
     get_or_compute_summary,
     resolve_active_period,
 )
+from education.utils import SUPPORTED_LANGUAGES
 from finance.models import FinancialGoal, PortfolioEntry
+from support.prompts.tutor import answer_language
 
 logger = logging.getLogger(__name__)
 
@@ -229,6 +233,7 @@ def _goals_block(user, monthly_contribution: Decimal) -> Dict[str, Any]:
 
 def _spending_block(
     spending: Optional[PeriodSummary],
+    language: str = "en",
 ) -> Dict[str, Any]:
     if spending is None:
         return {
@@ -255,7 +260,7 @@ def _spending_block(
         "by_category": [
             {
                 "category": row.category,
-                "label": row.label,
+                "label": category_label(row.category, row.label, language),
                 "spent": _to_float(row.spent),
                 "target": _to_float(row.target) if row.target is not None else None,
                 "over_budget": row.over_budget,
@@ -341,9 +346,12 @@ def _net_worth_block(portfolio_value: Decimal, currency: str, user) -> Dict[str,
     }
 
 
-def _build_narrative(ctx: DashboardContext, surface: str = "web") -> str:
+def _build_narrative(ctx: DashboardContext, surface: str = "web", language: str = "en") -> str:
     """Deterministic, encouraging narrative used as both the fallback for the
     AI block and a stable seed for the AI prompt."""
+
+    if language == "ro":
+        return cfo_narrative_ro(ctx)
 
     pieces: List[str] = []
     nw = ctx.net_worth
@@ -420,20 +428,21 @@ def context_hash(ctx: DashboardContext) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:32]
 
 
-def narrative_cache_key(user_id: int, ctx_hash: str) -> str:
-    return f"cfo_ai:{user_id}:{ctx_hash}"
+def narrative_cache_key(user_id: int, ctx_hash: str, language: str = "en") -> str:
+    return f"cfo_ai:{user_id}:{ctx_hash}:{language}"
 
 
-def dashboard_cache_key(user_id: int, surface: str) -> str:
-    return f"cfo_dash:v2:{user_id}:{surface}"
+def dashboard_cache_key(user_id: int, surface: str, language: str = "en") -> str:
+    return f"cfo_dash:v3:{user_id}:{surface}:{language}"
 
 
 def invalidate_cfo_dashboard_cache(user_id: int) -> None:
     for surface in _DASHBOARD_SURFACES:
-        cache.delete(dashboard_cache_key(user_id, surface))
+        for language in SUPPORTED_LANGUAGES:
+            cache.delete(dashboard_cache_key(user_id, surface, language))
 
 
-def generate_ai_narrative(user, ctx: DashboardContext) -> Optional[str]:
+def generate_ai_narrative(user, ctx: DashboardContext, language: str = "en") -> Optional[str]:
     """Synchronous OpenAI call. Returns the narrative text or ``None`` on any
     failure — callers always have the deterministic narrative as a backstop.
     Runs inside the Celery task, never on the request path."""
@@ -451,7 +460,7 @@ def generate_ai_narrative(user, ctx: DashboardContext) -> Optional[str]:
             "use the numbers provided, and end with the single most useful next step. "
             "Do not invent figures that are not in the context. Do not give regulated "
             "investment advice — frame it as coaching, not recommendations."
-        )
+        ) + answer_language(language)
         context_lines = [
             f"net_worth={ctx.net_worth:.2f} {ctx.net_worth_currency}",
             f"monthly_contribution={ctx.monthly_contribution:.2f} {ctx.currency}",
@@ -479,7 +488,11 @@ def generate_ai_narrative(user, ctx: DashboardContext) -> Optional[str]:
 
 
 def resolve_narrative(
-    user, ctx: DashboardContext, surface: str = "web", enqueue: bool = True
+    user,
+    ctx: DashboardContext,
+    surface: str = "web",
+    enqueue: bool = True,
+    language: str = "en",
 ) -> Dict[str, Any]:
     """Cache-aside narrative resolution — never calls OpenAI on the request path.
 
@@ -489,13 +502,13 @@ def resolve_narrative(
     per-user lock). Clients poll /personal-cfo/narrative/ until ready.
     """
 
-    fallback = _build_narrative(ctx, surface=surface)
+    fallback = _build_narrative(ctx, surface=surface, language=language)
     if not getattr(settings, "OPENAI_API_KEY", ""):
         return {"text": fallback, "source": "fallback", "status": "ready"}
     if get_user_plan(user) not in ("plus", "pro"):
         return {"text": fallback, "source": "fallback", "status": "ready"}
 
-    key = narrative_cache_key(user.id, context_hash(ctx))
+    key = narrative_cache_key(user.id, context_hash(ctx), language)
     cached = cache.get(key)
     if cached:
         return {"text": cached, "source": "ai", "status": "ready"}
@@ -504,7 +517,7 @@ def resolve_narrative(
         try:
             from budgeting.tasks import generate_cfo_narrative_task
 
-            generate_cfo_narrative_task.delay(user.id)
+            generate_cfo_narrative_task.delay(user.id, language)
         except Exception as exc:  # pragma: no cover - broker outage
             logger.warning("cfo_narrative_enqueue_failed user=%s err=%s", user.id, exc)
             cache.delete(f"cfo_ai_lock:{user.id}")
@@ -518,7 +531,7 @@ def resolve_narrative(
     return {"text": fallback, "source": "fallback", "status": "pending"}
 
 
-def build_dashboard(user, surface: str = "web") -> Dict[str, Any]:
+def build_dashboard(user, surface: str = "web", language: str = "en") -> Dict[str, Any]:
     """Build the full CFO dashboard payload for the given user."""
 
     today = timezone.now().date()
@@ -534,7 +547,7 @@ def build_dashboard(user, surface: str = "web") -> Dict[str, Any]:
 
     portfolio = _portfolio_block(user)
     portfolio_value = _decimal(portfolio["total_value"])
-    spending_block = _spending_block(spending)
+    spending_block = _spending_block(spending, language)
 
     monthly_contribution = Decimal("0")
     if spending and spending.net_cash_flow > 0:
@@ -561,7 +574,7 @@ def build_dashboard(user, surface: str = "web") -> Dict[str, Any]:
         "currency": net_worth_currency,
         "contribution_excluded": ctx.currencies_differ and monthly_contribution > 0,
     }
-    ai_block = resolve_narrative(user, ctx, surface=surface)
+    ai_block = resolve_narrative(user, ctx, surface=surface, language=language)
 
     return {
         "generated_at": timezone.now().isoformat(),

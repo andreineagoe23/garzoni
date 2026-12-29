@@ -17,6 +17,9 @@ from rest_framework.views import APIView
 
 from authentication.entitlements import check_and_consume_entitlement
 
+from education.utils import get_request_language
+
+from .prompts.tutor import answer_language
 from .throttles import AIUploadRateThrottle
 
 logger = logging.getLogger(__name__)
@@ -83,7 +86,10 @@ class ReceiptScanView(APIView):
             resp = client.chat.completions.create(
                 model=getattr(settings, "OPENAI_MODEL_ASSISTANT", "gpt-4.1-mini"),
                 messages=[
-                    {"role": "system", "content": _SCAN_SYSTEM},
+                    {
+                        "role": "system",
+                        "content": _SCAN_SYSTEM + answer_language(get_request_language(request)),
+                    },
                     {
                         "role": "user",
                         "content": [

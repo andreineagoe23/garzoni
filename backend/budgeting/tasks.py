@@ -100,7 +100,7 @@ def upsert_normalized_transactions(account: LinkedAccount, transactions) -> int:
 
 
 @shared_task(ignore_result=True, time_limit=90)
-def generate_cfo_narrative_task(user_id: int) -> bool:
+def generate_cfo_narrative_task(user_id: int, language: str = "en") -> bool:
     """Generate the AI CFO narrative off the request path and cache it.
 
     Context is rebuilt here (not passed in) so a task that sat in the queue
@@ -122,11 +122,11 @@ def generate_cfo_narrative_task(user_id: int) -> bool:
     try:
         user = User.objects.get(pk=user_id)
         ctx = build_dashboard_context(user)
-        text = generate_ai_narrative(user, ctx)
+        text = generate_ai_narrative(user, ctx, language)
         if not text:
             return False
         cache.set(
-            narrative_cache_key(user_id, context_hash(ctx)),
+            narrative_cache_key(user_id, context_hash(ctx), language),
             text,
             CFO_NARRATIVE_CACHE_TTL,
         )

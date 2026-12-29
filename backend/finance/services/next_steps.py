@@ -17,6 +17,7 @@ from typing import Any, Dict, List
 
 from django.utils import timezone
 
+from core.messages_ro import ro_count
 from gamification.models import RewardLedgerEntry
 from gamification.services.rewards import grant_reward
 
@@ -71,6 +72,48 @@ _TOPIC_BRIDGES = (
 )
 
 
+# Romanian title and description, keyed by the step id without its date / object suffix.
+_COPY_RO = {
+    "bridge-budget": (
+        "Fă-ți un plic de buget",
+        "Tocmai ai terminat un subiect despre buget. Dă-i unei categorii reale de cheltuieli o "
+        "țintă lunară în Planificatorul de buget.",
+    ),
+    "bridge-savings": (
+        "Transformă lecția într-un obiectiv de economisire",
+        "Pune în practică ce ai învățat: alege o sumă și un termen în Obiective de economisire.",
+    ),
+    "bridge-invest": (
+        "Încearcă o tranzacție virtuală",
+        "Exersează ce ai învățat despre investiții cu o tranzacție virtuală, fără risc, în "
+        "instrumentul Portofoliu.",
+    ),
+    "setup-envelope": (
+        "Creează primul plic de buget",
+        "Alege o categorie de cheltuieli și dă-i o țintă lunară. Durează un minut și îți arată "
+        "unde se duc banii.",
+    ),
+    "setup-goal": (
+        "Setează un obiectiv de economisire",
+        "Dă-le economiilor o destinație: o sumă și un termen pe care le poți urmări.",
+    ),
+    "explore-market": (
+        "Explorează indicii bursieri",
+        "Fă-ți o idee despre marile piețe înainte să iei decizii de investiții.",
+    ),
+}
+
+
+def _localize(steps: List[Dict[str, Any]], language: str) -> List[Dict[str, Any]]:
+    if language != "ro":
+        return steps
+    out = []
+    for step in steps:
+        copy = next((c for key, c in _COPY_RO.items() if step["id"].startswith(key)), None)
+        out.append({**step, "title": copy[0], "description": copy[1]} if copy else step)
+    return out
+
+
 def _completed_step_ids_today(user, today_iso: str) -> set[str]:
     prefix = f"{_EVENT_PREFIX}:{today_iso}:"
     return {
@@ -81,8 +124,9 @@ def _completed_step_ids_today(user, today_iso: str) -> set[str]:
     }
 
 
-def _anomaly_steps(user) -> List[Dict[str, Any]]:
+def _anomaly_steps(user, language: str = "en") -> List[Dict[str, Any]]:
     from budgeting.models import SpendingAnomaly
+    from budgeting.services.copy_ro import amount, category_label
 
     period_start = timezone.now().date().replace(day=1)
     steps = []
@@ -94,11 +138,21 @@ def _anomaly_steps(user) -> List[Dict[str, Any]]:
     ).order_by("-created_at")[:2]
     for anomaly in anomalies:
         label = anomaly.category.replace("_", " ").title() or "spending"
+        title = f"Review your {label} budget"
+        description = anomaly.detail or anomaly.summary
+        if language == "ro":
+            title = f"Verifică bugetul pentru {category_label(anomaly.category, label, 'ro')}"
+            data = anomaly.metadata or {}
+            if "spent" in data and "target" in data:
+                description = (
+                    f"Ai cheltuit {amount(data['spent'])}, față de ținta de "
+                    f"{amount(data['target'])}."
+                )
         steps.append(
             {
                 "id": f"anomaly-{anomaly.pk}",
-                "title": f"Review your {label} budget",
-                "description": anomaly.detail or anomaly.summary,
+                "title": title,
+                "description": description,
                 "category": "action",
                 "xp": 10,
                 "route": "/tools/budget-planner",
@@ -107,20 +161,29 @@ def _anomaly_steps(user) -> List[Dict[str, Any]]:
     return steps
 
 
-def _review_step(user, today_iso: str) -> Dict[str, Any] | None:
+def _review_step(user, today_iso: str, language: str = "en") -> Dict[str, Any] | None:
     from education.models import Mastery
 
     due = Mastery.objects.filter(user=user, due_at__lte=timezone.now()).count()
     if due <= 0:
         return None
     target = min(due, 5)
+    title = f"Clear {target} due review{'s' if target != 1 else ''}"
+    description = (
+        f"{due} exercise{'s are' if due != 1 else ' is'} due for review. "
+        "A quick session keeps what you learned from fading."
+    )
+    if language == "ro":
+        exercises = ("exercițiu", "exerciții", "de exerciții")
+        title = f"Recapitulează {ro_count(target, *exercises)}"
+        description = (
+            f"De recapitulat: {ro_count(due, *exercises)}. "
+            "O sesiune scurtă te ajută să nu uiți ce ai învățat."
+        )
     return {
         "id": f"reviews-{today_iso}",
-        "title": f"Clear {target} due review{'s' if target != 1 else ''}",
-        "description": (
-            f"{due} exercise{'s are' if due != 1 else ' is'} due for review. "
-            "A quick session keeps what you learned from fading."
-        ),
+        "title": title,
+        "description": description,
         "category": "review",
         "xp": 5,
         "route": "/exercises",
@@ -211,7 +274,7 @@ _EXPLORE_FALLBACK = {
 }
 
 
-def build_next_steps(user) -> Dict[str, Any]:
+def build_next_steps(user, language: str = "en") -> Dict[str, Any]:
     """Compose today's queue. Order = urgency: overspends, due reviews,
     fresh course bridges, setup gaps, explore fallback."""
     today_iso = timezone.localdate().isoformat()
@@ -219,8 +282,8 @@ def build_next_steps(user) -> Dict[str, Any]:
     completed_today = len(done_ids)
 
     steps: List[Dict[str, Any]] = []
-    steps.extend(_anomaly_steps(user))
-    review = _review_step(user, today_iso)
+    steps.extend(_anomaly_steps(user, language))
+    review = _review_step(user, today_iso, language)
     if review:
         steps.append(review)
     steps.extend(_course_bridge_steps(user))
@@ -231,7 +294,7 @@ def build_next_steps(user) -> Dict[str, Any]:
     steps = [s for s in steps if s["id"] not in done_ids][:QUEUE_SIZE]
 
     return {
-        "steps": steps,
+        "steps": _localize(steps, language),
         "completed_today": completed_today,
         "limit": DAILY_LIMIT,
     }

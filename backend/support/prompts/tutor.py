@@ -5,6 +5,17 @@ Version tag lets callers detect prompt changes for cache-busting.
 
 PROMPT_VERSION = "v4"
 
+
+def answer_language(language: str) -> str:
+    """Appended to a system prompt whose reply is shown to the user as is."""
+    if language != "ro":
+        return ""
+    return (
+        "\n\nWrite every user-facing text in natural Romanian with diacritics, addressing the "
+        "user informally (tu). Keep any JSON keys exactly as specified, in English."
+    )
+
+
 TUTOR_SYSTEM = (
     "You are Garzoni, a knowledgeable and warm personal finance tutor inside the Garzoni "
     "learning app. You help people understand money, budgeting, investing, markets and "

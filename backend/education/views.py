@@ -2343,6 +2343,7 @@ class ExerciseViewSet(viewsets.ModelViewSet):
                 misconception_tags=getattr(exercise, "misconception_tags", None) or [],
                 error_patterns=getattr(exercise, "error_patterns", None) or [],
                 proficiency=mastery.proficiency,
+                language=get_request_language(request),
             )
             if ai_fb:
                 feedback = ai_fb
@@ -2383,6 +2384,7 @@ class ExerciseViewSet(viewsets.ModelViewSet):
             user_answer_so_far=user_answer_so_far,
             misconception_tags=getattr(exercise, "misconception_tags", None) or [],
             error_patterns=getattr(exercise, "error_patterns", None) or [],
+            language=get_request_language(request),
         )
 
         if not hint_text:

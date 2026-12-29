@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from authentication.entitlements import check_and_consume_entitlement
+from education.utils import get_request_language
 
 logger = logging.getLogger(__name__)
 
@@ -102,6 +103,7 @@ class ExerciseExplainView(APIView):
                 user_answer=user_answer,
                 skill=skill,
                 proficiency=proficiency,
+                language=get_request_language(request),
             )
             if result is None:
                 return Response({"error": "Could not generate explanation."}, status=502)
@@ -139,7 +141,8 @@ class CoachBriefView(APIView):
         # Cache the brief for 24h per user to avoid re-generating on every refresh
         from django.core.cache import cache
 
-        cache_key = f"coach_brief:{request.user.id}"
+        language = get_request_language(request)
+        cache_key = f"coach_brief:{request.user.id}:{language}"
         cached = cache.get(cache_key)
         if cached:
             return Response({"brief": cached, "cached": True})
@@ -147,7 +150,7 @@ class CoachBriefView(APIView):
         try:
             from education.services.ai_tutor import generate_coach_brief
 
-            brief = generate_coach_brief(user=request.user)
+            brief = generate_coach_brief(user=request.user, language=language)
             if not brief:
                 return Response({"error": "Could not generate brief."}, status=502)
             cache.set(cache_key, brief, timeout=86400)

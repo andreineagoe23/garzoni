@@ -365,7 +365,7 @@ REST_FRAMEWORK = {
     # Deliberately NOT gated on DEBUG: a security property that only holds in
     # production cannot be covered by a test, and this one is worth a test. The
     # browsable API is redundant anyway — /api/docs/ (Swagger) is the dev explorer.
-    "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
+    "DEFAULT_RENDERER_CLASSES": ("core.renderers.LocalizedJSONRenderer",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",

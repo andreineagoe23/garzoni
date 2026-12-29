@@ -47,6 +47,7 @@ from budgeting.services.dashboard import (
     resolve_narrative,
 )
 from budgeting.services.providers import get_provider
+from education.utils import get_request_language
 from budgeting.services.summaries import (
     available_periods,
     envelopes_with_progress,
@@ -431,11 +432,12 @@ class PersonalCfoDashboardView(APIView):
                 status=402,
             )
         surface = request.query_params.get("surface") or "web"
-        cache_key = dashboard_cache_key(request.user.id, surface)
+        language = get_request_language(request)
+        cache_key = dashboard_cache_key(request.user.id, surface, language)
         payload = cache.get(cache_key)
         if payload is None:
             try:
-                payload = build_dashboard(request.user, surface=surface)
+                payload = build_dashboard(request.user, surface=surface, language=language)
             except Exception as exc:
                 logger.exception("cfo_dashboard_failed user=%s err=%s", request.user.id, exc)
                 return Response(
@@ -484,7 +486,11 @@ class PersonalCfoNarrativeView(APIView):
         except Exception as exc:
             logger.exception("cfo_narrative_ctx_failed user=%s err=%s", request.user.id, exc)
             return Response({"error": "Could not resolve narrative."}, status=500)
-        return Response(resolve_narrative(request.user, ctx, surface=surface))
+        return Response(
+            resolve_narrative(
+                request.user, ctx, surface=surface, language=get_request_language(request)
+            )
+        )
 
 
 class PersonalCfoProgressView(APIView):

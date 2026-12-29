@@ -19,6 +19,7 @@ from support.prompts.tutor import (
     PATH_SYSTEM,
     QUIZ_SYSTEM,
     PRACTICE_QUESTION_SYSTEM,
+    answer_language,
 )
 
 logger = logging.getLogger(__name__)
@@ -126,6 +127,7 @@ def generate_feedback(
     misconception_tags: Optional[List] = None,
     error_patterns: Optional[List] = None,
     proficiency: int = 50,
+    language: str = "en",
 ) -> Optional[str]:
     if is_correct:
         return None
@@ -144,7 +146,7 @@ def generate_feedback(
     )
     return _post(
         [
-            {"role": "system", "content": FEEDBACK_SYSTEM},
+            {"role": "system", "content": FEEDBACK_SYSTEM + answer_language(language)},
             {"role": "user", "content": prompt},
         ],
         temperature=0.3,
@@ -161,6 +163,7 @@ def generate_hint(
     user_answer_so_far: Any = None,
     misconception_tags: Optional[List] = None,
     error_patterns: Optional[List] = None,
+    language: str = "en",
 ) -> Optional[str]:
     tags = ", ".join(str(t) for t in (misconception_tags or [])) or "none"
     patterns = ", ".join(str(p) for p in (error_patterns or [])) or "none"
@@ -175,7 +178,7 @@ def generate_hint(
     )
     return _post(
         [
-            {"role": "system", "content": HINT_SYSTEM},
+            {"role": "system", "content": HINT_SYSTEM + answer_language(language)},
             {"role": "user", "content": prompt},
         ],
         temperature=0.4,
@@ -319,6 +322,7 @@ def generate_exercise_explanation(
     user_answer: Any,
     skill: Optional[str] = None,
     proficiency: int = 50,
+    language: str = "en",
 ) -> Optional[Dict[str, Any]]:
     """
     Generate a Socratic explanation for a wrong answer plus one follow-up practice question.
@@ -337,7 +341,7 @@ def generate_exercise_explanation(
     )
     explanation = _post(
         [
-            {"role": "system", "content": EXERCISE_EXPLAIN_SYSTEM},
+            {"role": "system", "content": EXERCISE_EXPLAIN_SYSTEM + answer_language(language)},
             {"role": "user", "content": prompt},
         ],
         temperature=0.4,
@@ -351,7 +355,9 @@ def generate_exercise_explanation(
     practice = None
     if skill:
         difficulty = max(1, min(5, int(proficiency / 20)))
-        system = PRACTICE_QUESTION_SYSTEM.format(skill=skill, difficulty=difficulty)
+        system = PRACTICE_QUESTION_SYSTEM.format(
+            skill=skill, difficulty=difficulty
+        ) + answer_language(language)
         raw = _post(
             [
                 {"role": "system", "content": system},
@@ -370,7 +376,7 @@ def generate_exercise_explanation(
     return {"explanation": explanation, "practice_question": practice}
 
 
-def generate_coach_brief(*, user) -> Optional[str]:
+def generate_coach_brief(*, user, language: str = "en") -> Optional[str]:
     """Generate a weekly coaching brief for a user."""
     from support.prompts.tutor import COACH_BRIEF_SYSTEM
     from education.models import Mastery, UserProgress
@@ -416,7 +422,7 @@ def generate_coach_brief(*, user) -> Optional[str]:
 
         return _post(
             [
-                {"role": "system", "content": COACH_BRIEF_SYSTEM},
+                {"role": "system", "content": COACH_BRIEF_SYSTEM + answer_language(language)},
                 {"role": "user", "content": json.dumps(data, indent=2)},
             ],
             temperature=0.7,

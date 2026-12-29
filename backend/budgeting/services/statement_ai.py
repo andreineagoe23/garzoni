@@ -22,6 +22,7 @@ from typing import Dict, List, Optional
 from django.conf import settings
 
 from budgeting.services.categorization import CATEGORY_LABELS, label_for
+from support.prompts.tutor import answer_language
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +124,7 @@ def _render(context: Dict) -> str:
     return "\n".join(lines)
 
 
-def generate_statement_insight(payload: Dict) -> Optional[str]:
+def generate_statement_insight(payload: Dict, language: str = "en") -> Optional[str]:
     """Return AI bullets for a statement, or ``None`` on any failure.
 
     Callers always have the deterministic insights to fall back on, so a
@@ -142,7 +143,7 @@ def generate_statement_insight(payload: Dict) -> Optional[str]:
         response = client.chat.completions.create(
             model=MODEL,
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": SYSTEM_PROMPT + answer_language(language)},
                 {"role": "user", "content": _render(context)},
             ],
             temperature=0.3,

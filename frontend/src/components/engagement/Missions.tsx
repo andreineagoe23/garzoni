@@ -242,10 +242,7 @@ function Missions() {
 
         toast.error(errorMessage, { duration: 4000 });
 
-        if (
-          error.response?.status === 400 &&
-          errorMessage.includes("only swap one mission per day")
-        ) {
+        if (error.response?.data?.code === "swap_limit") {
           setCanSwap(false);
         }
       }
