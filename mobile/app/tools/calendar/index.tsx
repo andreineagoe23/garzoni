@@ -1,162 +1,138 @@
-import React, { useCallback, useEffect, useState } from "react";
-import {
-  RefreshControl,
-  SectionList,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Linking, StyleSheet, Text, View } from "react-native";
 import { Stack } from "expo-router";
+import { WebView, type WebViewMessageEvent } from "react-native-webview";
 import { useTranslation } from "react-i18next";
-import { apiClient } from "@garzoni/core";
-import { useThemeColors } from "../../../src/theme/ThemeContext";
-import { spacing, typography } from "../../../src/theme/tokens";
-import { useScreenGutter } from "../../../src/utils/platform";
-import {
-  groupEventsByDate,
-  formatEventDate,
-} from "../../../src/types/economic-calendar";
-import type {
-  CalendarEvent,
-  FilterOption,
-} from "../../../src/types/economic-calendar";
-import { EventCard } from "../../../src/components/tools/calendar/EventCard";
-import { logDevError } from "../../../src/lib/logDevError";
-import { FilterChips } from "../../../src/components/tools/calendar/FilterChips";
-import { CalendarSkeleton } from "../../../src/components/tools/calendar/CalendarSkeleton";
+import LoadingSpinner from "../../../src/components/ui/LoadingSpinner";
+import Chip from "../../../src/components/ui/Chip";
+import ErrorState from "../../../src/components/ui/ErrorState";
 import WhyThisMattersMobile from "../../../src/components/tools/WhyThisMattersMobile";
+import { useTheme, useThemeColors } from "../../../src/theme/ThemeContext";
+import { spacing, typography } from "../../../src/theme/tokens";
+import {
+  buildCalendarHtml,
+  CALENDAR_BASE_URL,
+  CALENDAR_ORIGINS,
+  CALENDAR_PAGE_URL,
+  type CalendarImpact,
+} from "../../../src/components/tools/calendar/calendarWidget";
+
+const LOAD_TIMEOUT_MS = 15000;
+
+const FILTERS: { value: CalendarImpact; labelKey: string }[] = [
+  { value: "high", labelKey: "mobileMarkets.calendar.filter.high" },
+  { value: "all", labelKey: "mobileMarkets.calendar.filter.all" },
+];
 
 export default function EconomicCalendarScreen() {
   const c = useThemeColors();
+  const { resolved } = useTheme();
   const { t, i18n } = useTranslation("common");
-  const gutter = useScreenGutter();
-  const [events, setEvents] = useState<CalendarEvent[]>([]);
-  const [filter, setFilter] = useState<FilterOption>("all");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
+  const [impact, setImpact] = useState<CalendarImpact>("high");
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(
+    "loading",
+  );
+  const [attempt, setAttempt] = useState(0);
 
-  const fetchEvents = useCallback(async () => {
-    try {
-      const res = await (apiClient as any).get("/economic-calendar/");
-      const data: CalendarEvent[] = res.data ?? [];
-      setEvents(data);
-      setError(null);
-    } catch (e) {
-      logDevError("tools/calendar", e);
-      setError("mobileMarkets.calendar.loadError");
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
+  const html = useMemo(
+    () =>
+      buildCalendarHtml({
+        theme: resolved,
+        background: c.bg,
+        linkColor: c.primaryText,
+        language: i18n.language,
+        impact,
+        creditLabel: t("mobileMarkets.calendar.credit"),
+      }),
+    [resolved, c.bg, c.primaryText, i18n.language, impact, t],
+  );
 
+  // The widget has to be rebuilt whenever its settings change.
   useEffect(() => {
-    void fetchEvents();
-  }, [fetchEvents]);
+    setStatus("loading");
+    const timer = setTimeout(
+      () => setStatus((s) => (s === "loading" ? "failed" : s)),
+      LOAD_TIMEOUT_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [html, attempt]);
 
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
-    void fetchEvents();
-  }, [fetchEvents]);
-
-  const filtered =
-    filter === "all" ? events : events.filter((e) => e.impact === filter);
-  const sections = groupEventsByDate(filtered);
-
-  if (loading) return <CalendarSkeleton />;
+  const onMessage = useCallback((event: WebViewMessageEvent) => {
+    const message = event.nativeEvent.data;
+    if (message === "ready") setStatus("ready");
+    if (message === "failed") setStatus("failed");
+  }, []);
 
   return (
     <>
       <Stack.Screen options={{ title: t("tools.entries.calendar.title") }} />
-      <SectionList
-        style={[styles.root, { backgroundColor: c.bg }]}
-        sections={sections}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View style={styles.eventWrapper}>
-            <EventCard event={item} />
+      <View style={[styles.flex, { backgroundColor: c.bg }]}>
+        <View style={styles.header}>
+          <WhyThisMattersMobile toolSlug="calendar" />
+          <View style={styles.filters}>
+            {FILTERS.map(({ value, labelKey }) => (
+              <Chip
+                key={value}
+                label={t(labelKey)}
+                active={impact === value}
+                onPress={() => setImpact(value)}
+              />
+            ))}
           </View>
-        )}
-        renderSectionHeader={({ section: { date } }) => (
-          <View style={[styles.sectionHeader, { backgroundColor: c.bg }]}>
-            <Text style={[styles.sectionDate, { color: c.textMuted }]}>
-              {formatEventDate(date, i18n.language)}
-            </Text>
-          </View>
-        )}
-        ListHeaderComponent={
-          <View>
-            <WhyThisMattersMobile toolSlug="calendar" />
-            <FilterChips active={filter} onChange={setFilter} />
-          </View>
-        }
-        ListEmptyComponent={
-          <View style={styles.empty}>
-            {error ? (
-              <>
-                <Text style={[styles.emptyIcon]}>📅</Text>
-                <Text style={[styles.emptyTitle, { color: c.text }]}>
-                  {t("mobileMarkets.calendar.notLoaded")}
-                </Text>
-                <Text style={[styles.emptyBody, { color: c.textMuted }]}>
-                  {t(error)}
-                </Text>
-              </>
-            ) : (
-              <>
-                <Text style={styles.emptyIcon}>✅</Text>
-                <Text style={[styles.emptyTitle, { color: c.text }]}>
-                  {t("mobileMarkets.calendar.emptyTitle")}
-                </Text>
-                <Text style={[styles.emptyBody, { color: c.textMuted }]}>
-                  {t(`mobileMarkets.calendar.empty.${filter}`)}
-                </Text>
-              </>
-            )}
-          </View>
-        }
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={c.primary}
+        </View>
+        {status === "failed" ? (
+          <ErrorState
+            message={t("mobileMarkets.calendar.loadError")}
+            onRetry={() => setAttempt((n) => n + 1)}
+            actionLabel={t("legalMobile.openInBrowser")}
+            onAction={() => void Linking.openURL(CALENDAR_PAGE_URL)}
           />
-        }
-        contentContainerStyle={[
-          styles.listContent,
-          { paddingHorizontal: gutter },
-        ]}
-        stickySectionHeadersEnabled
-        showsVerticalScrollIndicator={false}
-      />
+        ) : (
+          <View style={styles.flex}>
+            <WebView
+              key={`${attempt}-${resolved}-${i18n.language}-${impact}`}
+              originWhitelist={CALENDAR_ORIGINS}
+              source={{ html, baseUrl: CALENDAR_BASE_URL }}
+              javaScriptEnabled
+              domStorageEnabled
+              setSupportMultipleWindows={false}
+              onMessage={onMessage}
+              onError={() => setStatus("failed")}
+              style={{ backgroundColor: c.bg }}
+            />
+            {status === "loading" ? (
+              <View style={[styles.loading, { backgroundColor: c.bg }]}>
+                <LoadingSpinner size="lg" />
+              </View>
+            ) : null}
+          </View>
+        )}
+        <Text style={[styles.disclaimer, { color: c.textMuted }]}>
+          {t("tools.disclaimer.educationalOnly")}
+        </Text>
+      </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
-  listContent: { paddingBottom: spacing.xxxxl },
-  sectionHeader: {
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.sm,
-  },
-  sectionDate: {
-    fontSize: typography.xs,
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
-  eventWrapper: {
-    paddingHorizontal: spacing.xl,
+  flex: { flex: 1 },
+  header: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
     paddingBottom: spacing.sm,
-  },
-  empty: {
-    padding: spacing.xxxxl,
-    alignItems: "center",
     gap: spacing.md,
   },
-  emptyIcon: { fontSize: 40 },
-  emptyTitle: { fontSize: typography.lg, fontWeight: "700" },
-  emptyBody: { fontSize: typography.sm, textAlign: "center", lineHeight: 20 },
+  filters: { flexDirection: "row", gap: spacing.sm },
+  loading: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  disclaimer: {
+    fontSize: typography.xs,
+    textAlign: "center",
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
 });

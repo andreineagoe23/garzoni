@@ -4678,26 +4678,11 @@
     "topStories": "Știri de top de la TradingView",
     "calendar": {
       "loadError": "Nu am putut încărca evenimentele din calendar.",
-      "notLoaded": "Niciun eveniment încărcat",
-      "emptyTitle": "Niciun eveniment",
-      "empty": {
-        "all": "Niciun eveniment în această perioadă.",
-        "high": "Niciun eveniment cu impact mare în această perioadă.",
-        "medium": "Niciun eveniment cu impact mediu în această perioadă.",
-        "low": "Niciun eveniment cu impact mic în această perioadă."
-      },
+      "credit": "Calendar economic de la TradingView",
       "filter": {
-        "high": "Mare",
-        "medium": "Mediu",
-        "low": "Mic"
-      },
-      "badge": {
-        "high": "Mare",
-        "medium": "Mediu",
-        "low": "Mic"
-      },
-      "forecast": "Prognoză",
-      "actual": "Actual"
+        "high": "Impact mare",
+        "all": "Toate evenimentele"
+      }
     }
   },
   "mobileWelcome": {

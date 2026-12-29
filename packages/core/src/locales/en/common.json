@@ -4678,26 +4678,11 @@
     "topStories": "Top stories by TradingView",
     "calendar": {
       "loadError": "Could not load calendar events.",
-      "notLoaded": "No events loaded",
-      "emptyTitle": "No events",
-      "empty": {
-        "all": "No events this period.",
-        "high": "No high-impact events this period.",
-        "medium": "No medium-impact events this period.",
-        "low": "No low-impact events this period."
-      },
+      "credit": "Economic calendar by TradingView",
       "filter": {
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
-      },
-      "badge": {
-        "high": "High",
-        "medium": "Med",
-        "low": "Low"
-      },
-      "forecast": "Forecast",
-      "actual": "Actual"
+        "high": "High impact",
+        "all": "All events"
+      }
     }
   },
   "mobileWelcome": {
