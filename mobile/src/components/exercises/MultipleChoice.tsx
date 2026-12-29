@@ -68,7 +68,7 @@ function createStyles(c: ThemeColors) {
     },
     // Reward gold, not green: green marks which option was right, gold says
     // you earned something. See src/lesson/lessonTheme.ts.
-    feedbackSuccess: { color: c.accent },
+    feedbackSuccess: { color: c.accentText },
     feedbackError: { color: c.error },
     explanation: {
       fontSize: typography.sm,

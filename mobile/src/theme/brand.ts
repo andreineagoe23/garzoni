@@ -20,6 +20,8 @@ export const brand = {
 
   gold: "#ffd700",
   goldRgb: "255, 215, 0",
+  /** Gold for text and icons on light surfaces; `gold` is 1.4:1 there, this is 4.5:1+. */
+  goldText: "#7d5d08",
   goldWarm: "#e6c87a",
   goldWarmRgb: "230, 200, 122",
 

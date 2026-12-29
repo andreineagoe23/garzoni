@@ -12,6 +12,8 @@ export type ThemeColors = {
   primaryDark: string;
   primarySoft: string;
   accent: string;
+  /** Gold as text or icon colour; `accent` is for fills and borders. */
+  accentText: string;
   accentMuted: string;
   bg: string;
   surface: string;
@@ -46,6 +48,7 @@ export const lightPalette: ThemeColors = {
   primaryDark: "#0f3a22",
   primarySoft: brand.greenSoftLight,
   accent: brand.gold,
+  accentText: brand.goldText,
   accentMuted: `rgba(${brand.goldRgb}, 0.15)`,
   bg: "#f5f5f0", // cream — was #f8fafc
   surface: "#ffffff",
@@ -79,6 +82,7 @@ export const darkPalette: ThemeColors = {
   primaryDark: "#0f3a22",
   primarySoft: brand.greenSoft,
   accent: brand.gold,
+  accentText: brand.gold,
   accentMuted: `rgba(${brand.goldRgb}, 0.12)`,
   bg: brand.bgDark, // was "#121212" — WRONG
   surface: brand.bgCard, // was "#1e1e1e" — WRONG

@@ -164,7 +164,7 @@ export default function NewDuelScreen() {
           <Text style={[styles.rewardLabel, { color: c.textMuted }]}>
             {t("duels.challenge.rewardLabel")}
           </Text>
-          <Text style={[styles.rewardValue, { color: c.accent }]}>
+          <Text style={[styles.rewardValue, { color: c.accentText }]}>
             {t("duels.challenge.reward", { xp: DUEL_DURATION_BONUS[duration] })}
           </Text>
         </GlassCard>

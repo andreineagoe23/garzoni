@@ -108,7 +108,7 @@ function createStyles(c: ThemeColors) {
       fontWeight: "700",
       letterSpacing: 0.8,
       textTransform: "uppercase",
-      color: c.accent,
+      color: c.accentText,
       marginBottom: spacing.xs,
     },
     practiceBox: {
@@ -262,7 +262,7 @@ export default function LessonAIHelpSheet({
 
             {loading ? (
               <View style={styles.loadingRow}>
-                <LoadingSpinner size="sm" color={theme.accent} />
+                <LoadingSpinner size="sm" color={theme.accentText} />
                 <Text style={styles.bodyText}>
                   {t(
                     "exercises.explanation.loading",

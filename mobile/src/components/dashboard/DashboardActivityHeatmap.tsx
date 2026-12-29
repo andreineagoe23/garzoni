@@ -207,7 +207,7 @@ export default function DashboardActivityHeatmap({
               <Stat
                 label={t("nav.exercises")}
                 value={selectedSummary.exercisesCompleted}
-                color={colors.accent}
+                color={colors.accentText}
               />
               <Stat
                 label={t("mobileUi.heatmap.quizzes")}

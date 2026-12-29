@@ -58,7 +58,13 @@ export function FilterChips({ active, onChange }: Props) {
             <Text
               style={[
                 styles.label,
-                { color: isActive ? accentColor : c.textMuted },
+                {
+                  color: !isActive
+                    ? c.textMuted
+                    : opt.value === "medium"
+                      ? c.accentText
+                      : accentColor,
+                },
               ]}
             >
               {t(opt.labelKey)}

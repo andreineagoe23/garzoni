@@ -586,7 +586,7 @@ export default function PersonalizedPathContentMobile({
 
             const bandColor: Record<string, string> = {
               not_started: c.textMuted,
-              attempted: c.accent,
+              attempted: c.accentText,
               familiar: "#3b82f6",
               proficient: c.primaryText,
               mastered: c.success,

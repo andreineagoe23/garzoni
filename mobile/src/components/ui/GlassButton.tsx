@@ -150,7 +150,7 @@ function resolveVariant(c: ThemeColors, variant: GlassButtonVariant) {
       return {
         bg: "transparent",
         border: c.border,
-        text: c.accent,
+        text: c.accentText,
       };
     case "primary":
     default:

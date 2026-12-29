@@ -63,7 +63,7 @@ export default function CoinStack({
             { borderColor: `${c.accent}66`, backgroundColor: `${c.accent}18` },
           ]}
         >
-          <Text style={[styles.nextHintText, { color: c.accent }]}>
+          <Text style={[styles.nextHintText, { color: c.accentText }]}>
             {t("missions.savings.nextCoin", { amount: toNext })}
           </Text>
         </View>

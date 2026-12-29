@@ -32,7 +32,7 @@ export default function XPProgressCard({ points }: Props) {
       <Text style={[styles.title, { color: c.text }]}>
         {t("rewards.xpCard.title")}
       </Text>
-      <Text style={[styles.points, { color: c.accent }]}>
+      <Text style={[styles.points, { color: c.accentText }]}>
         {points.toLocaleString()}{" "}
         <Text style={{ color: c.textMuted, fontWeight: "600" }}>XP</Text>
       </Text>

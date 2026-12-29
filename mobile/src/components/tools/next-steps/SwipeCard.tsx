@@ -125,7 +125,14 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
           { backgroundColor: categoryColor + "20" },
         ]}
       >
-        <Text style={[styles.categoryLabel, { color: categoryColor }]}>
+        <Text
+          style={[
+            styles.categoryLabel,
+            {
+              color: step.category === "review" ? c.accentText : categoryColor,
+            },
+          ]}
+        >
           {t(CATEGORY_LABEL_KEYS[step.category])}
         </Text>
       </View>
@@ -163,7 +170,7 @@ export function SwipeCard({ step, onComplete, onSkip, onOpen }: Props) {
           <View />
         )}
         <View style={[styles.xpBadge, { backgroundColor: c.accentMuted }]}>
-          <Text style={[styles.xpText, { color: c.accent }]}>
+          <Text style={[styles.xpText, { color: c.accentText }]}>
             +{step.xp} XP
           </Text>
         </View>

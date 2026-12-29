@@ -49,7 +49,7 @@ export default function RewardClaimModal({
               { backgroundColor: c.surface, borderColor: c.border },
             ]}
           >
-            <Text style={[styles.kicker, { color: c.accent }]}>
+            <Text style={[styles.kicker, { color: c.accentText }]}>
               {t("missions.complete.title")}
             </Text>
             <Text style={[styles.title, { color: c.text }]} numberOfLines={3}>

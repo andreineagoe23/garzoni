@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { LeaderboardEntry } from "@garzoni/core";
+import { brand } from "../../theme/brand";
 import { useThemeColors } from "../../theme/ThemeContext";
 import { radius, spacing, typography } from "../../theme/tokens";
 import {
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  rankText: { color: "#fff", fontWeight: "800", fontSize: typography.sm },
+  rankText: { color: brand.bgDark, fontWeight: "800", fontSize: typography.sm },
   name: { fontSize: typography.sm, fontWeight: "700" },
   pts: { fontSize: typography.xs, marginTop: 2 },
   hint: { fontSize: typography.xs, fontWeight: "700" },

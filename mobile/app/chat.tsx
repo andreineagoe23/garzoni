@@ -25,7 +25,6 @@ import {
 } from "@garzoni/core";
 import type { AiTutorLink, Entitlements } from "@garzoni/core";
 import { useAuthSession } from "../src/auth/AuthContext";
-import { brand } from "../src/theme/brand";
 import { useThemeColors } from "../src/theme/ThemeContext";
 import type { ThemeColors } from "../src/theme/palettes";
 import { spacing, typography, radius } from "../src/theme/tokens";
@@ -664,7 +663,7 @@ function makeStyles(colors: ThemeColors) {
     linkChipText: {
       fontSize: typography.xs,
       fontWeight: "700",
-      color: brand.goldWarm,
+      color: colors.accentText,
     },
     linksBlock: { gap: spacing.xs },
     linksHeading: {
@@ -714,7 +713,7 @@ function makeStyles(colors: ThemeColors) {
     quickChipText: {
       fontSize: typography.sm,
       fontWeight: "600",
-      color: brand.goldWarm,
+      color: colors.accentText,
     },
 
     inputRow: {

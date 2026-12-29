@@ -64,7 +64,7 @@ function createStyles(c: ThemeColors) {
     feedback: { fontSize: typography.sm, fontWeight: "600" },
     // Reward gold, not green: green marks which option was right, gold says
     // you earned something. See src/lesson/lessonTheme.ts.
-    fSuccess: { color: c.accent },
+    fSuccess: { color: c.accentText },
     fError: { color: c.error },
   });
 }

@@ -302,7 +302,7 @@ export function createLessonFlowStyles(c: ThemeColors) {
     heartsUpgradeCtaText: {
       fontSize: typography.sm,
       fontWeight: "700",
-      color: c.accent,
+      color: c.accentText,
       textAlign: "center",
     },
   });
@@ -1229,7 +1229,7 @@ export default function LessonFlowScreen({
           <Pressable onPress={() => setReadingSettingsOpen(true)} hitSlop={8}>
             <Text
               style={{
-                color: themeColors.accent,
+                color: themeColors.accentText,
                 fontWeight: "800",
                 fontSize: typography.base,
               }}
@@ -1249,7 +1249,9 @@ export default function LessonFlowScreen({
           <Pressable onPress={() => setImmersive((v) => !v)} hitSlop={8}>
             <Text
               style={{
-                color: immersive ? themeColors.accent : themeColors.textMuted,
+                color: immersive
+                  ? themeColors.accentText
+                  : themeColors.textMuted,
                 fontWeight: "600",
                 fontSize: typography.base,
               }}
@@ -1384,7 +1386,7 @@ export default function LessonFlowScreen({
             borderColor: themeColors.border,
           }}
         >
-          <Text style={{ color: themeColors.accent, fontWeight: "700" }}>
+          <Text style={{ color: themeColors.accentText, fontWeight: "700" }}>
             {t("courses.flow.showControls")}
           </Text>
         </Pressable>

@@ -12,7 +12,7 @@ import { clearPushRegistrationFlag } from "../hooks/usePushNotifications";
 import { clearCfoProfileStorage } from "../state/cfoProfile";
 import { tokenStorage } from "./tokenStorage";
 import {
-  clearPlanChosenCache,
+  clearLegacyPlanChosenCache,
   clearWelcomeHeaderPending,
   clearWelcomeSeen,
 } from "./firstRunFlags";
@@ -77,7 +77,7 @@ export async function resetNativeSessionStores(
   }
   await clearGarzoniCustomerIo();
   await clearRevenueCatSession();
-  await clearPlanChosenCache();
+  await clearLegacyPlanChosenCache();
   await clearWelcomeSeen();
   await clearWelcomeHeaderPending();
   await tokenStorage.clearAll();

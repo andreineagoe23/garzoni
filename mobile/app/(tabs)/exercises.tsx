@@ -123,11 +123,11 @@ function labelForDifficulty(
 
 function difficultyColor(
   difficulty: string | undefined,
-  colors: { success: string; accent: string; error: string },
+  colors: { success: string; accentText: string; error: string },
 ) {
   const d = (difficulty ?? "").toLowerCase();
   if (d === "beginner") return colors.success;
-  if (d === "intermediate") return colors.accent;
+  if (d === "intermediate") return colors.accentText;
   if (d === "advanced") return colors.error;
   return colors.success;
 }
@@ -1015,7 +1015,7 @@ function ExercisesInner() {
                     <MaterialCommunityIcons
                       name="lightbulb-outline"
                       size={16}
-                      color={c.accent}
+                      color={c.accentText}
                     />
                     <Text
                       style={{

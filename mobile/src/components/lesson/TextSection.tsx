@@ -139,7 +139,7 @@ export default function TextSection({
         fontSize: typography.md * fontScale,
         marginBottom: spacing.xs,
       },
-      a: { color: c.accent },
+      a: { color: c.accentText },
     }),
     [c, fontScale],
   );

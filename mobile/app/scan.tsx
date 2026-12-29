@@ -83,7 +83,7 @@ function createStyles(c: ThemeColors) {
       fontSize: 10,
       fontWeight: "700",
       letterSpacing: 0.8,
-      color: c.accent,
+      color: c.accentText,
       textTransform: "uppercase",
       marginBottom: spacing.sm,
     },
@@ -103,7 +103,7 @@ function createStyles(c: ThemeColors) {
     },
     lessonText: {
       fontSize: typography.base,
-      color: c.accent,
+      color: c.accentText,
       fontWeight: "600",
     },
     proGate: {
@@ -250,7 +250,7 @@ export default function Scan() {
 
         {loading && (
           <View style={{ alignItems: "center", marginTop: spacing.xl }}>
-            <LoadingSpinner size="lg" color={c.accent} />
+            <LoadingSpinner size="lg" color={c.accentText} />
             <Text
               style={[
                 styles.bodyText,

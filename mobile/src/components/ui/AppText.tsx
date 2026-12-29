@@ -35,7 +35,7 @@ export default function AppText({
 }: AppTextProps) {
   const c = useThemeColors();
   const base = variantStyles[variant];
-  const color = accent ? c.accent : muted ? c.textMuted : c.text;
+  const color = accent ? c.accentText : muted ? c.textMuted : c.text;
 
   return (
     <Text style={[styles.font, base, { color }, style]} {...rest}>

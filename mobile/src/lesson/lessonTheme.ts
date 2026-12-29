@@ -54,7 +54,7 @@ export function resolveLessonColors(c: ThemeColors) {
      * answer was right", gold says "you earned something". The demo drew the
      * distinction and the flow did not.
      */
-    reward: c.accent,
+    reward: c.accentText,
     rewardSoft: c.accentMuted,
 
     positive: c.success,

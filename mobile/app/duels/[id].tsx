@@ -266,7 +266,7 @@ function ScoreboardCard({
           <Text style={[styles.sideName, { color: c.text }]} numberOfLines={1}>
             {sides.other.username}
           </Text>
-          <Text style={[styles.sideXp, { color: c.accent }]}>
+          <Text style={[styles.sideXp, { color: c.accentText }]}>
             {sides.other.xp_delta.toLocaleString(locale)} XP
           </Text>
         </View>

@@ -131,7 +131,9 @@ export default function RewardsScreen() {
     <View style={{ marginBottom: spacing.md }}>
       <Text style={[styles.balance, { color: c.text }]}>
         {t("mobileUi.rewards.coinBalance")}{" "}
-        <Text style={{ color: c.accent, fontWeight: "800" }}>{balance}</Text>
+        <Text style={{ color: c.accentText, fontWeight: "800" }}>
+          {balance}
+        </Text>
       </Text>
       <XPProgressCard points={points} />
       <View style={{ marginTop: spacing.md }}>

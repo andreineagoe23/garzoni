@@ -209,7 +209,7 @@ function VirtualEmptyState({
       <View
         style={[emptyStyles.missionBadge, { backgroundColor: c.accentMuted }]}
       >
-        <Text style={[emptyStyles.missionBadgeText, { color: c.accent }]}>
+        <Text style={[emptyStyles.missionBadgeText, { color: c.accentText }]}>
           {t("mobilePortfolio.virtualEmpty.badge")}
         </Text>
       </View>

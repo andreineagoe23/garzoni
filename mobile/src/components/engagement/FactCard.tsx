@@ -26,7 +26,7 @@ export default function FactCard({
       {fact ? (
         <>
           {fact.category ? (
-            <Text style={[styles.category, { color: c.accent }]}>
+            <Text style={[styles.category, { color: c.accentText }]}>
               {fact.category}
             </Text>
           ) : null}
@@ -62,7 +62,7 @@ export default function FactCard({
           </Text>
           {onTryAgain ? (
             <Pressable onPress={onTryAgain} style={{ marginTop: spacing.md }}>
-              <Text style={{ color: c.accent, fontWeight: "600" }}>
+              <Text style={{ color: c.accentText, fontWeight: "600" }}>
                 {t("missions.facts.tryAgain")}
               </Text>
             </Pressable>

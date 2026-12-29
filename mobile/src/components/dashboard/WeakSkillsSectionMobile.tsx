@@ -198,7 +198,7 @@ export default function WeakSkillsSectionMobile({
             pill.kind === "due" || pill.kind === "overdue"
               ? c.error
               : pill.kind === "declining"
-                ? "#f59e0b"
+                ? c.accentText
                 : pill.kind === "improving"
                   ? c.success
                   : c.textMuted;

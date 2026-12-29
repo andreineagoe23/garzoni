@@ -107,7 +107,9 @@ export default function LeaderboardRow({
                       styles.duelPillText,
                       {
                         color:
-                          duelStatus === "active" ? c.primaryText : c.accent,
+                          duelStatus === "active"
+                            ? c.primaryText
+                            : c.accentText,
                       },
                     ]}
                   >
@@ -154,7 +156,7 @@ export default function LeaderboardRow({
                 styles.friendBtnText,
                 {
                   color: isFriend
-                    ? c.accent
+                    ? c.accentText
                     : pending
                       ? c.textMuted
                       : c.textOnPrimary,

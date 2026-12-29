@@ -66,7 +66,7 @@ function createStyles(c: ThemeColors) {
     },
     // Reward gold, not green: green marks which option was right, gold says
     // you earned something. See src/lesson/lessonTheme.ts.
-    fOk: { color: c.accent },
+    fOk: { color: c.accentText },
     fErr: { color: c.error },
     explanation: {
       fontSize: typography.sm,
@@ -241,7 +241,7 @@ export default function DragAndDrop({
             <Badge
               key={`${id}-${i}`}
               label={`${i + 1}. ${itemLabel(id)}`}
-              color={c.accent}
+              color={c.accentText}
             />
           ))}
           {!isCompleted ? (

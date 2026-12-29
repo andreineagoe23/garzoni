@@ -100,7 +100,7 @@ export default function SupportScreen() {
   const listHeader = useMemo(
     () => (
       <View style={{ marginBottom: spacing.xl }}>
-        <Text style={[styles.h2, { color: c.accent }]}>
+        <Text style={[styles.h2, { color: c.accentText }]}>
           {t("support.mobile.contactHeading")}
         </Text>
         <TextInput
@@ -158,7 +158,9 @@ export default function SupportScreen() {
         >
           {t("support.mobile.send")}
         </GlassButton>
-        <Text style={[styles.h2, { color: c.accent, marginTop: spacing.xxl }]}>
+        <Text
+          style={[styles.h2, { color: c.accentText, marginTop: spacing.xxl }]}
+        >
           {t("support.mobile.faqHeading")}
         </Text>
         {q.isPending && !q.data ? (

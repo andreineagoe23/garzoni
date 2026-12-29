@@ -58,6 +58,7 @@ import {
   deriveLeagueViewState,
   isLeaguesEnabled,
 } from "../../src/components/leaderboard/leagueViewState";
+import { brand } from "../../src/theme/brand";
 import { useThemeColors } from "../../src/theme/ThemeContext";
 import { useScreenGutter } from "../../src/utils/platform";
 import TabScreenHeader from "../../src/components/navigation/TabScreenHeader";
@@ -668,7 +669,7 @@ export default function LeaderboardScreen() {
                 })}
               </Text>
               <Text
-                style={{ color: c.accent, marginTop: 4, fontWeight: "600" }}
+                style={{ color: c.accentText, marginTop: 4, fontWeight: "600" }}
               >
                 {leaderboardPointsLabel(
                   t,
@@ -985,7 +986,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   rankCircleLargeText: {
-    color: "#fff",
+    color: brand.bgDark,
     fontWeight: "800",
     fontSize: typography.md,
   },

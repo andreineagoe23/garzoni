@@ -36,7 +36,8 @@ export default function CourseCard({ course, totalLessons, onPress }: Props) {
       : pct > 0
         ? t("allTopics.filter.inProgress")
         : t("allTopics.start");
-  const statusColor = pct >= 1 ? c.success : pct > 0 ? c.accent : c.primaryText;
+  const statusColor =
+    pct >= 1 ? c.success : pct > 0 ? c.accentText : c.primaryText;
 
   return (
     <Pressable

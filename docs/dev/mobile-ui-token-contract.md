@@ -15,7 +15,7 @@
 
 1. **Prefer `useThemeColors()`** for any color that should follow light/dark mode. Avoid importing `colors` from `tokens.ts` except in leaf components that cannot use hooks (prefer passing colors as props from a parent that uses the hook).
 2. **Page background** = `c.bg`. **Primary text** = `c.text`. **Secondary** = `c.textMuted`. **Borders** = `c.border`.
-3. **Accent (gold)** = `c.accent` for highlights and section labels; do not paint every heading gold unless intentional (same as web contract).
+3. **Accent (gold)** = `c.accent` for fills and borders, `c.accentText` for text and icons (bright gold is 1.4:1 on white); text on a gold fill is `brand.bgDark`; do not paint every heading gold unless intentional (same as web contract).
 4. **Cards:** Use `GlassCard` for grouped content on dashboard, learn, exercises, tools, settings, and billing flows. Use plain `View` + border only for dense controls (e.g. filter chips) where blur would be noisy.
 5. **Spacing and type** come from `tokens.ts` — keep vertical rhythm consistent (`spacing.md`–`spacing.xl` between sections).
 6. **Web-only / marketing** colors stay out of core learner screens unless documented (e.g. landing uses separate vars on web).

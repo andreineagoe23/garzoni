@@ -92,7 +92,7 @@ export default function LeaderboardReferralCard({ referralCode }: Props) {
           <Text style={[styles.codeLabel, { color: c.text }]}>
             {t("profile.referral.earnedCode")}
           </Text>
-          <Text style={[styles.codeValue, { color: c.accent }]}>
+          <Text style={[styles.codeValue, { color: c.accentText }]}>
             {earnedCode}
           </Text>
           <Pressable onPress={openWebCheckout}>
@@ -133,7 +133,7 @@ export default function LeaderboardReferralCard({ referralCode }: Props) {
           <Text
             style={[
               styles.copyBtnText,
-              { color: copied ? c.accent : c.textOnPrimary },
+              { color: copied ? c.accentText : c.textOnPrimary },
             ]}
           >
             {copied

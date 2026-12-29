@@ -74,7 +74,7 @@ export default function ToolCard({ tool, onPress, comingSoonLabel }: Props) {
                     { backgroundColor: "rgba(255,215,0,0.12)" },
                   ]}
                 >
-                  <Text style={[styles.chipText, { color: c.accent }]}>
+                  <Text style={[styles.chipText, { color: c.accentText }]}>
                     {t(
                       tool.proOnly
                         ? "tools.hub.badgePro"

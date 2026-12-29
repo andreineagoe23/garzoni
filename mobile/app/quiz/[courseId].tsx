@@ -585,7 +585,7 @@ function makeQuizStyles(colors: ThemeColors) {
     earn: {
       fontSize: typography.md,
       fontWeight: "600",
-      color: colors.accent,
+      color: colors.accentText,
       marginTop: spacing.sm,
     },
     xp: {

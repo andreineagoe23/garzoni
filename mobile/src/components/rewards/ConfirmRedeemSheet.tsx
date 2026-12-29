@@ -83,7 +83,7 @@ export default function ConfirmRedeemSheet({
             <Text style={[styles.costLabel, { color: c.textMuted }]}>
               {t("mobileUi.rewards.cost")}
             </Text>
-            <Text style={[styles.costValue, { color: c.accent }]}>
+            <Text style={[styles.costValue, { color: c.accentText }]}>
               {t("mobileUi.rewards.coins", { count: cost })}
             </Text>
           </View>

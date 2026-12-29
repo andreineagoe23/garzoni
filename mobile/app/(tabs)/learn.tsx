@@ -973,7 +973,7 @@ function LearnInner() {
                   <Text
                     style={[
                       styles.pathDesc,
-                      { color: c.accent, marginTop: 6, fontWeight: "700" },
+                      { color: c.accentText, marginTop: 6, fontWeight: "700" },
                     ]}
                   >
                     {t("allTopics.upgradeTo", { plan: "Plus" })}

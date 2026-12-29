@@ -90,7 +90,7 @@ export default function LeaderboardFriendRequestsCard() {
           </Text>
         </View>
         <View style={[styles.badge, { backgroundColor: `${c.primary}22` }]}>
-          <Text style={[styles.badgeText, { color: c.accent }]}>
+          <Text style={[styles.badgeText, { color: c.accentText }]}>
             {requests.length}
           </Text>
         </View>
@@ -103,7 +103,7 @@ export default function LeaderboardFriendRequestsCard() {
             { borderColor: `${c.accent}44`, backgroundColor: `${c.accent}14` },
           ]}
         >
-          <Text style={{ color: c.accent, fontSize: typography.sm }}>
+          <Text style={{ color: c.accentText, fontSize: typography.sm }}>
             {message}
           </Text>
         </View>
@@ -112,7 +112,7 @@ export default function LeaderboardFriendRequestsCard() {
       <View style={{ marginTop: spacing.lg }}>
         {loading ? (
           <View style={styles.center}>
-            <LoadingSpinner size="sm" color={c.accent} />
+            <LoadingSpinner size="sm" color={c.accentText} />
           </View>
         ) : requestsQuery.isError ? (
           <Text style={{ color: c.error, fontSize: typography.sm }}>

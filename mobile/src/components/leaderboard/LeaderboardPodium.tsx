@@ -153,7 +153,7 @@ export default function LeaderboardPodium({
                           styles.friendBtnText,
                           {
                             color: already
-                              ? c.accent
+                              ? c.accentText
                               : pending
                                 ? c.textMuted
                                 : c.textOnPrimary,

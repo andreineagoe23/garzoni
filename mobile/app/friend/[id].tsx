@@ -24,6 +24,7 @@ import {
   type PublicProfileHeatmapDay,
   type PublicProfileSkill,
 } from "@garzoni/core";
+import { brand } from "../../src/theme/brand";
 import { useThemeColors } from "../../src/theme/ThemeContext";
 import { ErrorState, Skeleton } from "../../src/components/ui";
 import GlassCard from "../../src/components/ui/GlassCard";
@@ -692,7 +693,7 @@ function ActionBar({
             { backgroundColor: `${c.accent}18`, borderColor: `${c.accent}44` },
           ]}
         >
-          <Text style={[styles.friendBadgeRowText, { color: c.accent }]}>
+          <Text style={[styles.friendBadgeRowText, { color: c.accentText }]}>
             ✓ {t("friendProfile.actions.alreadyFriends")}
           </Text>
         </View>
@@ -720,7 +721,7 @@ const styles = StyleSheet.create({
     minWidth: 36,
     alignItems: "center",
   },
-  streakBadgeText: { fontSize: 11, fontWeight: "800", color: "#fff" },
+  streakBadgeText: { fontSize: 11, fontWeight: "800", color: brand.bgDark },
   username: {
     fontSize: typography.xl,
     fontWeight: "800",

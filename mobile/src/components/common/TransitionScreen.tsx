@@ -371,7 +371,7 @@ export default function TransitionScreen({
                     <RewardBadge
                       value={`+${coins}`}
                       label={t("onboarding.completionModal.coins")}
-                      color={c.accent}
+                      color={c.accentText}
                       delay={200}
                     />
                   )}

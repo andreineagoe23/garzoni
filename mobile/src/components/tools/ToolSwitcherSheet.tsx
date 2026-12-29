@@ -136,7 +136,7 @@ export default function ToolSwitcherSheet({ visible, onClose }: Props) {
                         <Ionicons
                           name={navIcons.plusOnly}
                           size={14}
-                          color={c.accent}
+                          color={c.accentText}
                         />
                       )}
                       {isActive && (

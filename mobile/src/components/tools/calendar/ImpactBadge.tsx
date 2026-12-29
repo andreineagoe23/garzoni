@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
+import { useThemeColors } from "../../../theme/ThemeContext";
 import { spacing, typography, radius } from "../../../theme/tokens";
 import { IMPACT_COLORS } from "../../../types/economic-calendar";
 import type { ImpactLevel } from "../../../types/economic-calendar";
@@ -14,6 +15,7 @@ const LABEL_KEYS: Record<ImpactLevel, string> = {
 };
 
 export function ImpactBadge({ impact }: Props) {
+  const c = useThemeColors();
   const { t } = useTranslation("common");
   const color = IMPACT_COLORS[impact];
   const bg = color + "20";
@@ -21,7 +23,14 @@ export function ImpactBadge({ impact }: Props) {
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>
       <View style={[styles.dot, { backgroundColor: color }]} />
-      <Text style={[styles.label, { color }]}>{t(LABEL_KEYS[impact])}</Text>
+      <Text
+        style={[
+          styles.label,
+          { color: impact === "medium" ? c.accentText : color },
+        ]}
+      >
+        {t(LABEL_KEYS[impact])}
+      </Text>
     </View>
   );
 }

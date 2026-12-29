@@ -909,7 +909,7 @@ export default function JourneyMapContent({
                       <MaterialCommunityIcons
                         name="sign-direction"
                         size={13}
-                        color={due ? c.accent : c.textMuted}
+                        color={due ? c.accentText : c.textMuted}
                       />
                       <Text
                         style={[styles.chipText, { color: c.text }]}
@@ -918,7 +918,7 @@ export default function JourneyMapContent({
                         {item.skill}
                       </Text>
                       {due ? (
-                        <Text style={[styles.chipDue, { color: c.accent }]}>
+                        <Text style={[styles.chipDue, { color: c.accentText }]}>
                           {due}
                         </Text>
                       ) : null}
