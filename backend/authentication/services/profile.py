@@ -9,6 +9,7 @@ from django.utils import timezone
 from authentication.user_display import user_display_dict
 from authentication.models import UserProfile, FriendRequest
 from education.models import DailyActivityLog, LessonCompletion, Mastery
+from gamification.badge_ro import badge_name
 from gamification.models import Duel, MissionCompletion, RewardLedgerEntry, UserBadge
 from onboarding.models import QuestionnaireProgress
 
@@ -468,12 +469,12 @@ def _skill_breakdown(user) -> list:
     return result
 
 
-def _recent_badges(user, limit: int = 6) -> list:
+def _recent_badges(user, limit: int = 6, language: str = "en") -> list:
     qs = UserBadge.objects.filter(user=user).select_related("badge").order_by("-earned_at")[:limit]
     return [
         {
             "id": ub.badge_id,
-            "name": ub.badge.name,
+            "name": badge_name(ub.badge, language),
             "image": (ub.badge.image.url if ub.badge.image else None),
             "level": ub.badge.badge_level,
             "earned_at": ub.earned_at.isoformat() if ub.earned_at else None,
@@ -482,7 +483,7 @@ def _recent_badges(user, limit: int = 6) -> list:
     ]
 
 
-def build_public_profile_payload(viewer, target) -> dict:
+def build_public_profile_payload(viewer, target, language: str = "en") -> dict:
     """Rich snapshot for the friend-profile screen. Safe to expose to any authed viewer."""
 
     target_profile = getattr(target, "profile", None)
@@ -547,7 +548,7 @@ def build_public_profile_payload(viewer, target) -> dict:
         "joined_at": target.date_joined.isoformat() if target.date_joined else None,
         "last_active_at": last_active_at,
         "skills": _skill_breakdown(target),
-        "badges": _recent_badges(target),
+        "badges": _recent_badges(target, language=language),
         "activity_heatmap": build_activity_heatmap(target, days=30),
         "vs_you": vs_you,
         "friendship": _friendship_state(viewer, target),

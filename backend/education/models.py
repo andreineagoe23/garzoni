@@ -902,6 +902,7 @@ class PathPlan(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="path_plans")
     rank = models.PositiveSmallIntegerField(default=1)
     reason = models.TextField(blank=True, default="")
+    reason_ro = models.TextField(blank=True, default="")
     micro_goal = models.CharField(max_length=300, blank=True, default="")
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -414,10 +414,10 @@ function PersonalizedPathContent({
               const percent = metrics.percent;
               const focusHint =
                 percent < 30
-                  ? "Focus on first two sections to build momentum."
+                  ? t("mobileUi.path.focusStart")
                   : percent < 70
-                    ? "You are midway - complete remaining sections to unlock mastery."
-                    : "Almost done - finish the last section and review queue.";
+                    ? t("mobileUi.path.focusMid")
+                    : t("mobileUi.path.focusEnd");
               const starterTasks = Array.isArray(course.starter_tasks)
                 ? course.starter_tasks.slice(0, 2)
                 : [];
@@ -456,24 +456,24 @@ function PersonalizedPathContent({
                           {focusHint}
                         </p>
                         <div className="mt-2 text-xs text-content-muted">
-                          {metrics.totalSections &&
-                          metrics.totalSections > 0 ? (
-                            <>
-                              {metrics.completedSections ?? 0}/
-                              {metrics.totalSections} sections •{" "}
-                              {metrics.completedLessons}/{metrics.totalLessons}{" "}
-                              lessons
-                            </>
-                          ) : (
-                            <>
-                              {metrics.completedLessons}/{metrics.totalLessons}{" "}
-                              lessons
-                            </>
-                          )}
+                          {metrics.totalSections && metrics.totalSections > 0
+                            ? t("personalizedPath.progressSectionsLessons", {
+                                completedSections:
+                                  metrics.completedSections ?? 0,
+                                totalSections: metrics.totalSections,
+                                completedLessons: metrics.completedLessons,
+                                totalLessons: metrics.totalLessons,
+                              })
+                            : t("personalizedPath.progressLessonsOnly", {
+                                completedLessons: metrics.completedLessons,
+                                totalLessons: metrics.totalLessons,
+                              })}
                         </div>
                         {course.next_lesson_title && (
                           <div className="mt-1 text-xs text-[color:var(--color-brand-primary)]">
-                            Next: {course.next_lesson_title}
+                            {t("personalizedPath.nextLesson", {
+                              title: course.next_lesson_title,
+                            })}
                           </div>
                         )}
                         {!course.next_lesson_title &&

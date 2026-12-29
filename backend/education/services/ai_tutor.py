@@ -17,6 +17,7 @@ from support.prompts.tutor import (
     FEEDBACK_SYSTEM,
     HINT_SYSTEM,
     PATH_SYSTEM,
+    PATH_SYSTEM_BILINGUAL,
     QUIZ_SYSTEM,
     PRACTICE_QUESTION_SYSTEM,
     answer_language,
@@ -242,10 +243,11 @@ def generate_path_recommendations(
     answers: Dict[str, Any],
     paths: List[Dict[str, str]],
     mastery_context: Optional[str] = None,
+    bilingual: bool = False,
 ) -> List[Dict[str, str]]:
     """
     Rank learning paths given onboarding answers and optional mastery context.
-    Returns [{title, reason}, ...] or [] on failure.
+    Returns [{title, reason}, ...] or [] on failure; ``bilingual`` adds reason_ro.
     """
     if not answers or not paths:
         return []
@@ -261,11 +263,11 @@ def generate_path_recommendations(
     )
     raw = _post(
         [
-            {"role": "system", "content": PATH_SYSTEM},
+            {"role": "system", "content": PATH_SYSTEM_BILINGUAL if bilingual else PATH_SYSTEM},
             {"role": "user", "content": prompt},
         ],
         temperature=0.2,
-        max_tokens=600,
+        max_tokens=1600 if bilingual else 600,
         timeout=_SYNC_HEAVY_TIMEOUT_SEC,
     )
     if not raw:

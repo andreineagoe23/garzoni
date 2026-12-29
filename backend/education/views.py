@@ -17,6 +17,7 @@ import logging
 import stripe
 from django.conf import settings
 from finance.utils import record_funnel_event
+from core.messages_ro import to_romanian
 from core.request_platform import resolve_request_platform
 from authentication.services.profile import invalidate_profile_cache
 
@@ -76,6 +77,7 @@ from authentication.entitlements import (
     plan_allows,
 )
 from onboarding.answers import answer_values, primary_answer
+from onboarding.i18n import goal_label
 from onboarding.models import QuestionnaireProgress
 from gamification.models import MissionCompletion
 from gamification.services.missions import (
@@ -3000,6 +3002,7 @@ class PersonalizedPathView(APIView):
     def get(self, request):
         try:
             user = request.user
+            language = get_request_language(request)
             user_profile = UserProfile.objects.get(user=user)
             personalized_path_enabled = self._personalized_path_enabled(user)
             allowed_path_ids = _allowed_path_ids(user)
@@ -3018,9 +3021,14 @@ class PersonalizedPathView(APIView):
                     status=400,
                 )
 
-            if self._should_regenerate(user_profile, user, allowed_path_ids, force_refresh):
+            if self._should_regenerate(
+                user_profile, user, allowed_path_ids, force_refresh
+            ) or self._needs_romanian_reasons(user_profile, language):
                 self.generate_recommendations(
-                    user_profile=user_profile, user=user, allowed_path_ids=allowed_path_ids
+                    user_profile=user_profile,
+                    user=user,
+                    allowed_path_ids=allowed_path_ids,
+                    language=language,
                 )
 
             courses = (
@@ -3046,6 +3054,8 @@ class PersonalizedPathView(APIView):
             answers = self._get_onboarding_answers(user)
             mastery_boosts = self._get_low_mastery_boosts(user)
             course_ids = [c.id for c in courses]
+            # The payload's path_title is translated; _path_key matches English words.
+            path_titles = {c.id: c.path.title if c.path else "" for c in courses}
 
             # Load PathPlan reasons (AI-generated per course)
             path_plan_reasons: dict[int, str] = {}
@@ -3053,7 +3063,9 @@ class PersonalizedPathView(APIView):
                 from education.models import PathPlan
 
                 for pp in PathPlan.objects.filter(user=user, course_id__in=course_ids):
-                    path_plan_reasons[pp.course_id] = pp.reason
+                    path_plan_reasons[pp.course_id] = (
+                        pp.reason_ro if language == "ro" else pp.reason
+                    )
             except Exception:
                 logger.warning(
                     "path_plan_reasons lookup failed for user_id=%s", user.id, exc_info=True
@@ -3106,11 +3118,12 @@ class PersonalizedPathView(APIView):
                 )
                 if total_sections > 0:
                     progress_values.append(completion_percent)
-                path_key = self._path_key(str(item.get("path_title") or ""))
+                path_key = self._path_key(path_titles.get(course_id, ""))
                 completed_ids = progress_meta.get("completed_lesson_ids") or set()
+                lesson_titles = {row["id"]: row["title"] for row in item.get("lessons") or []}
                 next_lesson_title = next(
                     (
-                        r["title"]
+                        lesson_titles.get(r["id"]) or r["title"]
                         for r in lessons_by_course.get(course_id, [])
                         if r["id"] not in completed_ids
                     ),
@@ -3121,7 +3134,7 @@ class PersonalizedPathView(APIView):
                 # Use AI-generated reason from PathPlan if available; fallback to static
                 ai_reason = path_plan_reasons.get(course_id, "")
                 item["reason"] = ai_reason or self._build_course_reason(
-                    path_key, answers, mastery_boosts
+                    path_key, answers, mastery_boosts, language
                 )
                 item["locked"] = False
                 item["priority_rank"] = idx + 1
@@ -3130,7 +3143,7 @@ class PersonalizedPathView(APIView):
                 item["completed_sections"] = completed_sections
                 item["total_sections"] = total_sections
                 item["next_lesson_title"] = next_lesson_title
-                item["starter_tasks"] = (
+                starter_tasks = (
                     [
                         "Complete the first section to unlock momentum.",
                         "Watch or read one concept, then answer one exercise.",
@@ -3138,6 +3151,11 @@ class PersonalizedPathView(APIView):
                     ]
                     if completed_sections == 0
                     else []
+                )
+                item["starter_tasks"] = (
+                    [to_romanian(task) for task in starter_tasks]
+                    if language == "ro"
+                    else starter_tasks
                 )
 
             generated_at_dt = user_profile.recommendations_generated_at or timezone.now()
@@ -3148,7 +3166,7 @@ class PersonalizedPathView(APIView):
                 "courses": payload_courses,
                 "meta": {
                     "generated_at": generated_at_dt.isoformat(),
-                    "onboarding_goals": self._extract_onboarding_goals(answers),
+                    "onboarding_goals": self._extract_onboarding_goals(answers, language),
                     "refresh_available": generated_at_dt
                     <= timezone.now() - timezone.timedelta(minutes=1),
                     "overall_completion": overall_completion,
@@ -3169,9 +3187,12 @@ class PersonalizedPathView(APIView):
                 response_payload["courses"] = preview_courses
                 response_payload["meta"]["preview"] = True
                 response_payload["meta"]["free_unlocked_count"] = 1 if preview_courses else 0
-                response_payload["upgrade_prompt"] = (
+                upgrade_prompt = (
                     "Finish your first climb free — unlock the full personalized "
                     "path with Plus or Pro."
+                )
+                response_payload["upgrade_prompt"] = (
+                    to_romanian(upgrade_prompt) if language == "ro" else upgrade_prompt
                 )
                 response_payload["message"] = (
                     "Your first tile is unlocked. Upgrade to continue the climb."
@@ -3222,7 +3243,37 @@ class PersonalizedPathView(APIView):
         data = json.dumps({"answers": answers, "mastery": mastery_context}, sort_keys=True)
         return hashlib.md5(data.encode()).hexdigest()[:16]
 
-    def generate_recommendations(self, user_profile, user, allowed_path_ids):
+    # path_input_hash ends with this once PathPlan.reason_ro has been filled in. It stays on
+    # from then on, so someone using both languages does not trigger a new AI call per switch.
+    _RO_TAG = ":ro"
+
+    def _needs_romanian_reasons(self, user_profile, language):
+        return language == "ro" and not (user_profile.path_input_hash or "").endswith(self._RO_TAG)
+
+    def _add_romanian_reasons(self, user_profile, user, answers, mastery_context):
+        """Fill in reason_ro for the current plan, leaving its courses and order alone."""
+        from education.models import PathPlan
+
+        plans = list(
+            PathPlan.objects.filter(
+                user=user, course_id__in=user_profile.recommended_courses
+            ).select_related("course__path")
+        )
+        paths = {p.course.path_id: p.course.path for p in plans if p.course.path}
+        ranked = generate_path_recommendations(
+            answers=answers,
+            paths=[
+                {"title": p.title or "", "description": p.description or ""} for p in paths.values()
+            ],
+            mastery_context=mastery_context,
+            bilingual=True,
+        )
+        reasons = {r["title"]: r.get("reason_ro") or "" for r in ranked if r.get("title")}
+        for plan in plans:
+            plan.reason_ro = reasons.get(plan.course.path.title if plan.course.path else "", "")
+        PathPlan.objects.bulk_update(plans, ["reason_ro"])
+
+    def generate_recommendations(self, user_profile, user, allowed_path_ids, language="en"):
         import hashlib
         import json as _json
 
@@ -3231,17 +3282,32 @@ class PersonalizedPathView(APIView):
         mastery_context = self._build_mastery_context(user)
         input_hash = self._input_hash(answers, mastery_context)
 
+        stored_hash = user_profile.path_input_hash or ""
+        has_romanian = stored_hash.endswith(self._RO_TAG)
+        bilingual = language == "ro" or has_romanian
+
         # Skip LLM call if inputs unchanged since last generation
         if (
-            getattr(user_profile, "path_input_hash", None) == input_hash
+            stored_hash.removesuffix(self._RO_TAG) == input_hash
             and user_profile.recommended_courses
             and user_profile.recommendations_generated_at
         ):
+            if bilingual and not has_romanian:
+                try:
+                    self._add_romanian_reasons(user_profile, user, answers, mastery_context)
+                except Exception as exc:
+                    logger.warning("path_romanian_reasons_failed user=%s err=%s", user.id, exc)
+                # Marked even on failure: the built-in Romanian reason shows meanwhile, and
+                # the next change in goals or skills asks again.
+                user_profile.path_input_hash = input_hash + self._RO_TAG
+                user_profile.save(update_fields=["path_input_hash"])
+                return
             logger.debug("path_regen_skipped user=%s hash_unchanged", user.id)
             return
 
         sorted_paths = None
         gpt_reasons: dict[str, str] = {}
+        gpt_reasons_ro: dict[str, str] = {}
 
         # GPT-based ranking with mastery context
         if answers or mastery_context:
@@ -3256,6 +3322,7 @@ class PersonalizedPathView(APIView):
                     answers=answers,
                     paths=path_dicts,
                     mastery_context=mastery_context,
+                    bilingual=bilingual,
                 )
             except Exception as exc:
                 logger.warning("path_gpt_rank_failed user=%s err=%s", user.id, exc)
@@ -3266,6 +3333,9 @@ class PersonalizedPathView(APIView):
                     title_to_path[r["title"]] for r in ranked if r.get("title") in title_to_path
                 ]
                 gpt_reasons = {r["title"]: r.get("reason", "") for r in ranked if r.get("title")}
+                gpt_reasons_ro = {
+                    r["title"]: r.get("reason_ro") or "" for r in ranked if r.get("title")
+                }
                 seen = {p.id for p in ordered}
                 ordered += [p for p in paths_qs if p.id not in seen]
                 sorted_paths = ordered
@@ -3287,7 +3357,7 @@ class PersonalizedPathView(APIView):
 
         # Store the input hash to enable short-circuit on next call
         if hasattr(user_profile, "path_input_hash"):
-            user_profile.path_input_hash = input_hash
+            user_profile.path_input_hash = input_hash + (self._RO_TAG if bilingual else "")
             update_fields.append("path_input_hash")
 
         user_profile.save(update_fields=update_fields)
@@ -3305,6 +3375,8 @@ class PersonalizedPathView(APIView):
                     defaults={
                         "rank": idx + 1,
                         "reason": reason,
+                        "reason_ro": gpt_reasons_ro.get(path_title, "")
+                        or gpt_reasons_ro.get(course.title, ""),
                     },
                 )
         except Exception as exc:
@@ -3426,7 +3498,16 @@ class PersonalizedPathView(APIView):
             boosts[self._path_key(mastery.skill)] += 2
         return boosts
 
-    def _extract_onboarding_goals(self, answers):
+    def _extract_onboarding_goals(self, answers, language="en"):
+        goal_labels_ro = {
+            "budget": "Buget",
+            "debt": "Datorii",
+            "savings": "Economii",
+            "invest": "Investiții",
+            "overspending": "Controlul cheltuielilor",
+            "no_plan": "Planificare financiară",
+            "confidence": "Încredere în investiții",
+        }
         goal_labels = {
             "budget": "Budgeting",
             "debt": "Debt",
@@ -3445,6 +3526,8 @@ class PersonalizedPathView(APIView):
                 if not value:
                     continue
                 label = goal_labels.get(value, value.replace("_", " ").title())
+                if language == "ro":
+                    label = goal_labels_ro.get(value) or goal_label(value, label, language)
                 dedupe_key = label.lower()
                 if dedupe_key in seen:
                     continue
@@ -3452,13 +3535,19 @@ class PersonalizedPathView(APIView):
                 goals.append(label)
         return goals
 
-    def _build_course_reason(self, path_key, answers, mastery_boosts):
+    def _build_course_reason(self, path_key, answers, mastery_boosts, language="en"):
+        romanian = language == "ro"
         if mastery_boosts.get(path_key, 0) >= 2:
-            return "Recommended to reinforce one of your weakest skills."
+            reason = "Recommended to reinforce one of your weakest skills."
+            return to_romanian(reason) if romanian else reason
         primary_goal = str(primary_answer(answers.get("primary_goal")) or "")
         if primary_goal:
+            if romanian:
+                goals = self._extract_onboarding_goals({"primary_goal": primary_goal}, language)
+                return f"Se potrivește cu obiectivul tău: {', '.join(goals)}."
             return f"Matches your onboarding goal: {primary_goal}."
-        return "Recommended to build a balanced money foundation."
+        reason = "Recommended to build a balanced money foundation."
+        return to_romanian(reason) if romanian else reason
 
     def _skills_to_reinforce(self, user):
         items = []
@@ -3511,6 +3600,7 @@ class PersonalizedPathRefreshView(APIView):
                 user_profile=user_profile,
                 user=request.user,
                 allowed_path_ids=allowed_path_ids,
+                language=get_request_language(request),
             )
             personalized_path_enabled = path_view._personalized_path_enabled(user)
             return Response(

@@ -179,6 +179,25 @@ MESSAGES = {
     "Recommended courses based on your goals, progress, and mastery.": (
         "Cursuri recomandate după obiectivele, progresul și nivelul tău."
     ),
+    "Your first tile is unlocked. Upgrade to continue the climb.": (
+        "Primul curs e deblocat. Treci la Plus sau Pro ca să mergi mai departe."
+    ),
+    "Recommended to reinforce one of your weakest skills.": (
+        "Recomandat ca să întărești una dintre abilitățile tale mai slabe."
+    ),
+    "Recommended to build a balanced money foundation.": (
+        "Recomandat ca să-ți construiești o bază financiară solidă."
+    ),
+    "Complete the first section to unlock momentum.": "Termină prima secțiune ca să prinzi avânt.",
+    "Watch or read one concept, then answer one exercise.": (
+        "Citește sau urmărește o noțiune, apoi rezolvă un exercițiu."
+    ),
+    "Finish one lesson to mark this course as in progress.": (
+        "Termină o lecție ca să marchezi cursul ca început."
+    ),
+    "Finish your first climb free — unlock the full personalized path with Plus or Pro.": (
+        "Prima etapă e gratuită. Deblochează tot traseul personalizat cu Plus sau Pro."
+    ),
     "We're having trouble generating recommendations. Our team has been notified.": (
         "Nu putem genera recomandări acum. Echipa noastră a fost anunțată."
     ),

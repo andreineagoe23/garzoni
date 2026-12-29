@@ -86,6 +86,11 @@ PATH_SYSTEM = (
     '[{"title": "...", "reason": "one sentence"}, ...]'
 )
 
+PATH_SYSTEM_BILINGUAL = PATH_SYSTEM + (
+    ' Add a third key "reason_ro" to every object: the same reason in natural Romanian with '
+    "diacritics, addressing the student informally (tu). Keep every title exactly as given."
+)
+
 QUIZ_SYSTEM = (
     "You are an expert personal finance curriculum writer for Garzoni. "
     "Generate {n} novel comprehension questions based on the lesson content provided. "

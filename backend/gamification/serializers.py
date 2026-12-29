@@ -2,8 +2,10 @@
 from rest_framework import serializers
 
 from core.media_url import absolute_file_field_url
+from education.utils import get_request_language
 from authentication.user_display import user_display_dict
 from authentication.models import UserProfile
+from gamification.badge_ro import badge_description, badge_name
 from gamification.models import Badge, UserBadge, Mission, MissionCompletion
 
 
@@ -35,6 +37,13 @@ class BadgeSerializer(serializers.ModelSerializer):
         if obj.image:
             return absolute_file_field_url(self.context.get("request"), obj.image)
         return None
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        language = get_request_language(self.context.get("request"))
+        data["name"] = badge_name(instance, language)
+        data["description"] = badge_description(instance, language)
+        return data
 
 
 class UserBadgeSerializer(serializers.ModelSerializer):

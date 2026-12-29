@@ -19,6 +19,7 @@ from authentication.throttles import LoginRateThrottle
 from authentication.services.referral_rewards import get_unredeemed_promo_for_user
 from authentication.services.referrals import ReferralError, try_apply_referral_code
 from authentication.services.profile import build_public_profile_payload
+from education.utils import get_request_language
 
 
 class FriendRequestView(
@@ -136,7 +137,7 @@ class PublicProfileView(APIView):
         except User.DoesNotExist:
             return Response({"error": "User not found."}, status=status.HTTP_404_NOT_FOUND)
 
-        payload = build_public_profile_payload(request.user, target)
+        payload = build_public_profile_payload(request.user, target, get_request_language(request))
         return Response(payload)
 
 

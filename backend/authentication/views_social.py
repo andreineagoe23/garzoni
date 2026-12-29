@@ -14,6 +14,8 @@ from rest_framework.views import APIView
 
 from authentication.models import FriendRequest, UserProfile
 from authentication.user_display import user_display_dict
+from education.utils import get_request_language
+from gamification.badge_ro import badge_name
 from gamification.models import Duel, MissionCompletion, UserBadge
 from gamification.services.duels import serialize_duel
 
@@ -47,6 +49,7 @@ class FriendActivityFeedView(APIView):
 
     def get(self, request):
         friend_ids = _friend_ids_for(request.user)
+        language = get_request_language(request)
         if not friend_ids:
             return Response([])
 
@@ -91,7 +94,7 @@ class FriendActivityFeedView(APIView):
                     "type": "badge_earned",
                     "at": ub.earned_at.isoformat() if ub.earned_at else None,
                     "user": _user_brief(user),
-                    "badge_name": ub.badge.name,
+                    "badge_name": badge_name(ub.badge, language),
                     "badge_level": ub.badge.badge_level,
                 }
             )

@@ -73,6 +73,7 @@ from notifications.tasks import (
     send_billing_payment_receipt_task,
 )
 from authentication.user_display import normalize_display_string
+from education.utils import get_request_language
 from gamification.services.missions import touch_assigned_completions
 from finance.services.savings import add_savings_and_update_missions
 from finance.utils import record_funnel_event
@@ -1447,6 +1448,7 @@ class PaperTradeBuyView(APIView):
         xp_gained = 0
         badge_earned = None
         try:
+            from gamification.badge_ro import badge_name
             from gamification.models import Badge, UserBadge, RewardLedgerEntry as _RLE
 
             event_key = f"first_paper_trade_{request.user.id}"
@@ -1465,7 +1467,7 @@ class PaperTradeBuyView(APIView):
                         user=request.user, badge=badge
                     )
                     if badge_created:
-                        badge_earned = badge.name
+                        badge_earned = badge_name(badge, get_request_language(request))
         except Exception as exc:
             logger.warning("First paper trade reward grant failed: %s", exc)
 
